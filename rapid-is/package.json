@@ -1,7 +1,7 @@
 {
     "name": "rapid-is",
     "description": "A custom Ghost theme for Rapid Information Systems",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "private": true,
     "license": "MIT",
     "author": {
