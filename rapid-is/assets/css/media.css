@@ -251,3 +251,65 @@
     }
 
 }
+
+/* Rapid AI Platform section */
+
+@media only screen and (max-width: 999px) {
+
+    #rapid-ai {
+        padding: 4rem 2.25rem;
+    }
+
+    #rapid-ai .rai-features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media only screen and (max-width: 800px) {
+
+    #rapid-ai .rai-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media only screen and (max-width: 600px) {
+
+    #rapid-ai {
+        padding: 3rem 1rem;
+    }
+
+    #rapid-ai .rai-wrap {
+        gap: 3rem;
+    }
+
+    #rapid-ai .rai-features {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #rapid-ai .rai-components {
+        display: none;
+    }
+
+    #rapid-ai .rai-badges {
+        gap: 0.65rem 1.5rem;
+    }
+
+    #rapid-ai .rai-badges li+li::before {
+        content: none;
+    }
+
+    #rapid-ai .rai-chip--top {
+        right: 0;
+    }
+
+    #rapid-ai .rai-chip--bottom {
+        left: 0;
+    }
+
+    #rapid-ai+#rapid-ai-divider {
+        height: 2rem;
+    }
+
+}

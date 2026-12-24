@@ -5153,3 +5153,453 @@ h6 {
     font-family: var(--gh-font-heading,
             var(--gh-font-body, var(--font-family)));
 }
+
+/* Rapid AI Platform section (home.hbs → partials/rapid-ai.hbs) */
+
+:root {
+    --rapid-ai-bg: #1d1366;
+    --rapid-ai-card: #2a1e85;
+    --rapid-ai-gold: #e6c978;
+    --rapid-ai-gold-hover: #f0dc9c;
+    --rapid-ai-text: #dcd7fb;
+    --rapid-ai-muted: #c9c3f2;
+    --rapid-ai-line: rgb(255 255 255 / 0.15);
+}
+
+/* Hero divider now leads into the AI section instead of the clients strip */
+#main-message+section:has([data-divider="top"]) path {
+    fill: var(--rapid-ai-bg);
+}
+
+/* AI section's own divider: slopes the opposite way to the hero's */
+#rapid-ai+#rapid-ai-divider {
+    width: 100%;
+    height: 4rem;
+    background-color: var(--rapid-ai-bg);
+    transform: scale(-1);
+}
+
+#rapid-ai+#rapid-ai-divider path {
+    fill: var(--accent-color-100);
+}
+
+#rapid-ai {
+    width: 100%;
+    padding: 5rem 2.25rem;
+    color: #ffffff;
+    background-color: var(--rapid-ai-bg);
+    overflow-x: clip;
+}
+
+#rapid-ai :is(h2, h3, h4, p, ol, ul) {
+    margin: 0;
+}
+
+/* Undo the global 100dvw widths inside this section */
+#rapid-ai :is(div, h2, h3, h4, p, ol, ul) {
+    width: auto;
+}
+
+/* Stop the badge tint being inherited twice */
+#rapid-ai .rai-badge :is(span, svg) {
+    background-color: transparent;
+}
+
+/* Clear the sticky header when jumping to the steps */
+#how-rapid-ai-works {
+    scroll-margin-top: 6rem;
+}
+
+#rapid-ai :is(ol, ul) {
+    padding: 0;
+    list-style: none;
+}
+
+#rapid-ai .rai-wrap {
+    max-width: 71rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+#rapid-ai .rai-icon {
+    width: 1.65rem;
+    height: 1.65rem;
+    max-width: none;
+    flex: none;
+    color: var(--rapid-ai-gold);
+}
+
+#rapid-ai .rai-icon--s {
+    width: 0.9rem;
+    height: 0.9rem;
+    color: inherit;
+}
+
+/* Intro row: copy left, visual right; visual stacks first when wrapped */
+#rapid-ai .rai-intro {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    gap: 3rem;
+}
+
+#rapid-ai .rai-copy {
+    flex: 1 1 25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+#rapid-ai .rai-badge {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rapid-ai-gold);
+    background-color: rgb(230 201 120 / 0.15);
+    border: 1px solid rgb(230 201 120 / 0.4);
+    border-radius: 999px;
+}
+
+#rapid-ai h2 {
+    font-size: clamp(1.9rem, 3.5vw, 2.65rem);
+    line-height: 1.12;
+    font-weight: 700;
+}
+
+#rapid-ai .rai-lead {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--rapid-ai-text);
+}
+
+#rapid-ai .rai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+#rapid-ai .rai-btn {
+    display: inline-block;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-radius: 0.45rem;
+    border: 1px solid transparent;
+}
+
+#rapid-ai .rai-btn--primary {
+    font-weight: 700;
+    color: var(--rapid-ai-bg);
+    background-color: var(--rapid-ai-gold);
+}
+
+#rapid-ai .rai-btn--primary:is(:hover, :focus) {
+    color: var(--rapid-ai-bg);
+    background-color: var(--rapid-ai-gold-hover);
+}
+
+#rapid-ai .rai-btn--ghost {
+    font-weight: 500;
+    color: #ffffff;
+    border-color: rgb(255 255 255 / 0.45);
+}
+
+#rapid-ai .rai-btn--ghost:is(:hover, :focus) {
+    color: var(--rapid-ai-gold);
+    border-color: var(--rapid-ai-gold);
+}
+
+#rapid-ai .rai-btn:focus-visible {
+    outline: 3px solid var(--rapid-ai-gold);
+    outline-offset: 3px;
+}
+
+/* Product visual (HTML/CSS mock of the Rapid Designer) */
+#rapid-ai .rai-visual {
+    position: relative;
+    flex: 1 1 29rem;
+    padding: 1.5rem 0;
+}
+
+#rapid-ai .rai-window {
+    overflow: hidden;
+    color: #1a1a2e;
+    background-color: #ffffff;
+    border-radius: 0.8rem;
+    box-shadow: 0 1.65rem 3.3rem rgb(0 0 0 / 0.35);
+}
+
+#rapid-ai .rai-window-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.8rem;
+    background-color: #f2f0fd;
+    border-bottom: 1px solid #e2def8;
+}
+
+#rapid-ai .rai-window-bar span {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background-color: #d5cff5;
+}
+
+#rapid-ai .rai-window-bar small {
+    margin-left: 0.55rem;
+    font-size: 0.67rem;
+    color: #5b5780;
+}
+
+#rapid-ai .rai-prompt {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.9rem;
+    border-bottom: 1px solid #eceaf7;
+}
+
+#rapid-ai .rai-prompt p {
+    flex: 1;
+    padding: 0.55rem 0.65rem;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: #2b2850;
+    border: 2px solid #5233ef;
+    border-radius: 0.45rem;
+}
+
+#rapid-ai .rai-generate {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: #ffffff;
+    background-color: #5233ef;
+    border-radius: 0.45rem;
+}
+
+#rapid-ai .rai-canvas {
+    display: flex;
+    min-height: 14rem;
+}
+
+#rapid-ai .rai-components {
+    width: 6.65rem;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.8rem 0.55rem;
+    font-size: 0.67rem;
+    color: #4a4670;
+    background-color: #faf9ff;
+    border-right: 1px solid #eceaf7;
+}
+
+#rapid-ai .rai-components li:not(.rai-components-title) {
+    padding: 0.4rem 0.45rem;
+    background-color: #ffffff;
+    border: 1px solid #e2def8;
+    border-radius: 0.35rem;
+}
+
+#rapid-ai .rai-components-title {
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6e6a92;
+}
+
+#rapid-ai .rai-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.9rem;
+}
+
+#rapid-ai .rai-form-title {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--rapid-ai-bg);
+}
+
+#rapid-ai .rai-label {
+    font-size: 0.61rem;
+    color: #6e6a92;
+}
+
+#rapid-ai .rai-field {
+    display: block;
+    height: 1.55rem;
+    border: 1px solid #dad6f2;
+    border-radius: 0.35rem;
+}
+
+#rapid-ai .rai-form-row {
+    display: flex;
+    gap: 0.55rem;
+}
+
+#rapid-ai .rai-form-row>div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+#rapid-ai .rai-dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.9rem;
+    font-size: 0.61rem;
+    color: #5233ef;
+    background-color: rgb(82 51 239 / 0.05);
+    border: 2px dashed #5233ef;
+    border-radius: 0.35rem;
+}
+
+#rapid-ai .rai-chip {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--rapid-ai-bg);
+    background-color: #ffffff;
+    border-radius: 0.55rem;
+    box-shadow: 0 0.55rem 1.35rem rgb(0 0 0 / 0.25);
+}
+
+#rapid-ai .rai-chip .rai-icon--s {
+    color: #5233ef;
+}
+
+#rapid-ai .rai-chip--top {
+    top: 0;
+    right: -0.55rem;
+}
+
+#rapid-ai .rai-chip--bottom {
+    bottom: 0;
+    left: -0.8rem;
+}
+
+#rapid-ai .rai-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background-color: #1e9e6a;
+}
+
+/* Three steps: 1px gaps over a line-coloured background act as dividers */
+#rapid-ai .rai-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    background-color: var(--rapid-ai-line);
+    border: 1px solid var(--rapid-ai-line);
+    border-radius: 0.8rem;
+}
+
+#rapid-ai .rai-steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.55rem;
+    background-color: var(--rapid-ai-bg);
+}
+
+#rapid-ai .rai-step-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rapid-ai-gold);
+}
+
+#rapid-ai .rai-steps h3 {
+    font-size: 1.15rem;
+}
+
+#rapid-ai .rai-steps li p:not(.rai-step-num),
+#rapid-ai .rai-feature p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--rapid-ai-muted);
+}
+
+/* Security & trust */
+#rapid-ai .rai-trust {
+    display: flex;
+    flex-direction: column;
+    gap: 1.55rem;
+}
+
+#rapid-ai .rai-trust-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: 42rem;
+}
+
+#rapid-ai .rai-trust-intro h3 {
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+#rapid-ai .rai-trust-intro p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--rapid-ai-text);
+}
+
+#rapid-ai .rai-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+#rapid-ai .rai-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.45rem;
+    background-color: var(--rapid-ai-card);
+    border-radius: 0.65rem;
+}
+
+#rapid-ai .rai-feature h4 {
+    font-size: 1.05rem;
+}
+
+/* Trust bar */
+#rapid-ai .rai-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem 0;
+    font-size: 0.78rem;
+    color: var(--rapid-ai-muted);
+}
+
+#rapid-ai .rai-badges li+li::before {
+    content: "·";
+    margin: 0 1rem;
+    color: var(--rapid-ai-gold);
+}
