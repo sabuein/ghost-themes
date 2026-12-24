@@ -267,7 +267,7 @@ section:has([data-divider="top"]) {
     transform: scale(-1);
 }
 
-#main-message ~ section:has([data-divider="top"]) {
+#main-message~section:has([data-divider="top"]) {
     height: 4rem;
     transform: scaleY(-1);
 }
@@ -276,7 +276,7 @@ section:has([data-divider="top"]) path {
     fill: var(--accent-color-50);
 }
 
-#main-message ~ section:has([data-divider="top"]) path {
+#main-message~section:has([data-divider="top"]) path {
     fill: var(--accent-color-100);
 }
 
@@ -340,7 +340,7 @@ section:has([data-divider="top"]) path {
     transition: background-color 250ms linear 0s;
 }
 
-.prev-next p > span {
+.prev-next p>span {
     text-transform: uppercase;
     font-weight: 700;
 }
@@ -409,71 +409,45 @@ section:has([data-divider="top"]) path {
     --accent-color-h: 250;
     --accent-color-s: 88%;
     --accent-color-l: 32%;
-    --accent-color: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        var(--accent-color-l)
-    );
-    --accent-color-10: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 5%)
-    );
-    --accent-color-20: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 10%)
-    );
-    --accent-color-30: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 15%)
-    );
-    --accent-color-40: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 20%)
-    );
-    --accent-color-50: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 25%)
-    );
-    --accent-color-60: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 30%)
-    );
-    --accent-color-70: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 35%)
-    );
-    --accent-color-80: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 40%)
-    );
-    --accent-color-90: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 50%)
-    );
-    --accent-color-100: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 60%)
-    );
-    --accent-color-110: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 70%)
-    );
-    --accent-color-120: hsl(
-        var(--accent-color-h),
-        var(--accent-color-s),
-        calc(var(--accent-color-l) + 80%)
-    );
+    --accent-color: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            var(--accent-color-l));
+    --accent-color-10: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 5%));
+    --accent-color-20: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 10%));
+    --accent-color-30: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 15%));
+    --accent-color-40: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 20%));
+    --accent-color-50: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 25%));
+    --accent-color-60: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 30%));
+    --accent-color-70: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 35%));
+    --accent-color-80: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 40%));
+    --accent-color-90: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 50%));
+    --accent-color-100: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 60%));
+    --accent-color-110: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 70%));
+    --accent-color-120: hsl(var(--accent-color-h),
+            var(--accent-color-s),
+            calc(var(--accent-color-l) + 80%));
     --font-family:
         "Ubuntu", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
         Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
@@ -712,14 +686,12 @@ form[method="dialog"] input:is([type="submit"], *[type="reset"]) {
 }
 
 .post .palette:nth-child(odd),
-main.post:has(> .palette:nth-child(odd):last-child)
-    + section:has([data-divider="top"]) {
+main.post:has(> .palette:nth-child(odd):last-child)+section:has([data-divider="top"]) {
     background-color: var(--accent-color-100);
 }
 
 .post .palette:nth-child(even),
-main.post:has(> .palette:nth-child(even):last-child)
-    + section:has([data-divider="top"]) {
+main.post:has(> .palette:nth-child(even):last-child)+section:has([data-divider="top"]) {
     background-color: var(--accent-color-110);
 }
 
@@ -749,7 +721,7 @@ main.post:has(> .palette:nth-child(even):last-child)
     counter-reset: loop-posts;
 }
 
-.post .loop .container ~ .total-results {
+.post .loop .container~.total-results {
     display: none;
 }
 
@@ -792,7 +764,7 @@ main.post:has(> .palette:nth-child(even):last-child)
 }
 
 address:hover,
-address ~ span:hover {
+address~span:hover {
     cursor: text;
 }
 
@@ -802,7 +774,7 @@ address a {
 
 /* Start of page style */
 
-.post.flexy > header > section.title-meta {
+.post.flexy>header>section.title-meta {
     position: absolute;
     padding: 2em 4em;
     inset: auto;
@@ -815,12 +787,12 @@ address a {
     z-index: 99;
 }
 
-.post.flexy > header > section.title-meta > h1 {
+.post.flexy>header>section.title-meta>h1 {
     align-self: flex-start;
     color: inherit;
 }
 
-.post > figure {
+.post>figure {
     flex: 0 1 35dvh;
     height: 35dvh;
     width: inherit;
@@ -845,13 +817,13 @@ address a {
     bottom: -0.1rem;
 }
 
-.post.flexy > header > section.title-meta > p {
+.post.flexy>header>section.title-meta>p {
     font-size: 1.1rem;
     text-align: justify;
     padding-right: 20dvw;
 }
 
-.post.flexy > header > section.title-meta > div {
+.post.flexy>header>section.title-meta>div {
     border-top: thin inset currentColor;
     align-self: flex-start;
     font-size: 1rem;
@@ -862,7 +834,7 @@ address a {
     margin-top: 1rem;
 }
 
-.post > hgroup:first-of-type {
+.post>hgroup:first-of-type {
     padding: 5rem;
     flex: 0 1 fit-content;
     border-bottom: thin solid var(--color-black-40);
@@ -878,7 +850,7 @@ body.post-template {
         gap: 0.5rem;
     }
 
-    .post #content .content-body > * {
+    .post #content .content-body>* {
         width: 75%;
     }
 
@@ -975,52 +947,22 @@ body.post-template {
     visibility: visible;
 }
 
-.rapid-captions
-    svg
-    #icon:has(path:is(:hover, :active, :focus, :target, .active))
-    path:not(:hover, :active, :focus, :target, .active) {
+.rapid-captions svg #icon:has(path:is(:hover, :active, :focus, :target, .active)) path:not(:hover, :active, :focus, :target, .active) {
     opacity: 0.75;
     scale: 0.5;
     transition: all linear 500ms 0s;
 }
 
-.rapid-captions
-    svg
-    #icon:has(path:is(:hover, :active, :focus, .active))
-    ~ #name {
+.rapid-captions svg #icon:has(path:is(:hover, :active, :focus, .active))~#name {
     visibility: hidden;
 }
 
-.rapid-captions
-    svg:has(
-        #rapid-is #icon path:nth-of-type(1):is(:active, :hover, :focus, .active)
-    )
-    ~ figcaption:nth-of-type(1),
-.rapid-captions
-    svg:has(
-        #rapid-is #icon path:nth-of-type(2):is(:active, :hover, :focus, .active)
-    )
-    ~ figcaption:nth-of-type(2),
-.rapid-captions
-    svg:has(
-        #rapid-is #icon path:nth-of-type(3):is(:active, :hover, :focus, .active)
-    )
-    ~ figcaption:nth-of-type(3),
-.rapid-captions
-    svg:has(
-        #rapid-is #icon path:nth-of-type(4):is(:active, :hover, :focus, .active)
-    )
-    ~ figcaption:nth-of-type(4),
-.rapid-captions
-    svg:has(
-        #rapid-is #icon path:nth-of-type(5):is(:active, :hover, :focus, .active)
-    )
-    ~ figcaption:nth-of-type(5),
-.rapid-captions
-    svg:has(
-        #rapid-is #icon path:nth-of-type(6):is(:active, :hover, :focus, .active)
-    )
-    ~ figcaption:nth-of-type(6) {
+.rapid-captions svg:has(#rapid-is #icon path:nth-of-type(1):is(:active, :hover, :focus, .active))~figcaption:nth-of-type(1),
+.rapid-captions svg:has(#rapid-is #icon path:nth-of-type(2):is(:active, :hover, :focus, .active))~figcaption:nth-of-type(2),
+.rapid-captions svg:has(#rapid-is #icon path:nth-of-type(3):is(:active, :hover, :focus, .active))~figcaption:nth-of-type(3),
+.rapid-captions svg:has(#rapid-is #icon path:nth-of-type(4):is(:active, :hover, :focus, .active))~figcaption:nth-of-type(4),
+.rapid-captions svg:has(#rapid-is #icon path:nth-of-type(5):is(:active, :hover, :focus, .active))~figcaption:nth-of-type(5),
+.rapid-captions svg:has(#rapid-is #icon path:nth-of-type(6):is(:active, :hover, :focus, .active))~figcaption:nth-of-type(6) {
     animation: fadein 750ms linear 0s 1;
     opacity: 1;
     visibility: visible;
@@ -1029,41 +971,19 @@ body.post-template {
     transition: visibility linear 500ms 0s;
 }
 
-.rapid-captions
-    svg:has(
-        #rapid-is #icon path:nth-of-type(2):is(:active, :hover, :focus, .active)
-    )
-    ~ figcaption:nth-of-type(1),
-.rapid-captions
-    svg:has(
-        #rapid-is #icon path:nth-of-type(3):is(:active, :hover, :focus, .active)
-    )
-    ~ figcaption:nth-of-type(1),
-.rapid-captions
-    svg:has(
-        #rapid-is #icon path:nth-of-type(4):is(:active, :hover, :focus, .active)
-    )
-    ~ figcaption:nth-of-type(1),
-.rapid-captions
-    svg:has(
-        #rapid-is #icon path:nth-of-type(5):is(:active, :hover, :focus, .active)
-    )
-    ~ figcaption:nth-of-type(1),
-.rapid-captions
-    svg:has(
-        #rapid-is #icon path:nth-of-type(6):is(:active, :hover, :focus, .active)
-    )
-    ~ figcaption:nth-of-type(1) {
+.rapid-captions svg:has(#rapid-is #icon path:nth-of-type(2):is(:active, :hover, :focus, .active))~figcaption:nth-of-type(1),
+.rapid-captions svg:has(#rapid-is #icon path:nth-of-type(3):is(:active, :hover, :focus, .active))~figcaption:nth-of-type(1),
+.rapid-captions svg:has(#rapid-is #icon path:nth-of-type(4):is(:active, :hover, :focus, .active))~figcaption:nth-of-type(1),
+.rapid-captions svg:has(#rapid-is #icon path:nth-of-type(5):is(:active, :hover, :focus, .active))~figcaption:nth-of-type(1),
+.rapid-captions svg:has(#rapid-is #icon path:nth-of-type(6):is(:active, :hover, :focus, .active))~figcaption:nth-of-type(1) {
     visibility: hidden;
 }
 
-.rapid-captions
-    svg:has(#rapid-is #icon path:is(:active, :focus, .active))
-    ~ figcaption {
+.rapid-captions svg:has(#rapid-is #icon path:is(:active, :focus, .active))~figcaption {
     z-index: 1;
 }
 
-.rapid-captions svg:has(#rapid-is #icon path:is(:hover)) ~ figcaption {
+.rapid-captions svg:has(#rapid-is #icon path:is(:hover))~figcaption {
     z-index: 2;
 }
 
@@ -1128,6 +1048,7 @@ svg:has(.active) #icon {
 }
 
 @keyframes flip {
+
     0%,
     80% {
         transform: rotateY(360deg);
@@ -1694,14 +1615,12 @@ a:is(:active, :focus, :hover) {
     transition: all 150ms linear 0s;
 }
 
-*:is(
-    button,
+*:is(button,
     input,
     textarea,
     select,
     a[type="text/html"]:any-link,
-    a[type="text/html"]:-webkit-any-link
-) {
+    a[type="text/html"]:-webkit-any-link) {
     /* WebKit browsers */
     opacity: 1;
     color: var(--link-button-text);
@@ -1713,14 +1632,12 @@ label:has(:disabled) {
     cursor: not-allowed;
 }
 
-*:is(
-    button[type="button"],
+*:is(button[type="button"],
     input[type="button"],
     input[type="submit"],
     input[type="reset"],
     a[type="text/html"]:any-link,
-    a[type="text/html"]:-webkit-any-link
-) {
+    a[type="text/html"]:-webkit-any-link) {
     font-size: 1rem;
     font-weight: 500;
     -webkit-appearance: button;
@@ -1737,13 +1654,11 @@ a[type="text/html"].invert {
     background-color: var(--accent-color-80);
 }
 
-*:is(
-        button[type="button"],
-        input[type="button"],
-        input[type="submit"],
-        input[type="reset"],
-        a[type="text/html"]
-    ):is(:focus, :focus-within, :hover) {
+*:is(button[type="button"],
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    a[type="text/html"]):is(:focus, :focus-within, :hover) {
     color: var(--color-white);
     transform: translate(0, -0.1rem);
     -webkit-box-shadow: 0.1rem 0.1rem 0 var(--color-black-40);
@@ -1758,8 +1673,7 @@ a[type="text/html"].invert {
     background-color: var(--accent-color-90);
 }
 
-*:is(
-    input:-webkit-autofill,
+*:is(input:-webkit-autofill,
     input:autofill,
     input:-internal-autofill-selected,
     input[type="text"],
@@ -1769,38 +1683,33 @@ a[type="text/html"].invert {
     input[type="search"],
     input[type="datetime-local"],
     textarea,
-    select
-) {
+    select) {
     padding: 0.5rem;
     background-color: var(--color-white);
     writing-mode: horizontal-tb;
     border: thin solid var(--color-mid-grey);
 }
 
-*:is(
-        input[type="text"],
-        input[type="email"],
-        input[type="tel"],
-        input[type="url"],
-        input[type="search"],
-        input[type="datetime-local"],
-        textarea,
-        select
-    ):focus {
+*:is(input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="search"],
+    input[type="datetime-local"],
+    textarea,
+    select):focus {
     border: 0;
     outline: thick solid var(--color-yellow);
 }
 
-*:is(
-        input[type="text"],
-        input[type="email"],
-        input[type="tel"],
-        input[type="url"],
-        input[type="search"],
-        input[type="datetime-local"],
-        textarea,
-        select
-    ):hover {
+*:is(input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="search"],
+    input[type="datetime-local"],
+    textarea,
+    select):hover {
     border: thin solid var(--color-black-40);
 }
 
@@ -1843,7 +1752,7 @@ h1 {
     font-weight: 600;
 }
 
-h1 ~ p {
+h1~p {
     line-height: 1.65;
     font-size: 1.4rem;
 }
@@ -1936,7 +1845,7 @@ textarea {
     color: var(--color-white);
 }
 
-#content > figure > figcaption {
+#content>figure>figcaption {
     padding: 0.25rem 0.5rem;
     position: static;
     bottom: unset;
@@ -2003,14 +1912,12 @@ ul.about-nav.flexy:has(a:active) {
     display: flex !important;
 } */
 
-nav ul ~ ul.solutions-nav:focus-visible,
-nav ul ~ ul.solutions-nav:focus-within,
-nav
-    ul:where(:has(li.nav-solutions):has(a:is(:focus, :hover)))
-    ~ ul.solutions-nav,
-nav ul ~ ul.about-nav:focus-visible,
-nav ul ~ ul.about-nav:focus-within,
-nav ul:where(:has(li.nav-about):has(a:is(:focus, :hover))) ~ ul.about-nav {
+nav ul~ul.solutions-nav:focus-visible,
+nav ul~ul.solutions-nav:focus-within,
+nav ul:where(:has(li.nav-solutions):has(a:is(:focus, :hover)))~ul.solutions-nav,
+nav ul~ul.about-nav:focus-visible,
+nav ul~ul.about-nav:focus-within,
+nav ul:where(:has(li.nav-about):has(a:is(:focus, :hover)))~ul.about-nav {
     display: flex;
 }
 
@@ -2163,6 +2070,7 @@ svg .coffee-steam {
 }
 
 @keyframes cup-color {
+
     0%,
     100% {
         fill: var(--accent-color-70);
@@ -2178,6 +2086,7 @@ svg .coffee-steam {
 }
 
 @keyframes steaming {
+
     0%,
     100% {
         opacity: 0.25;
@@ -2200,6 +2109,7 @@ svg .coffee-steam {
 }
 
 @keyframes enlarge-one {
+
     0%,
     100% {
         scale: 0.85;
@@ -2230,6 +2140,7 @@ svg .coffee-steam {
 }
 
 @keyframes enlarge-two {
+
     0%,
     100% {
         scale: 1;
@@ -2264,6 +2175,7 @@ path#the-dot {
 }
 
 @keyframes opacity-orange {
+
     0%,
     100% {
         opacity: 0.1;
@@ -2286,6 +2198,7 @@ path#the-dot {
 }
 
 @keyframes opacity-accent {
+
     0%,
     100% {
         opacity: 0.1;
@@ -2309,6 +2222,7 @@ path#coffee-tree {
 }
 
 @keyframes opacity-green {
+
     0%,
     100% {
         opacity: 0.1;
@@ -2331,6 +2245,7 @@ path#coffee-tree {
 }
 
 @keyframes left-right {
+
     0%,
     100% {
         translate: none;
@@ -2411,8 +2326,8 @@ ul.solutions-nav span {
     margin: 0 0.25rem;
 }
 
-nav ul ~ ul.about-nav,
-nav ul ~ ul.solutions-nav {
+nav ul~ul.about-nav,
+nav ul~ul.solutions-nav {
     height: auto;
     width: fit-content;
     flex: 0 0 fit-content;
@@ -2433,7 +2348,7 @@ nav ul ~ ul.solutions-nav {
     pointer-events: auto;
 }
 
-nav ul ~ ul.solutions-nav {
+nav ul~ul.solutions-nav {
     left: unset;
     right: 5rem;
 }
@@ -2479,15 +2394,15 @@ li.nav-solutions:focus-within {
     color: var(--accent-color-50);
 }
 
-body > footer a:is(:focus, :hover),
-body > footer ul.nav.flexy a:is(:focus, :hover),
-body > footer ul.about-nav.flexy a:is(:focus, :hover),
-body > footer ul.solutions-nav.flexy a:is(:focus, :hover) {
+body>footer a:is(:focus, :hover),
+body>footer ul.nav.flexy a:is(:focus, :hover),
+body>footer ul.about-nav.flexy a:is(:focus, :hover),
+body>footer ul.solutions-nav.flexy a:is(:focus, :hover) {
     color: var(--color-yellow);
 }
 
-nav ul ~ ul.about-nav,
-nav ul ~ ul.solutions-nav {
+nav ul~ul.about-nav,
+nav ul~ul.solutions-nav {
     padding: 0;
     gap: 0;
 }
@@ -2512,16 +2427,13 @@ nav ul ~ ul.solutions-nav {
     transition: scale 500ms linear 0s;
 }
 
-#streamlining-safety-checks
-    g#ring
-    .circle-node:is(:hover, :active, :focus, :target) {
+#streamlining-safety-checks g#ring .circle-node:is(:hover, :active, :focus, :target) {
     cursor: pointer;
     scale: 1.25;
     transform-origin: center;
 }
 
-#streamlining-safety-checks
-    g#ring:has(.circle-node:is(:hover, :active, :focus, :target)) {
+#streamlining-safety-checks g#ring:has(.circle-node:is(:hover, :active, :focus, :target)) {
     scale: 0.9;
     transition: scale 500ms linear 0s;
 }
@@ -2554,9 +2466,7 @@ nav ul ~ ul.solutions-nav {
     transition: all 250ms ease-in 0ms;
 }
 
-#streamlining-safety-checks
-    .cta-button
-    button[type="button"]:is(:focus, :hover) {
+#streamlining-safety-checks .cta-button button[type="button"]:is(:focus, :hover) {
     transition: all 250ms ease-out 0ms;
 }
 
@@ -2686,7 +2596,7 @@ nav p:is(.first-last, .total-results) {
     gap: 4rem;
 }
 
-#get-the-app .container figure > img {
+#get-the-app .container figure>img {
     flex: 0 1 50%;
     height: 10rem;
     width: 10rem;
@@ -2700,7 +2610,7 @@ nav p:is(.first-last, .total-results) {
     gap: 1.25rem;
 }
 
-#get-the-app > div > figure:nth-child(1) > a > img {
+#get-the-app>div>figure:nth-child(1)>a>img {
     width: 10rem;
 }
 
@@ -2736,18 +2646,9 @@ nav p:is(.first-last, .total-results) {
     transition: all 250ms ease-out 0s;
 }
 
-#get-the-app
-    div:has(figure:nth-of-type(1):is(:focus, :focus-within, :hover))
-    ~ footer
-    > pre:nth-of-type(1),
-#get-the-app
-    div:has(figure:nth-of-type(2):is(:focus, :focus-within, :hover))
-    ~ footer
-    > pre:nth-of-type(2),
-#get-the-app
-    div:has(figure:nth-of-type(3):is(:focus, :focus-within, :hover))
-    ~ footer
-    > pre:nth-of-type(3) {
+#get-the-app div:has(figure:nth-of-type(1):is(:focus, :focus-within, :hover))~footer>pre:nth-of-type(1),
+#get-the-app div:has(figure:nth-of-type(2):is(:focus, :focus-within, :hover))~footer>pre:nth-of-type(2),
+#get-the-app div:has(figure:nth-of-type(3):is(:focus, :focus-within, :hover))~footer>pre:nth-of-type(3) {
     opacity: 1;
     color: var(--accent-color-50);
     transition: all 250ms ease-out 0s;
@@ -2759,7 +2660,7 @@ nav p:is(.first-last, .total-results) {
     gap: 1rem;
 }
 
-.post > section.flexy.row:has(~ section.odd) {
+.post>section.flexy.row:has(~ section.odd) {
     flex-direction: row-reverse;
 }
 
@@ -2854,20 +2755,20 @@ a[href*="main-content"]:is(:focus, :hover) path {
     transition: all 250ms ease 0s;
 }
 
-.flexy.row > hgroup > :is(h1, h2, h3) {
+.flexy.row>hgroup> :is(h1, h2, h3) {
     line-height: 1.25;
 }
 
-.flexy.row > hgroup > :is(h1, h2, h3, p) {
+.flexy.row>hgroup> :is(h1, h2, h3, p) {
     width: fit-content;
 }
 
-.flexy:not(.row) > hgroup {
+.flexy:not(.row)>hgroup {
     border: 0;
     padding: 0;
 }
 
-.flexy.row > hgroup {
+.flexy.row>hgroup {
     border: 0;
     padding: 0;
     flex: 2 1 58rem;
@@ -2878,7 +2779,7 @@ a[href*="main-content"]:is(:focus, :hover) path {
     transform: none;
 }
 
-.flexy.row > figure {
+.flexy.row>figure {
     padding: 0;
     width: 20rem;
     flex: 0 0 20rem;
@@ -2963,34 +2864,34 @@ a[href*="main-content"]:is(:focus, :hover) path {
     background-attachment: local;
 }
 
-.home-template section.flexy.row > hgroup {
+.home-template section.flexy.row>hgroup {
     width: 50rem;
     flex-basis: 50rem;
     justify-content: flex-start;
 }
 
-.home-template section.flexy.row > figure {
+.home-template section.flexy.row>figure {
     width: 20rem;
     flex: 3 1 20rem;
 }
 
-.flexy.row > footer {
+.flexy.row>footer {
     transform: none;
 }
 
-.flexy:not(.row) > hgroup,
-.flexy:not(.row) > .container {
+.flexy:not(.row)>hgroup,
+.flexy:not(.row)>.container {
     direction: ltr;
     flex: 0 1 fit-content;
     align-content: flex-start;
     align-items: safe flex-start;
 }
 
-.flexy:not(.row) > .container {
+.flexy:not(.row)>.container {
     align-content: center;
 }
 
-.flexy:not(.row) > hgroup {
+.flexy:not(.row)>hgroup {
     flex: 0 1 fit-content;
 }
 
@@ -3033,7 +2934,7 @@ a[href*="main-content"]:is(:focus, :hover) path {
     -webkit-overflow-scrolling: touch;
 }*/
 
-#more-clients .container ~ p {
+#more-clients .container~p {
     text-align: start;
 }
 
@@ -3136,7 +3037,7 @@ a[href*="main-content"]:is(:focus, :hover) path {
     transform: scaleX(-1);
 }
 
-#compliance-app > figure > a > img {
+#compliance-app>figure>a>img {
     border-top-left-radius: 20em;
     border-bottom-left-radius: 15rem;
     -webkit-box-shadow: 1rem 0.5rem 0 var(--color-black-40);
@@ -3144,7 +3045,7 @@ a[href*="main-content"]:is(:focus, :hover) path {
     transition: box-shadow 250ms ease-in 0s;
 }
 
-#compliance-app > figure > a:is(:focus, :hover) > img {
+#compliance-app>figure>a:is(:focus, :hover)>img {
     -webkit-box-shadow: 1rem 0.5rem 0 var(--color-black-40);
     box-shadow: 1rem 0.5rem 0 var(--color-black-40);
     transition: box-shadow 250ms ease-out 0s;
@@ -3258,6 +3159,7 @@ a[href*="main-content"]:is(:focus, :hover) path {
 }
 
 @keyframes shake-it {
+
     0%,
     100% {
         transform: translateX(0) rotate(0deg);
@@ -3286,6 +3188,7 @@ a[href*="main-content"]:is(:focus, :hover) path {
 }
 
 @keyframes point-down {
+
     0%,
     100% {
         transform: translateY(0);
@@ -3317,6 +3220,7 @@ a[href*="main-content"]:is(:focus, :hover) path {
 }
 
 @keyframes point-right {
+
     0%,
     100% {
         transform: translateX(-1px);
@@ -3568,24 +3472,24 @@ fieldset.flexy {
     gap: 1rem;
 }
 
-.post > .heading.flexy.row {
+.post>.heading.flexy.row {
     min-height: auto;
     flex: 1 1 auto;
     gap: 3rem;
 }
 
-.post > .heading.flexy.row :is(hgroup, figure) {
+.post>.heading.flexy.row :is(hgroup, figure) {
     flex-grow: 1;
     flex-shrink: 1;
 }
 
-.post > .heading.flexy.row hgroup {
+.post>.heading.flexy.row hgroup {
     flex-basis: 55rem;
     width: 55rem;
     align-content: flex-start;
 }
 
-.post > .heading.flexy.row figure {
+.post>.heading.flexy.row figure {
     padding: 0;
     background-position: center center;
     background-attachment: local;
@@ -3601,7 +3505,7 @@ fieldset.flexy {
     mix-blend-mode: multiply;
 }
 
-.post > .heading.flexy.row figcaption {
+.post>.heading.flexy.row figcaption {
     display: none;
     position: absolute;
     padding: 0.25rem 1rem;
@@ -3613,11 +3517,11 @@ fieldset.flexy {
     background-color: var(--accent-color-50);
 }
 
-.post > .heading.flexy.row figcaption:hover {
+.post>.heading.flexy.row figcaption:hover {
     cursor: text;
 }
 
-.post > .heading.flexy.row hgroup {
+.post>.heading.flexy.row hgroup {
     text-align: start;
 }
 
@@ -3650,7 +3554,7 @@ fieldset.flexy {
     justify-content: center;
 }
 
-#check-our-vacancies > figure {
+#check-our-vacancies>figure {
     width: 17rem;
     flex: 0 1 17rem;
 }
@@ -3759,7 +3663,7 @@ fieldset.flexy {
     color: var(--accent-color);
 }
 
-#tabs-about article > p {
+#tabs-about article>p {
     text-align: center;
 }
 
@@ -3861,19 +3765,11 @@ form#join-newsletter a:is(:focus, :hover) {
     fill: var(--social-media-x);
 }
 
-.post
-    #sharing-is-caring
-    .social-icons
-    a[title="Pin on Pinterest"]:any-link
-    path {
+.post #sharing-is-caring .social-icons a[title="Pin on Pinterest"]:any-link path {
     fill: var(--social-media-pinterest);
 }
 
-.post
-    #sharing-is-caring
-    .social-icons
-    a[title="Share on WhatsApp"]:any-link
-    path {
+.post #sharing-is-caring .social-icons a[title="Share on WhatsApp"]:any-link path {
     fill: var(--social-media-whatsapp);
 }
 
@@ -3994,7 +3890,7 @@ ol {
     animation: display-none-to-flex 250ms ease-in-out 10ms 1 forwards;
 }
 
-#client-testimonials .container .post > * {
+#client-testimonials .container .post>* {
     flex: 1 1 40rem;
     width: 40rem;
     max-width: 100%;
@@ -4002,7 +3898,7 @@ ol {
     max-height: 100%;
 }
 
-#client-testimonials .container .post > div {
+#client-testimonials .container .post>div {
     position: relative;
     padding: 0 2.5rem;
 }
@@ -4382,12 +4278,12 @@ ol {
     width: fit-content;
 }
 
-#grab-coffee > div {
+#grab-coffee>div {
     flex: 0 1 fit-content;
     width: 85rem;
 }
 
-#grab-coffee > div > figure {
+#grab-coffee>div>figure {
     padding: 2rem;
     flex: 1 1 25rem;
     max-width: 100%;
@@ -4395,7 +4291,7 @@ ol {
     border-right: thin dashed currentColor;
 }
 
-#grab-coffee > div > form {
+#grab-coffee>div>form {
     padding: 2rem;
     flex: 0 1 50rem;
     width: 50rem;
@@ -4463,12 +4359,9 @@ header button[type="button"][data-html-symbol="trigram-for-heaven"] {
     transition: rotate 200ms linear 0s;
 }
 
-header
-    button[type="button"][data-html-symbol="trigram-for-heaven"]:is(
-        :focus,
-        :focus-within,
-        :hover
-    ) {
+header button[type="button"][data-html-symbol="trigram-for-heaven"]:is( :focus,
+    :focus-within,
+    :hover) {
     transform: none;
     -webkit-box-shadow: none;
     box-shadow: none;
@@ -4511,8 +4404,7 @@ div.kg-card.kg-toggle-card[data-kg-toggle-state="close"] .kg-toggle-heading {
 }
 
 #faq details summary h5::before,
-div.kg-card.kg-toggle-card[data-kg-toggle-state="close"]
-    .kg-toggle-heading::before {
+div.kg-card.kg-toggle-card[data-kg-toggle-state="close"] .kg-toggle-heading::before {
     content: "\002B";
     padding: 0 0.5rem;
     color: var(--accent-color-100);
@@ -4527,16 +4419,14 @@ div.kg-card.kg-toggle-card[data-kg-toggle-state="close"]
     align-items: center;
 }
 
-div.kg-card.kg-toggle-card[data-kg-toggle-state="close"]
-    .kg-toggle-heading::before {
+div.kg-card.kg-toggle-card[data-kg-toggle-state="close"] .kg-toggle-heading::before {
     left: -1.75rem;
     top: 0.75rem;
     border-radius: 4px;
 }
 
 #faq details[open] summary h5::before,
-div.kg-card.kg-toggle-card[data-kg-toggle-state="open"]
-    .kg-toggle-heading::before {
+div.kg-card.kg-toggle-card[data-kg-toggle-state="open"] .kg-toggle-heading::before {
     content: "\2212";
     padding: 0 0.5rem;
     color: var(--color-white);
@@ -4551,8 +4441,7 @@ div.kg-card.kg-toggle-card[data-kg-toggle-state="open"]
     align-items: center;
 }
 
-div.kg-card.kg-toggle-card[data-kg-toggle-state="open"]
-    .kg-toggle-heading::before {
+div.kg-card.kg-toggle-card[data-kg-toggle-state="open"] .kg-toggle-heading::before {
     left: -1.75rem;
     top: 0.75rem;
     border-radius: 4px;
@@ -4588,7 +4477,7 @@ form#search-support input[type="submit"] {
     max-width: inherit;
 }
 
-#browse-tag > hgroup {
+#browse-tag>hgroup {
     height: auto;
     width: 100dvw;
     flex: 0 1 100dvw;
@@ -4619,7 +4508,7 @@ form#search-support input[type="submit"] {
     gap: 0.25rem;
 }
 
-#browse-tag > .container {
+#browse-tag>.container {
     align-items: flex-start;
     gap: 3rem;
 }
@@ -4629,14 +4518,14 @@ form#search-support input[type="submit"] {
     width: 60rem;
 }
 
-#browse-tag .container .post > *:is(hgroup, figure) {
+#browse-tag .container .post>*:is(hgroup, figure) {
     border: 0;
     flex: 1 0 0%;
     width: 40rem;
     height: auto;
 }
 
-#browse-tag .container .post > hgroup {
+#browse-tag .container .post>hgroup {
     padding: 1rem;
     flex: 2 1 40rem;
     width: 40rem;
@@ -4644,7 +4533,7 @@ form#search-support input[type="submit"] {
     gap: 0.5rem;
 }
 
-#browse-tag .container .post > hgroup h3 {
+#browse-tag .container .post>hgroup h3 {
     line-height: 1.25;
     font-size: 1.5rem;
 }
@@ -4653,11 +4542,11 @@ form#search-support input[type="submit"] {
     text-decoration: none;
 }
 
-#browse-tag .container .post > hgroup a:any-link:not(:active, :focus, :hover) {
+#browse-tag .container .post>hgroup a:any-link:not(:active, :focus, :hover) {
     text-decoration: none;
 }
 
-#browse-tag .container .post > figure {
+#browse-tag .container .post>figure {
     margin: 1rem;
     margin-right: 0;
     padding: 0;
@@ -4695,13 +4584,7 @@ form#search-support input[type="submit"] {
     font-size: 0.85rem;
 }
 
-#browse-tag
-    > div.container.disable-scrollbar.flexy.row
-    > article:nth-child(1)
-    > hgroup
-    > figure
-    > a
-    > div.kg-bookmark-thumbnail {
+#browse-tag>div.container.disable-scrollbar.flexy.row>article:nth-child(1)>hgroup>figure>a>div.kg-bookmark-thumbnail {
     width: 12rem;
 }
 
@@ -4712,7 +4595,7 @@ form#search-support input[type="submit"] {
     max-height: none;
 }
 
-#browse-tag .post hgroup figure div #browse-tag .post hgroup figure > div {
+#browse-tag .post hgroup figure div #browse-tag .post hgroup figure>div {
     padding: 0.5rem;
 }
 
@@ -4726,11 +4609,11 @@ form#search-support input[type="submit"] {
     gap: 0.5rem;
 }
 
-.post .cards > p {
+.post .cards>p {
     text-align: center;
 }
 
-.post .cards > p.get-posts-error {
+.post .cards>p.get-posts-error {
     display: none;
 }
 
@@ -4947,9 +4830,7 @@ form#search-support input[type="submit"] {
 .post-template.tag-solutions .post [data-slug="communication"],
 .post-template.tag-solutions .post [data-slug="estates"],
 .post-template.tag-solutions .post [data-slug="billing-system"],
-.post-template.tag-solutions
-    .post
-    [data-slug="data-integration-and-transformation"] {
+.post-template.tag-solutions .post [data-slug="data-integration-and-transformation"] {
     flex-direction: row-reverse;
 }
 
@@ -5262,14 +5143,13 @@ body:has(hgroup.error) section:has([data-divider="top"]) {
 body {
     font-family: var(--gh-font-body, var(--font-family));
 }
+
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-    font-family: var(
-        --gh-font-heading,
-        var(--gh-font-body, var(--font-family))
-    );
+    font-family: var(--gh-font-heading,
+            var(--gh-font-body, var(--font-family)));
 }

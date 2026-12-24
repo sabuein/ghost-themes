@@ -53,7 +53,7 @@
         padding: 1rem 3rem;
     }
 
-    body.post-template *.post #content *.content-body > * {
+    body.post-template *.post #content *.content-body>* {
         width: 80%;
     }
 
@@ -111,7 +111,7 @@
         overflow-x: scroll;
     }
 
-    body.post-template *.post #content *.content-body > * {
+    body.post-template *.post #content *.content-body>* {
         width: 85%;
     }
 
@@ -128,7 +128,7 @@
         padding: .25rem;
     }
 
-    body.post-template *.post #content *.content-body > * {
+    body.post-template *.post #content *.content-body>* {
         width: 90%;
     }
 
@@ -240,7 +240,7 @@
         font-size: 2.25rem;
     }
 
-    body.post-template *.post #content *.content-body > * {
+    body.post-template *.post #content *.content-body>* {
         width: 100dvw;
         max-width: 100%;
     }
