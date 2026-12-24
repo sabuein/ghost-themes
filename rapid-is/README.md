@@ -3,7 +3,7 @@
 A custom Ghost theme for Rapid Information Systems.
 
 - **Live site:** [rapid-is.co.uk](https://www.rapid-is.co.uk/)
-- **Version:** 1.0.0 · **Ghost:** `>=6.67.0` · **Licence:** [MIT](LICENSE)
+- **Version:** 1.1.0 · **Ghost:** `>=6.67.0` · **Licence:** [MIT](LICENSE)
 - **Author:** [Salaheddin AbuEin](https://abuein.dev/)
 
 ## Server configuration
