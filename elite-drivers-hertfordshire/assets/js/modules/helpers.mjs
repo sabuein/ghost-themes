@@ -351,65 +351,6 @@ const sharingFiles = async () => {
     }
 };
 
-const cachingBasics = async () => {
-    if ("caches" in window) {
-
-        const appName = "elite-drivers-",
-            version = "v1:",
-            sw_caches = {
-                assets: {
-                    name: `${appName}${version}assets`,
-                    drivers: {
-                        name: `${appName}${version}drivers`,
-                        limit: 50
-                    },
-                    cars: {
-                        name: `${appName}${version}cars`,
-                        limit: 10
-                    }
-                }
-            };
-        // Yay! The Cache API is accessible as caches.
-        const app_cache = await caches.open(sw_caches.assets.name);
-
-        // Add a single Request
-        app_cache.add("/path/to/resource.ext"); // requests the resource and adds it to the cache
-        app_cache.add(new Request("/path/to/resource.ext")); // does the same thing
-        app_cache.put("/path/to/resource.ext"); // same again, but using put()
-
-        // Add a bunch of Requests
-        const app_files = [
-            "/path/to/resource-1.ext",
-            "/path/to/resource-2.ext"
-        ];
-
-        app_cache.addAll(app_files);
-        // requests & caches all of them
-
-        // generates a new synthetic response & 
-        // caches it as though it was 
-        // "/path/to/generated.json"
-        app_cache.put(
-            "/path/to/generated.json",
-            new Response('{ "generated_by": "my service worker" }')
-        );
-
-        // Store a non-CORS/3rd party Request
-        app_cache.put("https://another.tld/resource.ext");
-
-        const response = await app_cache.match("/path/to/generated.json");
-
-        if (false) cache.delete("/path/to/generated.json");
-    }
-};
-
-// Check if the API is supported
-if ('setAppBadge' in navigator) {
-    navigator.setAppBadge(2).catch((error) => {
-        // Code to handle an error
-    });
-}
-
 const removeBadge = () => {
     navigator.clearAppBadge();
     // or
@@ -507,7 +448,7 @@ const clearSiteData = () => {
                 qs("*.confirmation-message").remove();
                 window.location.reload();
             }, 3000);
-            
+
         }
     } catch (error) {
         console.log(error);

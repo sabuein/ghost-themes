@@ -4,22 +4,6 @@ const id = (id) => document.getElementById(id),
     qs = (selector) => document.querySelector(selector),
     qsa = (selector) => document.querySelectorAll(selector);
 
-
-const offlineDetection = () => {
-    try {
-        window.addEventListener("online", () => console.log("You are online!"));
-        window.addEventListener("offline", () => {
-            console.log("Oh no, you lost your network connection.");
-            navigator.serviceWorker.controller.postMessage({
-                type: `IS_OFFLINE`
-                // add more properties if needed
-            });
-        });
-    } catch (error) {
-        console.log(error);
-    }
-};
-
 const getFileSize = (numberOfBytes) => {
     const units = [
         "B",
@@ -277,139 +261,6 @@ const setCountries = () => {
     }
 };
 
-const registerServiceWorker = (env = "LIVE") => {
-    if (!("serviceWorker" in navigator)) false;
-    // Wait to not block other work
-    window.addEventListener("load", async () => {
-        try {
-            let registration;
-            // Use ES Module version of our Service Worker in development
-            if (env === "DEV") {
-                registration = await navigator.serviceWorker.register("/service-worker.mjs", {
-                    scope: "/"
-                });
-                console.log("Service worker registered in development! 😎", registration);
-            } else {
-                // In production, use the normal service worker registration
-                // registration = await navigator.serviceWorker.register("/service-worker.js");
-                registration = await navigator.serviceWorker.register("/service-worker.mjs", {
-                    scope: "/"
-                });
-                console.log("Service worker registered in production! 😎", registration);
-            }
-            addAppInstallButton();
-
-        } catch (error) {
-            console.log("😥 Service worker registration failed: ", error);
-        }
-    });
-
-    if (navigator.serviceWorker.controller) {
-        window.addEventListener("load", function () {
-            navigator.serviceWorker.controller.postMessage({
-                type: `CLEAN_UP`
-                // add more properties if needed
-            });
-        });
-    }
-};
-
-// Shares a link with the Web Share API
-const sharingLinks = async () => {
-    const shareData = {
-        title: "PWinter",
-        text: "Design your own PWA Logo.",
-        url: "https://diek.us/pwinter",
-    };
-    try {
-        await navigator.share(shareData);
-        console.log('PWinter shared!');
-    } catch (e) {
-        console.error(e);
-    }
-};
-
-// Shares a file with the Web Share API
-const sharingFiles = async () => {
-    let fileToShare = createFileForSharing(preparePWALogoforSVG()),
-        filesArray = [];
-
-    filesArray[0] = fileToShare;
-    if (navigator.canShare && navigator.canShare({ files: filesArray })) {
-        try {
-            await navigator.share({
-                files: filesArray,
-                title: 'My PWA Logo',
-                text: 'Custom PWA logo from The PWinter.'
-            });
-            console.log('Share was successful.');
-        } catch (error) {
-            console.log('Sharing failed', error);
-        }
-    } else {
-        console.log(`System doesn't support sharing.`);
-    }
-};
-
-const cachingBasics = async () => {
-    if ("caches" in window) {
-
-        const appName = "elite-drivers-",
-            version = "v1:",
-            sw_caches = {
-                assets: {
-                    name: `${appName}${version}assets`,
-                    drivers: {
-                        name: `${appName}${version}drivers`,
-                        limit: 50
-                    },
-                    cars: {
-                        name: `${appName}${version}cars`,
-                        limit: 10
-                    }
-                }
-            };
-        // Yay! The Cache API is accessible as caches.
-        const app_cache = await caches.open(sw_caches.assets.name);
-
-        // Add a single Request
-        app_cache.add("/path/to/resource.ext"); // requests the resource and adds it to the cache
-        app_cache.add(new Request("/path/to/resource.ext")); // does the same thing
-        app_cache.put("/path/to/resource.ext"); // same again, but using put()
-
-        // Add a bunch of Requests
-        const app_files = [
-            "/path/to/resource-1.ext",
-            "/path/to/resource-2.ext"
-        ];
-
-        app_cache.addAll(app_files);
-        // requests & caches all of them
-
-        // generates a new synthetic response & 
-        // caches it as though it was 
-        // "/path/to/generated.json"
-        app_cache.put(
-            "/path/to/generated.json",
-            new Response('{ "generated_by": "my service worker" }')
-        );
-
-        // Store a non-CORS/3rd party Request
-        app_cache.put("https://another.tld/resource.ext");
-
-        const response = await app_cache.match("/path/to/generated.json");
-
-        if (false) cache.delete("/path/to/generated.json");
-    }
-};
-
-// Check if the API is supported
-if ('setAppBadge' in navigator) {
-    navigator.setAppBadge(2).catch((error) => {
-        // Code to handle an error
-    });
-}
-
 const removeBadge = () => {
     navigator.clearAppBadge();
     // or
@@ -435,7 +286,7 @@ const addAppInstallButton = () => {
 
     const installButton = id("appInstallBtn"),
         installed = window.localStorage.getItem("isAppInstalled");
-    
+
     // Get the install button.
     /*
     const installButton = document.createElement("button");
@@ -494,18 +345,6 @@ const addAppInstallButton = () => {
     }
 };
 
-const subscribeForPush = async () => {
-    const registration = await navigator.serviceWorker.ready;
-
-    const pushSubscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true, // Should be always true as currently browsers only support explicitly visible notifications
-        applicationServerKey: "publicKey from Step 1 converted to Uint8Array"
-    });
-
-    // Send push subscription to our server to persist it
-    saveSubscription(pushSubscription);
-};
-
 const clearSiteData = () => {
     try {
         if (confirm("Are you sure you want to clear site data?")) {
@@ -513,7 +352,6 @@ const clearSiteData = () => {
             clearLocalStorage();
             clearSessionStorage();
             clearIndexedDB();
-            clearWebSQL();
             clearCookies();
             clearCacheStorage();
             // Show confirmation message
@@ -525,7 +363,7 @@ const clearSiteData = () => {
                 qs("*.confirmation-message").remove();
                 window.location.reload();
             }, 3000);
-            
+
         }
     } catch (error) {
         console.log(error);
@@ -570,27 +408,6 @@ const clearIndexedDB = () => {
     }
 };
 
-const clearWebSQL = () => {
-    // Clear all WebSQL databases:
-    if (window.openDatabase) {
-        // Assuming databases are known or can be listed somehow
-        const dbs = ["db1", "db2"]; // Replace with your actual DB names or a method to retrieve them
-        dbs.forEach(dbName => {
-            const db = openDatabase(dbName, '1.0', '', 2 * 1024 * 1024);
-            db.transaction(tx => {
-                tx.executeSql("SELECT name FROM sqlite_master WHERE type='table'", [], (tx, results) => {
-                    for (let i = 0; i < results.rows.length; i++) {
-                        const tableName = results.rows.item(i).name;
-                        tx.executeSql(`DROP TABLE IF EXISTS ${tableName}`);
-                    }
-                });
-            });
-        });
-    } else {
-        console.warn("WebSQL is not supported in this browser.");
-    }
-};
-
 const clearCookies = () => {
     // Clear all cookies, including third-party cookies
     document.cookie.split(";").forEach(cookie => {
@@ -618,10 +435,7 @@ export {
     qs,
     qsa,
     getFileSize,
-    offlineDetection,
     setCountries,
-    registerServiceWorker,
-    sharingLinks,
-    sharingFiles,
+    addAppInstallButton,
     clearSiteData
 };

@@ -1,4 +1,5 @@
 # General
+**/partials/vendor/
 **/assets/labs/
 **/*.zip
 ghost.local.json

@@ -3,7 +3,7 @@
     "lang": "en",
     "name": "Starter Kit",
     "short_name": "Starter",
-    "description": "A simple PWA to indicate a Ghost site is under construction.",
+    "description": "A simple PWA to indicate a Ghost site by AbuEin Technologies.",
     "id": "./?launcher=homescreen",
     "start_url": "./?launcher=homescreen",
     "launch_handler": {
@@ -15,19 +15,11 @@
     "scope": "./",
     "display": "standalone",
     "display_override": [
-        "window-controls-overlay",
-        "fullscreen",
+        "standalone",
         "minimal-ui"
     ],
-    "orientation": "portrait-primary",
     "theme_color": "#6200ea",
     "background_color": "#6200ea",
-    "protocol_handlers": [
-        {
-            "protocol": "web+service",
-            "url": "./services?type=%s"
-        }
-    ],
     "icons": [
         {
             "src": "assets/images/windows11/SmallTile.scale-100.png",
@@ -487,34 +479,6 @@
             "sizes": "1080x720",
             "type": "image/webp",
             "label": "Our car"
-        }
-    ],
-    "related_applications": [
-        {
-            "platform": "webapp",
-            "url": "https://abuein.com/app.webmanifest"
-        },
-        {
-            "platform": "webapp",
-            "url": "https://abuein.dev/app.webmanifest"
-        },
-        {
-            "platform": "play",
-            "url": "https://play.google.com/store/apps/details?id=com.abuein.dev",
-            "id": "com.abuein.dev"
-        },
-        {
-            "platform": "itunes",
-            "url": "https://itunes.apple.com/app/abuein-dev/id123456789"
-        },
-        {
-            "platform": "windows",
-            "url": "https://apps.microsoft.com/store/detail/abuein-dev/id123456789"
-        }
-    ],
-    "url_handlers": [
-        {
-            "origin": "https://abuein.dev/"
         }
     ]
 }

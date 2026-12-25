@@ -42,14 +42,16 @@
         <script type="importmap">
             {
                 "imports": {
-                    "back-to-top": "/assets/js/ui/back-to-top.mjs",
-                    "contact": "/assets/js/ui/contact-form.mjs",
-                    "cookies": "/assets/js/ui/cookies.mjs",
-                    "dialog": "/assets/js/ui/dialog.mjs",
-                    "popover": "/assets/js/ui/popover.mjs",
-                    "toast": "/assets/js/ui/toast.mjs",
-                    "audio": "/assets/js/utils/audio.mjs",
-                    "theme": "/assets/js/utils/theme.mjs"
+                    "back-to-top": "{{asset 'js/ui/back-to-top.mjs'}}",
+                    "contact": "{{asset 'js/ui/contact-form.mjs'}}",
+                    "cookies": "{{asset 'js/ui/cookies.mjs'}}",
+                    "dialog": "{{asset 'js/ui/dialog.mjs'}}",
+                    "popover": "{{asset 'js/ui/popover.mjs'}}",
+                    "toast": "{{asset 'js/ui/toast.mjs'}}",
+                    "/assets/js/ui/toast.mjs": "{{asset 'js/ui/toast.mjs'}}",
+                    "audio": "{{asset 'js/utils/audio.mjs'}}",
+                    "/assets/js/utils/audio.mjs": "{{asset 'js/utils/audio.mjs'}}",
+                    "theme": "{{asset 'js/utils/theme.mjs'}}"
                 }
             }
         </script>

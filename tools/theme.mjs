@@ -31,7 +31,7 @@ import {
     readFileSync, readlinkSync, rmSync, symlinkSync
 } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cp, rm } from "node:fs/promises";
 
@@ -162,27 +162,42 @@ function scanZip(s) {
 }
 
 // Copy shared package files into a theme so Ghost can serve them from its own assets.
+// Replaces vendor() in tools/theme.mjs. Each shared package says where it goes in a theme,
+// in its own package.json:
+//   packages/pwa/package.json       "ghostTheme": { "target": "assets/js/vendor/ghost-pwa" }
+//   packages/ui/package.json        "ghostTheme": { "target": "assets/js/vendor/ui" }
+//   packages/partials/package.json  "ghostTheme": { "target": "partials/vendor" }
+// Each theme opts in, in its package.json:
+//   "ghostPackages": ["pwa", "ui", "partials"]
+// ("ghostPwa": true still works and means ["pwa"].)
+//
+// Make each theme's "scan" script vendor first, or gscan reports vendored partials as missing:
+//   "scan": "node ../tools/theme.mjs vendor && gscan ."
+const SKIP = /(?:^|[\\/])(?:node_modules|package\.json|README\.md|CHANGELOG\.md|tests?)(?:[\\/]|$)/;
+
 async function vendor(s) {
-    // opt in: "ghostPwa": true
-    if (!s.pkg.ghostPwa) return;
-    const src = join(REPO_ROOT, "packages", "pwa");
-    const out = join(THEME_DIR, "assets", "js", "vendor", "ghost-pwa");
-    await rm(out, { recursive: true, force: true });
-    await cp(src, out, {
-        recursive: true,
-        filter: (p) => !p.includes("node_modules") && !p.endsWith("package.json")
-    });
-    ok(`Vendored packages/pwa → ${out}`);
+    const wanted = s.pkg.ghostPackages ?? (s.pkg.ghostPwa ? ["pwa"] : []);
+    for (const name of wanted) {
+        const src = join(REPO_ROOT, "packages", name);
+        const meta = existsSync(join(src, "package.json")) ? readJson(join(src, "package.json")) : null;
+        const target = meta?.ghostTheme?.target;
+        if (!target) fail(`packages/${name}/package.json needs "ghostTheme": { "target": "..." }`);
+        const out = join(THEME_DIR, target);
+        if (!out.startsWith(THEME_DIR + sep)) fail(`Target for ${name} must stay inside the theme.`);
+        await rm(out, { recursive: true, force: true });
+        await cp(src, out, { recursive: true, filter: (p) => !SKIP.test(relative(src, p)) });
+        ok(`Vendored packages/${name} → ${target}`);
+    }
 }
 
 const COMMANDS = {
-    start: (s) => ghost(s, "start"),
+    start: async (s) => { await vendor(s); ghost(s, "start"); },
     stop: (s) => ghost(s, "stop"),
     restart: (s) => ghost(s, "restart"),
     update: (s) => ghost(s, "update"),
     log: (s) => ghost(s, "log"),
     debug: (s) => ghost(s, "run", ["-D"]),
-    link,
+    link: async (s) => { await vendor(s); link(s); },
     unlink,
     zip,
     "scan-zip": scanZip,

@@ -70,7 +70,9 @@
         "scan": "gscan .",
         "zip": "npm run build --if-present && node ../tools/theme.mjs zip",
         "scan:zip": "npm run zip && node ../tools/theme.mjs scan-zip",
-        "test": "npm run scan"
+        "test": "npm run scan",
+        "vendor": "node ../tools/theme.mjs vendor"
     },
-    "type": "module"
+    "type": "module",
+    "ghostPwa": true
 }
