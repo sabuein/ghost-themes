@@ -3,7 +3,7 @@
     "lang": "en",
     "name": "Starter Kit",
     "short_name": "Starter",
-    "description": "A simple PWA to indicate a Ghost site by AbuEin Technologies.",
+    "description": "A simple PWA starter kit for Ghost sites built by AbuEin Technologies.",
     "id": "./?launcher=homescreen",
     "start_url": "./?launcher=homescreen",
     "launch_handler": {

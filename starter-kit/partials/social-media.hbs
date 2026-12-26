@@ -1,1 +1,8 @@
-social-media
+<!-- partials/social-media.hbs -->
+<ul class="social-media">
+    {{#social_accounts @site}}
+    <li><a href="{{href}}" title="{{name}}" target="_blank" rel="noopener noreferrer" aria-label="{{name}}">{{#> (concat "brands/" type)}}<span>{{name}}</span>{{/undefined}}</a></li>
+    {{else}}
+    <li>No social accounts connected yet&period;</li>
+    {{/social_accounts}}
+</ul>

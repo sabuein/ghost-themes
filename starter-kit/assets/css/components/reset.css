@@ -15,6 +15,8 @@
   --fg: #eee;
   --muted: #999;
   --card: #1c1c1c;
+  --font-size-base: 100%;
+  --header-height: 4rem;
 }
 
 [data-theme="light"] {

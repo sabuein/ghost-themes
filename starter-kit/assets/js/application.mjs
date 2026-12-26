@@ -27,7 +27,7 @@ if (cookies) {
 }
 
 /* ---------- MENU ---------- */
-const menuButton = qs(`button[data-html-symbol="trigram-for-heaven"]`);
+const menuButton = qs(`button[data-action="menu"]`);
 const menu = qs(`ul.primary-nav`);
 if (menuButton && menu) {
     menuButton.addEventListener("click", () => menu.classList.toggle("menu-visible"));

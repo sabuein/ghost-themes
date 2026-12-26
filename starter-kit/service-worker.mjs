@@ -6,7 +6,7 @@
 */
 "use strict";
 
-const VERSION = "v4";
+const VERSION = "v5";
 
 importScripts(`/assets/js/vendor/ghost-pwa/sw-core.js?v=${VERSION}`);
 
@@ -19,7 +19,6 @@ self.GhostPWA.start({
         "/app.webmanifest",
         "/assets/css/screen.css",
         "/assets/js/application.mjs",
-        "/assets/js/mods/ghost.mjs",
         "/assets/js/mods/helpers.mjs",
         "/assets/js/mods/view.mjs",
         "/assets/js/vendor/ghost-pwa/register.mjs"

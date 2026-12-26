@@ -1,0 +1,11 @@
+<!-- partials/navigation.hbs -->
+{{#if isSecondary}}
+<ul class="nav-secondary secondary-nav" role="menu">
+    {{#foreach navigation}}<li class="{{link_class for=(url) class=(concat "nav-" slug)}}" role="menuitem"><a href="{{url absolute="true"}}" title="{{label}}" target="_top">{{label}}</a></li>{{/foreach}}
+</ul>
+{{else}}
+<ul class="nav-primary primary-nav" role="menu">
+    <li class="nav-close" role="menuitem"><button type="button" title="Close menu" aria-label="Close menu">&cross; Close</button></li>
+    {{#foreach navigation}}<li class="{{link_class for=(url) class=(concat "nav-" slug)}}" role="menuitem"><a href="{{url absolute="true"}}" title="{{label}}" target="_top">{{label}}</a></li>{{/foreach}}
+</ul>
+{{/if}}

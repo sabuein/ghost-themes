@@ -1,12 +1,4 @@
-<article>
-    <hgroup>
-        <h3>{{title}}</h3>
-        <div>
-            <p>Written by: {{authors separator=", "}}</p>
-            <p>keywords: {{tags separator=", "}}</p>
-        </div>
-    </hgroup>
-    <div>
-        <p><a href="{{slug}}">{{title}}</a></p>
-    </div>
-</article>
+<!-- partials/loop.hbs -->
+<div class="loop-grid">
+    {{#foreach posts}}{{> "post-card"}}{{else}}<p class="loop-empty">There are no posts yet&period;</p>{{/foreach}}
+</div>

@@ -1,1 +1,16 @@
-portal-links
+<!-- partials/portal-links.hbs -->
+<aside class="portal-links">
+    <hgroup>
+        <h3>Members</h3>
+        <p>Sign in, sign up or manage your account&period;</p>
+    </hgroup>
+    <div class="container">
+        <ul role="menu">
+            <li><a href="{{@site.url}}/#/portal/signin" title="Sign in" target="_top" rel="opener" data-portal="signin">Sign in</a></li>
+            <li><a href="{{@site.url}}/#/portal/signup" title="Sign up" target="_top" rel="opener" data-portal="signup">Sign up</a></li>
+            <li><a href="{{@site.url}}/#/portal/account" title="Account" target="_top" rel="opener" data-portal="account">Account</a></li>
+            <li><a href="{{@site.url}}/#/portal/account/plans" title="Plans" target="_top" rel="opener" data-portal="account/plans">Plans</a></li>
+            <li><a href="javascript: return false;" title="Sign out" target="_top" rel="opener" data-members-signout="">Sign out</a></li>
+        </ul>
+    </div>
+</aside>

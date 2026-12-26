@@ -1,1 +1,10 @@
 <!-- error-4xx.hbs -->
+{{!< default}}
+<section class="error-content">
+    <hgroup>
+        <h1 class="error-code">{{statusCode}}</h1>
+        <p class="error-description">{{message}}</p>
+    </hgroup>
+    <p>Something went wrong with that request&period;</p>
+    <a class="error-link" href="{{@site.url}}">Go to the front page &rarr;</a>
+</section>

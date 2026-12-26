@@ -1,0 +1,43 @@
+/* Responsive breakpoints */
+
+@media (max-width: 920px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .primary-nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .primary-nav.menu-visible {
+        display: flex;
+    }
+
+    .nav-close {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .hero hgroup {
+        flex: 1 1 100%;
+    }
+}
+
+@media (min-width: 921px) {
+    .nav-close {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .app {
+        padding: 2rem 1rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+}

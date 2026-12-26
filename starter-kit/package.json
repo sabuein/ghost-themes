@@ -27,10 +27,6 @@
     "engines": {
         "ghost": ">=6.67.0"
     },
-    "screenshots": {
-        "desktop": "assets/screenshot-desktop.jpg",
-        "mobile": "assets/screenshot-mobile.jpg"
-    },
     "config": {
         "posts_per_page": 10,
         "card_assets": true,
@@ -41,6 +37,33 @@
             "m": { "width": 600 },
             "l": { "width": 1200 },
             "xl": { "width": 2000 }
+        },
+        "custom": {
+            "contact_phone": {
+                "type": "text",
+                "default": "",
+                "description": "Phone number shown in the footer and contact CTA."
+            },
+            "contact_email": {
+                "type": "text",
+                "default": "",
+                "description": "Email address shown in the footer."
+            },
+            "contact_address": {
+                "type": "text",
+                "default": "",
+                "description": "Postal address shown in the footer."
+            },
+            "whatsapp_number": {
+                "type": "text",
+                "default": "",
+                "description": "WhatsApp number in international format, digits only."
+            },
+            "support_banner_url": {
+                "type": "text",
+                "default": "",
+                "description": "Optional ribbon link. Leave empty to hide the ribbon."
+            }
         }
     },
     "gpm": {
@@ -51,7 +74,9 @@
         ]
     },
     "themeZip": {
-        "exclude": []
+        "exclude": [
+            "**/*.ghost.*.json"
+        ]
     },
     "scripts": {
         "start": "node ../tools/theme.mjs start",
@@ -66,7 +91,8 @@
         "zip": "npm run build --if-present && node ../tools/theme.mjs zip",
         "scan:zip": "npm run zip && node ../tools/theme.mjs scan-zip",
         "test": "npm run scan",
-        "vendor": "node ../tools/theme.mjs vendor"
+        "vendor": "node ../tools/theme.mjs vendor",
+        "demo": "node ../tools/demo-content.mjs"
     },
     "type": "module",
     "ghostPwa": true
