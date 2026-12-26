@@ -11,6 +11,35 @@ package-lock.json
 **/z23/**/*.txt
 **/assets/js/vendor/
 
+# --- AI Coding Agents (local state & personal overrides) ---
+
+# Claude Code (keep .claude/settings.json & CLAUDE.md tracked if shared with team)
+.claude/settings.local.json
+.claude/*.local.*
+.claude/projects/
+.claude/todos/
+.claude/cache/
+.claude/logs/
+CLAUDE.local.md
+
+# CodeWhale (uses ~/.deepseek globally; ignore any local workspace state/receipts)
+.codewhale/
+.deepseek/
+
+# Cursor, Windsurf, Cline, Aider, Copilot, & generic agent scratchpads
+.cursor/*
+!.cursor/rules/
+.windsurf/*
+!.windsurf/rules/
+.clinerules/
+.aider*
+!.aider.conf.yml
+.continue/
+.roo/
+.kilocode/
+.agent/
+.agents/
+
 # Logs
 logs
 *.log
