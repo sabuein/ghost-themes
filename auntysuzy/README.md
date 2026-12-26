@@ -13,7 +13,7 @@ A theme for sole traders.
 - Installable PWA, with a web app manifest, a service worker and an offline page
 - Translations: English, Spanish
 - Ghost members, sign-up and account pages
-- Shop powered by [Snipcart](https://snipcart.com/)
+- Shop powered by [SumUp](https://www.sumup.com/en-gb/)
 
 ## Getting started
 

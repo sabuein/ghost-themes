@@ -17,16 +17,7 @@
 		<link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials" />
 		<link rel="shortcut icon" href="{{asset 'images/favicons/favicon.ico'}}" sizes="any" />
 		<link rel="icon" href="{{asset 'images/favicons/favicon.svg'}}" type="image/svg+xml" />
-		<link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.7.1/default/snipcart.css" integrity="sha384-2CFYVwYM/ovGGbUAeG1VSq3vHWwqAaYiMcvqdfmDxMeaYVUR0iLklfXbqRpof3wm" crossorigin="anonymous" />
 		<link rel="stylesheet" href="{{asset 'css/screen.css'}}" type="text/css" />
-		
-			<script type="importmap">
-			    {
-			        "imports": {
-			            "prices": "{{asset 'js/mods/productPricing.mjs'}}"
-			        }
-			    }
-			</script>
 		<title>{{#is "home"}}{{@site.title}} &mdash; {{@site.description}}{{else}}{{#is "post"}}{{#post}}{{title}}{{/post}}{{else}}{{meta_title page=(t "Page %")}}{{/is}} &mdash; {{@site.title}}{{/is}}</title>
 		{{ghost_head}}
 	</head>
@@ -39,12 +30,7 @@
 		{{> "site-footer"}}
     {{> "install-pwa"}}
 	{{> "cookie"}}
-	<script type="module" src="{{asset 'js/application.mjs'}}"></script>
 	<script type="module" src="{{asset 'js/pwa.mjs'}}"></script>
-	<!--
-	<script async src="https://cdn.snipcart.com/themes/v3.7.1/default/snipcart.js"></script>
-<div hidden id="snipcart" data-api-key="MGU0NDZkODUtNGYwYS00ZmUxLThmNTEtYmE3YzdiZGJiN2I3NjM4OTg2NzI5MDk4NTMyMjUw"></div>
--->
 	{{ghost_foot}}
 	</body>
 </html>

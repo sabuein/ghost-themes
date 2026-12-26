@@ -17,7 +17,7 @@ accessible, and most are installable as progressive web apps (PWAs).
 | [247lep](247lep/) | Plumbing and heating services | [247lep.co.uk](https://247lep.co.uk/) | 1.1.0 |
 | [2n1](2n1/) | UK-based holding company | [2n1.co.uk](https://2n1.co.uk/) | 1.0.1 |
 | [abuein-dev](abuein-dev/) | Personal site with RTL support | [abuein.dev](https://abuein.dev/) | 0.1.0 |
-| [auntysuzy](auntysuzy/) | Sole traders, with a Snipcart shop | [auntysuzy.co.uk](https://auntysuzy.co.uk/) | 0.1.0 |
+| [auntysuzy](auntysuzy/) | Sole traders, with a SumUp shop | [auntysuzy.co.uk](https://auntysuzy.co.uk/) | 0.1.0 |
 | [bdde-zawake](bdde-zawake/) | Arabic/RTL e-commerce for Zawake | [zawake.com](https://zawake.com/) | 1.0.0 |
 | [dar-abuein](dar-abuein/) | Publishing with RTL (Arabic) support | [abuein.com](https://abuein.com/) | 1.0.0 |
 | [elite-drivers-hertfordshire](elite-drivers-hertfordshire/) | Airport transfers and ground transport | [servex.business](https://servex.business/) | 0.5.0 |

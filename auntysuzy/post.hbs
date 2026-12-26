@@ -47,12 +47,7 @@
 
         {{#primary_tag}}<div class="primary-tag">
             <a href="{{url}}">{{name}}</a>
-            {{!-- Snipcart Products Documentation: https://docs.snipcart.com/v3/setup/products --}}
-      <button class="btn pc-add snipcart-add-item" type="button" title="Add to cart" data-item-id="{{id}}"
-        data-item-name="{{title}}" data-item-image="{{img_url feature_image}}" data-item-description="{{excerpt}}"
-        data-item-url="{{url absolute='true'}}" data-item-price="4.50" data-item-custom1-name="Container Type"
-        data-item-custom1-options="Jar" data-item-weight="430">Add to cart</button>
-        <div>{{/primary_tag}}
+        </div>{{/primary_tag}}
         
         {{#if authors}}<div class="post-authors">
             Written by {{#foreach authors}}<a href="{{url}}">{{name}}</a>{{/foreach}}

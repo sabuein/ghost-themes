@@ -18,10 +18,6 @@
     <p class="pc-sub">{{excerpt}}</p>
 
     <div class="pc-meta">
-      <div class="pc-price">
-        <span class="pc-price-current" data-price="9.5">£0.00</span>
-        <span class="pc-price-unit">/ item</span>
-      </div>
 
       <div class="pc-rating" aria-label="4.6 out of 5 stars" title="4.6">
         <span class="star">★</span><span class="star">★</span><span class="star">★</span><span
@@ -30,8 +26,6 @@
     </div>
 
     <div class="pc-actions">
-      {{!-- Snipcart Products Documentation: https://docs.snipcart.com/v3/setup/products --}}
-      <button class="btn pc-add snipcart-add-item" type="button" title="Add to cart" data-primary-tag="{{#primary_tag}}{{slug}}{{/primary_tag}}" data-item-id="{{id}}" data-item-name="{{title}}" data-item-image="{{img_url feature_image}}" data-item-description="{{excerpt}}" data-item-url="{{url absolute='true'}}">Add to cart {{> "icons/shopping-cart-plus"}}</button>
       <a href="{{url}}" class="btn pc-learn" title="View details" aria-label="View details">View details {{> "icons/arrow-right"}}</a>
     </div>
     {{#if tags}}<div class="pc-tags">
@@ -47,7 +41,3 @@
     </div>{{/if}}
   </div>
 </article>{{/foreach}}
-<script type="module">
-  import { initPricing } from "prices";
-  initPricing();
-</script>
