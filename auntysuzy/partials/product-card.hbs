@@ -26,6 +26,7 @@
     </div>
 
     <div class="pc-actions">
+      {{#has tag="#shop"}}<a href="https://shop.auntysuzy.co.uk/product/{{slug}}" class="btn pc-learn" title="Buy {{title}}">Buy now {{> "icons/shopping-cart-plus"}}</a>{{/has}}
       <a href="{{url}}" class="btn pc-learn" title="View details" aria-label="View details">View details {{> "icons/arrow-right"}}</a>
     </div>
     {{#if tags}}<div class="pc-tags">
