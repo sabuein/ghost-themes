@@ -6,7 +6,7 @@
 */
 "use strict";
 
-const VERSION = "v3";
+const VERSION = "v4";
 
 importScripts(`/assets/js/vendor/ghost-pwa/sw-core.js?v=${VERSION}`);
 
@@ -19,9 +19,20 @@ self.GhostPWA.start({
     precache: [
         "/app.webmanifest",
         "/assets/css/screen.css",
+        "/assets/css/components/app.css",
+        "/assets/css/components/content-body-typography.css",
+        "/assets/css/components/content-panel.css",
+        "/assets/css/components/ghost.css",
+        "/assets/css/components/home-grid.css",
+        "/assets/css/components/main.css",
+        "/assets/css/components/reset.css",
+        "/assets/css/components/responsive.css",
+        "/assets/css/components/scrollbar-global.css",
+        "/assets/css/components/sidebar.css",
         "/assets/js/application.mjs",
         "/assets/js/mods/navigation.mjs",
         "/assets/js/mods/helpers.mjs",
-        "/assets/js/vendor/ghost-pwa/register.mjs"
+        "/assets/js/vendor/ghost-pwa/register.mjs",
+        "/assets/js/vendor/ui/behaviors.mjs"
     ]
 });
