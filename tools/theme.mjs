@@ -193,10 +193,10 @@ async function vendor(s) {
 const COMMANDS = {
     start: async (s) => { await vendor(s); ghost(s, "start"); },
     stop: (s) => ghost(s, "stop"),
-    restart: (s) => ghost(s, "restart"),
+    restart: async (s) => { await vendor(s); ghost(s, "restart"); },
     update: (s) => ghost(s, "update"),
     log: (s) => ghost(s, "log"),
-    debug: (s) => ghost(s, "run", ["-D"]),
+    debug: async (s) => { await vendor(s); ghost(s, "run", ["-D"]); },
     link: async (s) => { await vendor(s); link(s); },
     unlink,
     zip,
