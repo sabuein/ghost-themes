@@ -1,5 +1,7 @@
 "use strict";
 
+import "./vendor/ui/behaviors.mjs";
+
 import { id, qs, clearSiteData, addAppInstallButton } from "helpers";
 import {
     closeCookiesButton,

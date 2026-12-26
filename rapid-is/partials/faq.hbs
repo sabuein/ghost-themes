@@ -13,10 +13,9 @@
     </hgroup>
     <article class="flexy">
         <details class="flexy">
-			<script>const showDialog = (string) => document.getElementById(string).showModal();</script>
             <summary class="flexy row"><h5>How do I generate a QR code or obtain a download link for Rapid Mobile&quest;</h5></summary>
             <p>Make things easy for your users with a QR code or Google Play install url. Enter values for your Rapid platform into the dialog below, and hyperlinks will be generated underneath. You can scan the QR code in the Rapid Mobile app settings menu, or you can launch Google Play and Rapid Mobile will configure itself when it installs.</p>
-			<button type="button" onclick="showDialog('myBuilder')">Show dialog</button>
+			<button type="button" data-dialog="myBuilder">Show dialog</button>
             <dialog id="myBuilder" class="wpb_wrapper">
 <form class="urlbuilder">
 <tbody>
@@ -40,7 +39,7 @@
 -->
 <tr><td>Market link</td><td><a id="url_play" href="market://details?id=com.rapid.mobile">Install Rapid Mobile from Google Play</a></td></tr>
 <tr><td>&nbsp;</td><td class="urllable">Click on the link from your mobile device to go straight to Google Play</td></tr>
-<tr><td>QR code link</td><td><a id="url_qr" target="_blank" href="https://api.qrserver.com/v1/create-qr-code/?size=500x500&amp;data=s%3Dhttps%3A%2F%2Fwww.rapid-is.co.uk%2Fdemo%26t%3Dtrue%26u%3Duser%26p%3Duser%26a%3Dmobdemo">Show QR code to scan in settings</a></td></tr>
+<tr><td>QR code link</td><td><a id="url_qr" target="_blank" rel="noopener noreferrer" href="https://api.qrserver.com/v1/create-qr-code/?size=500x500&amp;data=s%3Dhttps%3A%2F%2Fwww.rapid-is.co.uk%2Fdemo%26t%3Dtrue%26u%3Duser%26p%3Duser%26a%3Dmobdemo">Show QR code to scan in settings</a></td></tr>
 <tr><td>&nbsp;</td><td class="urllable">Click on the link to show a QR code you can scan to add the settings</td></tr>
 </tbody>
 </form>

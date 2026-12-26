@@ -1,5 +1,7 @@
 "use strict";
 
+import "./vendor/ui/behaviors.mjs";
+
 /**
  * Copyright (c) 2026 AbuEin Technologies — Salaheddin AbuEin <salaheddin@abuein.dev>
  * https://abuein.dev/

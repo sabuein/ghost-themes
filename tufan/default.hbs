@@ -35,13 +35,13 @@
     </head>
     <body class="{{body_class}} flexy">
         {{#is "home"}}{{#if @site.cover_image}}<figure id="site-cover" class="site-cover flexy width-full">
-            <img src="{{@site.cover_image}}" alt="{{@site.title}}" loading="lazy" onerror="this.style.display='none';" />
+            <img src="{{@site.cover_image}}" alt="{{@site.title}}" loading="lazy" data-img-fallback="hide" />
             <figcaption class="flexy start"><a href="#top" title="{{@site.title}}">{{@site.title}}</a>{{#if @site.description}}<span title="{{@site.description}}">{{@site.description}}</span>{{/if}}</figcaption>
         </figure>{{/if}}{{/is}}
         <header id="top" class="site-logo flexy gapy-1 width-full">
             <div class="flexy gapy-1 row justify-content content-width">
                 {{#if @site.logo}}<figure id="site-logo">
-                    <a href="{{@site.url}}" title="{{@site.title}}" class="flexy"><img src="{{@site.logo}}" alt="{{@site.title}}" loading="lazy" onerror="this.style.display='none';" /></a>
+                    <a href="{{@site.url}}" title="{{@site.title}}" class="flexy"><img src="{{@site.logo}}" alt="{{@site.title}}" loading="lazy" data-img-fallback="hide" /></a>
                 </figure>{{/if}}
                 <div class="text flexy">
                     <h1><a href="{{@site.url}}" title="{{@site.title}}">{{@site.title}}</a></h1>

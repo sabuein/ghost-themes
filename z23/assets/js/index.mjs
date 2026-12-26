@@ -1,3 +1,4 @@
+import "./vendor/ui/behaviors.mjs";
 import { doFakePages, getNetworkInfo, reveal, toggled } from "nav";
 
 document.addEventListener("DOMContentLoaded", (event) => {

@@ -2,12 +2,12 @@
     {{#is "author"}}
     {{#author}}{{#if cover_image}}<figure>
         <img src="{{img_url cover_image absolute='true'}}" alt="{{name}}'s Picture" title="{{name}}" loading="lazy"
-            onerror="this.style.display = 'none';" />
+            data-img-fallback="hide" />
     </figure>{{/if}}
     <section class="palette flexy row">
         {{#if profile_image}}<figure>
             <img src="{{img_url profile_image absolute='true'}}" alt="{{name}}'s Picture" title="{{name}}"
-                loading="lazy" onerror="this.style.display = 'none';" />
+                loading="lazy" data-img-fallback="hide" />
         </figure>{{/if}}
         <hgroup class="author-profile flexy">
             <h1 class="author-title">{{name}}</h1>
@@ -38,7 +38,7 @@
                     style="{{#primary_tag}}{{#if accent_color}}background-color: {{accent_color}};{{/if}}{{/primary_tag}} background-image: url({{img_url feature_image absolute='true'}})">
                     <img src="{{img_url feature_image absolute='true'}}"
                         alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" title="{{title}}"
-                        loading="lazy" onerror="this.style.display = 'none';" />
+                        loading="lazy" data-img-fallback="hide" />
                     {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
                 </figure>{{/if}}
                 <hgroup class="flexy">

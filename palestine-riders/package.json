@@ -74,5 +74,6 @@
         "vendor": "node ../tools/theme.mjs vendor"
     },
     "type": "module",
-    "ghostPwa": true
+    "ghostPwa": true,
+    "ghostPackages": ["pwa", "ui"]
 }

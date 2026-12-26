@@ -1,5 +1,7 @@
 "use strict";
 
+import "./vendor/ui/behaviors.mjs";
+
 import initPWA, { initInstallApp } from "./mods/pwa.mjs";
 import initTheme from "./mods/theme.mjs";
 import initNotifier from "./mods/notifier.mjs";

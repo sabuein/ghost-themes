@@ -5,7 +5,7 @@
 <article class="{{post_class}}" tabindex="0">
     {{#if feature_image}}
     <figure  {{#if primary_tag}}{{#primary_tag}}{{#if accent_color}}style="background-color: {{accent_color}};"{{/if}}{{/primary_tag}}{{/if}}>
-        <img src="{{img_url feature_image absolute='true'}}" title="{{title}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{#if feature_image_caption}}{{feature_image_caption}}{{else}}{{title}}{{/if}}{{/if}}" onerror="this.style.opacity='0';" />
+        <img src="{{img_url feature_image absolute='true'}}" title="{{title}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{#if feature_image_caption}}{{feature_image_caption}}{{else}}{{title}}{{/if}}{{/if}}" data-img-fallback="fade" />
         {{#if feature_image_caption}}<figcaption>{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{feature_image_caption}}{{/if}}</figcaption>{{/if}}
     </figure>
     {{/if}}    
@@ -53,9 +53,9 @@
     </figure>
     {{/if}}
     <footer class="flex row start start-items">
-        {{#if facebook}}<a href="{{social_url type="facebook"}}" title="Follow on Facebook" target="_blank">{{> "icons/facebook"}}</a>{{/if}}
-        {{#if twitter}}<a href="{{social_url type="twitter"}}" title="Follow on Twitter" target="_blank">{{> "icons/twitter"}}</a>{{/if}}
-        {{#if website}}<a href="{{website}}" title="Visit website" target="_blank">{{> "icons/instagram"}}</a>{{/if}}
+        {{#if facebook}}<a href="{{social_url type="facebook"}}" title="Follow on Facebook" target="_blank" rel="noopener noreferrer">{{> "icons/facebook"}}</a>{{/if}}
+        {{#if twitter}}<a href="{{social_url type="twitter"}}" title="Follow on Twitter" target="_blank" rel="noopener noreferrer">{{> "icons/twitter"}}</a>{{/if}}
+        {{#if website}}<a href="{{website}}" title="Visit website" target="_blank" rel="noopener noreferrer">{{> "icons/instagram"}}</a>{{/if}}
     </footer>
 </section>
 {{/foreach}}

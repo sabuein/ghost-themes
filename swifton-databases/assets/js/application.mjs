@@ -1,5 +1,7 @@
 "use strict";
 
+import "./vendor/ui/behaviors.mjs";
+
 import { initializeCookiesWidget } from "./mods/cookieConsentWidget.mjs";
 
 // Data for capabilities

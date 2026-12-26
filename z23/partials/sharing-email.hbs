@@ -23,7 +23,7 @@
 <dialog id="this-popup"><!-- draggable="true" -->
     <h1 autofocus>Hello World&excl;</h1>
     <p>Greetings, one and all!</p>
-    <form oninput="result.value=parseInt(a.value)" method="post">
+    <form data-range-output method="post">
         <fieldset class="flex">
             <legend>Send email&colon;</legend>
             <label for="mailto">TO&colon;</label>
@@ -59,4 +59,4 @@
     import { showPopup } from "nav";
     showPopup("this-popup");
 </script>
-<noscript><a href="mailto:name1@rapidtables.com?cc=name2@rapidtables.com&bcc=name3@rapidtables.com&subject={{#if title}}{{title}}%20on%20{{@site.title}}{{else}}{{@site.title}}{{/if}}&body=Dear%20%2C%0A%0DCheck%20out%20{{#if title}}{{title}}%20on%20{{/if}}{{@site.title}}%20via%20{{url absolute='true'}}{{#if excerpt}}%0A%0DExcerpt%3A%20{{excerpt}}%2E%20{{/if}}{{#if description}}%0A%0DDescription%3A%20{{description}}{{/if}}{{#if footer}}%0A%0D{{footer}}%2E{{/if}}%0A%0DSincerely%2C%0A%0D%0A%0D" target="_blank">Email</a></noscript>
+<noscript><a href="mailto:name1@rapidtables.com?cc=name2@rapidtables.com&bcc=name3@rapidtables.com&subject={{#if title}}{{title}}%20on%20{{@site.title}}{{else}}{{@site.title}}{{/if}}&body=Dear%20%2C%0A%0DCheck%20out%20{{#if title}}{{title}}%20on%20{{/if}}{{@site.title}}%20via%20{{url absolute='true'}}{{#if excerpt}}%0A%0DExcerpt%3A%20{{excerpt}}%2E%20{{/if}}{{#if description}}%0A%0DDescription%3A%20{{description}}{{/if}}{{#if footer}}%0A%0D{{footer}}%2E{{/if}}%0A%0DSincerely%2C%0A%0D%0A%0D" target="_blank" rel="noopener noreferrer">Email</a></noscript>

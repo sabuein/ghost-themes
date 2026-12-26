@@ -8,10 +8,10 @@
     <ul class="nav flexy row" role="menu">
         {{#foreach navigation}}
         {{#has slug="about-us"}}<li class="nav-{{slug}}" role="menuitem">
-            <a href="{{url absolute='true'}}" title="{{label}}" class="flexy row" onclick="return false;"><span>{{label}}</span>
+            <a href="{{url absolute='true'}}" title="{{label}}" class="flexy row" data-prevent-default><span>{{label}}</span>
             {{> "icons/angle-down"}}</a>
         </li>{{else has slug="our-solutions"}}<li class="nav-{{slug}}" role="menuitem">
-            <a href="{{url absolute='true'}}" title="{{label}}" class="flexy row" onclick="return false;"><span>{{label}}</span>
+            <a href="{{url absolute='true'}}" title="{{label}}" class="flexy row" data-prevent-default><span>{{label}}</span>
             {{> "icons/angle-down"}}</a>
         </li>{{else}}<li class="{{link_class for=(url) class=(concat 'nav-' slug)}}" role="menuitem">
             <a href="{{url absolute='true'}}" title="{{label}}"><span>{{label}}</span>

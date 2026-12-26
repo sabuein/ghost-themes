@@ -62,5 +62,6 @@
         "zip": "npm run build --if-present && node ../tools/theme.mjs zip",
         "scan:zip": "npm run zip && node ../tools/theme.mjs scan-zip",
         "test": "npm run scan"
-    }
+    },
+    "ghostPackages": ["ui"]
 }

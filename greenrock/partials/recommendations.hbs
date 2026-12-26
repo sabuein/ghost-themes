@@ -4,7 +4,7 @@
         {{#foreach recommendations as |rec|}}<li class="grid-card recommendation">
             <a href="{{rec.url}}" data-recommendation="{{rec.id}}" class="flexy-r" target="_blank" rel="noopener">
                 <figure class="recommendation-favicon">
-                    <img src="{{#if rec.favicon}}{{rec.favicon}}{{else}}https://placehold.co/80x40{{/if}}" alt="{{rec.title}}" loading="lazy" onerror="this.style.display='none';" />
+                    <img src="{{#if rec.favicon}}{{rec.favicon}}{{else}}https://placehold.co/80x40{{/if}}" alt="{{rec.title}}" loading="lazy" data-img-fallback="hide" />
                 </figure>
                 <div>
                     <h5 class="recommendation-title">{{rec.title}}</h5>

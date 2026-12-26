@@ -7,10 +7,10 @@
         {{#foreach navigation}}
         {{#has slug="about-us"}}<li class="nav-{{slug}}" role="menuitem">
             <a href="{{url absolute='true'}}" title="{{label}}" class="flexy row btn"
-                onclick="return false;">{{label}}</a>
+                data-prevent-default>{{label}}</a>
         </li>{{else has slug="our-solutions"}}<li class="nav-{{slug}}" role="menuitem">
             <a href="{{url absolute='true'}}" title="{{label}}" class="flexy row btn"
-                onclick="return false;">{{label}}</a>
+                data-prevent-default>{{label}}</a>
         </li>{{else has slug="contact"}}<li class="nav-{{slug}}" role="menuitem">
             <a href="{{url absolute='true'}}" title="{{label}}" class="flexy row btn contact-btn">{{label}}</a>
         </li>{{else}}<li class="{{link_class for=(url) class=(concat 'nav-' slug)}}" role="menuitem">

@@ -44,7 +44,7 @@
                 <li role="menuitem"><a href="#/portal/account/newsletters/help" title="{{t 'Newsletter help'}}" data-portal="account/newsletters/help">{{t "Newsletter help"}}</a></li>
                 <li role="menuitem"><a href="javascript:void(0);" title="{{t 'Sign out'}}" data-members-signout="true">{{t "Sign out"}}</a></li>{{else}}<li role="menuitem"><a href="#/portal/signup" title="{{t 'Sign up'}}" data-portal="signup">{{t "Sign up"}}</a></li>
                 <li role="menuitem"><a href="#/portal/signin" title="{{t 'Sign in'}}" data-portal="signin">{{t "Sign in"}}</a></li>{{/if}}
-                <li role="menuitem"><a href="javascript:void(0);" class="gh-search" title="{{t 'Search'}}" target="_blank" data-ghost-search="true">{{t "Search"}}</a></li>
+                <li role="menuitem"><a href="javascript:void(0);" class="gh-search" title="{{t 'Search'}}" target="_blank" rel="noopener noreferrer" data-ghost-search="true">{{t "Search"}}</a></li>
             </ul>
         </article>
     </section>
@@ -84,7 +84,7 @@
                 {{#if custom_excerpt}}<p title="{{t 'Custom excerpt'}}">{{custom_excerpt}}&period;</p>{{else}}<p title="{{t 'Excerpt'}}">{{excerpt characters="224"}}&hellip;</p>{{/if}}
             </div>
             {{#if feature_image}}<figure class="flexy has-bg" style="{{#primary_tag}}{{#if accent_color}}background-color: {{accent_color}}; {{/if}}{{/primary_tag}}background-image: url({{img_url feature_image absolute='true'}})" title="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{t title}}{{/if}}">
-                <img src="{{img_url feature_image absolute='true'}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" title="{{t title}}" loading="lazy" onerror="this.style.display='none';" />
+                <img src="{{img_url feature_image absolute='true'}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" title="{{t title}}" loading="lazy" data-img-fallback="hide" />
                 {{#match feature_image_caption}}<figcaption title="{{t 'Image caption'}}" class="width-full">{{feature_image_caption}}</figcaption>{{/match}}
             </figure>{{/if}}
             <footer class="flexy">

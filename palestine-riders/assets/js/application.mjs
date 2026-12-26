@@ -1,5 +1,7 @@
 "use strict";
 
+import "./vendor/ui/behaviors.mjs";
+
 import { buildNav } from "nav";
 import { registerServiceWorker } from "ghost-pwa";
 

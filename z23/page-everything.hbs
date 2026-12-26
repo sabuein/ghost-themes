@@ -9,7 +9,7 @@
             <header>
                 {{#if feature_image}}
                 <figure>
-                    <a href="{{url absolute='true'}}" title="{{name}}"><img src="{{img_url feature_image absolute='true'}}" title="{{title}} &dash; {{@site.title}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{#if feature_image_caption}}{{feature_image_caption}}{{else}}{{title}}{{/if}}{{/if}}" {{#if primary_tag}}{{#primary_tag}}{{#if accent_color}}style="background-color: {{accent_color}};"{{/if}}{{/primary_tag}}{{/if}} onerror="this.style.outline = 'thick dashed red';" /></a>
+                    <a href="{{url absolute='true'}}" title="{{name}}"><img src="{{img_url feature_image absolute='true'}}" title="{{title}} &dash; {{@site.title}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{#if feature_image_caption}}{{feature_image_caption}}{{else}}{{title}}{{/if}}{{/if}}" {{#if primary_tag}}{{#primary_tag}}{{#if accent_color}}style="background-color: {{accent_color}};"{{/if}}{{/primary_tag}}{{/if}} data-img-fallback="mark" /></a>
                 </figure>
                 {{/if}}
                 <h2 role="heading" aria-level="2">{{title}}<span><a href="{{url absolute='true'}}" title="{{title}}">&RightArrow;</a></span></h2>

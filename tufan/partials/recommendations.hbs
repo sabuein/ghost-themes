@@ -1,7 +1,7 @@
 <!-- partials/recommendations.hbs -->
 {{#if recommendations}}<ul class="recommendations flexy">
     {{#foreach recommendations as |rec|}}<li class="recommendation flexy"><a href="{{rec.url}}?ref={{readable_url @site.url}}" data-recommendation="{{rec.id}}" title="{{rec.title}}" target="_blank" rel="noopener" class="recommendation-url flexy">
-        {{#if rec.favicon}}<img src="{{rec.favicon}}" alt="{{rec.title}}" loading="lazy" onerror="this.style.display='none';" />{{/if}}
+        {{#if rec.favicon}}<img src="{{rec.favicon}}" alt="{{rec.title}}" loading="lazy" data-img-fallback="hide" />{{/if}}
         <h4 class="recommendation-title" title="{{rec.title}}">{{rec.title}}</h4>
         {{#if rec.description}}<p class="recommendation-description" title='{{t "Description"}}'>{{rec.description}}</p>{{/if}}
     </a></li>{{/foreach}}
