@@ -1,6 +1,6 @@
 // Service Worker for PWA functionality
 
-const VERSION = "1.0.0",
+const VERSION = "1.0.1",
     STATIC_CACHE = `abuein-static-v${VERSION}`,
     RUNTIME_CACHE = `abuein-runtime-v${VERSION}`,
     IMAGES = [
@@ -42,6 +42,14 @@ const VERSION = "1.0.0",
         "https://cdn.jsdelivr.net/ghost/signup-form@~0.2/umd/signup-form.min.js"
     ],
     OFFLINE_URL = "/offline/";
+
+// Never cache Ghost Admin, Members API, previews, redirects or feeds.
+const BYPASS = /^\/(ghost|members|\.ghost|p|r|email|unsubscribe|webmentions)(\/|$)|\/(rss\/?|sitemap[^/]*\.xml)$/;
+
+// Ghost marks signed-in member pages and other private responses "private" or "no-store".
+const isCacheable = (response) =>
+    response && response.status === 200 && response.type === "basic" &&
+    !/no-store|private/i.test(response.headers.get("Cache-Control") ?? "");
 
 const urlsToCache = [
     "/",
@@ -100,6 +108,10 @@ self.addEventListener("fetch", (event) => {
     // Only handle GET requests
     if (request.method !== "GET") return undefined;
 
+    // Never touch Ghost Admin, Members API, previews or feeds.
+    const url = new URL(request.url);
+    if (url.origin === self.location.origin && BYPASS.test(url.pathname)) return;
+
     // console.log("[ServiceWorker] Fetching:", event.request.url, event.request.mode);
     event.respondWith(
         caches.match(request).then((cachedResponse) => {
@@ -112,8 +124,8 @@ self.addEventListener("fetch", (event) => {
 
             return fetch(fetchRequest)
                 .then((response) => {
-                    // Only cache valid responses (status 200 and basic type)
-                    if (!response || response.status !== 200 || response.type !== "basic") {
+                    // Only cache valid, cacheable responses
+                    if (!isCacheable(response)) {
                         return response;
                     }
 

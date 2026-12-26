@@ -14,7 +14,7 @@
 */
 "use strict";
 
-const VERSION = "v3";
+const VERSION = "v4";
 const PREFIX = "2n1";
 
 const CACHES = {
@@ -183,9 +183,18 @@ self.addEventListener("push", (event) => {
     }));
 });
 
+const sameOriginUrl = (value) => {
+    try {
+        const url = new URL(value ?? "/", self.location.origin);
+        return url.origin === self.location.origin ? url.href : self.location.origin + "/";
+    } catch {
+        return self.location.origin + "/";
+    }
+};
+
 self.addEventListener("notificationclick", (event) => {
     event.notification.close();
-    const target = new URL(event.notification.data?.url ?? "/", self.location.origin).href;
+    const target = sameOriginUrl(event.notification.data?.url);
     event.waitUntil((async () => {
         const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
         const open = windows.find((client) => client.url === target);

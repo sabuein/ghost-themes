@@ -1,7 +1,12 @@
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 const STATIC_CACHE = `lor-beauty-static-${VERSION}`;
 const RUNTIME_CACHE = `lor-beauty-runtime-${VERSION}`;
 const OFFLINE_URL = "/offline/";
+
+// Ghost marks signed-in member pages and other private responses "private" or "no-store".
+const isCacheable = (response) =>
+    response && response.status === 200 &&
+    !/no-store|private/i.test(response.headers.get("Cache-Control") ?? "");
 
 const PRECACHE_ASSETS = [
     "/",
@@ -97,7 +102,7 @@ async function networkFirstPage(event) {
     const { request } = event;
     try {
         const fresh = (await event.preloadResponse) || (await fetch(request));
-        if (fresh && fresh.ok) {
+        if (isCacheable(fresh)) {
             const cache = await caches.open(RUNTIME_CACHE);
             cache.put(request, fresh.clone());
         }
@@ -123,7 +128,7 @@ async function staleWhileRevalidate(request) {
 
     const fetchPromise = fetch(request)
         .then((response) => {
-            if (response && response.status === 200) {
+            if (isCacheable(response)) {
                 cache.put(request, response.clone());
             }
             return response;

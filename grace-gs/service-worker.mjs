@@ -14,8 +14,16 @@
  * @license MIT
  */
 
-const CACHE_VERSION = 3;
+const CACHE_VERSION = 4;
 const CACHE_NAME = `grace-gs-v${CACHE_VERSION}`;
+
+// Never cache Ghost Admin, Members API, previews, redirects or feeds.
+const BYPASS = /^\/(ghost|members|\.ghost|p|r|email|unsubscribe|webmentions)(\/|$)|\/(rss\/?|sitemap[^/]*\.xml)$/;
+
+// Ghost marks signed-in member pages and other private responses "private" or "no-store".
+const isCacheable = (response) =>
+    response && response.ok &&
+    !/no-store|private/i.test(response.headers.get("Cache-Control") ?? "");
 
 // Assets to pre-cache during install
 const SHELL_ASSETS = [
@@ -199,14 +207,21 @@ self.addEventListener("fetch", event => {
         return;
     }
 
+    // Never touch Ghost Admin, Members API, previews or feeds.
+    if (url.origin === self.location.origin && BYPASS.test(url.pathname)) {
+        return;
+    }
+
     // Strategy 1: Network-first for HTML (navigations)
     // Always try to get fresh HTML, fallback to cache
     if (request.mode === "navigate" || request.destination === "document") {
         event.respondWith(
             fetch(request)
                 .then((response) => {
-                    const responseClone = response.clone();
-                    caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+                    if (isCacheable(response)) {
+                        const responseClone = response.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+                    }
                     return response;
                 })
                 .catch(async () => {
@@ -240,7 +255,7 @@ self.addEventListener("fetch", event => {
                 const fetchPromise = fetch(request)
                     .then((response) => {
                         // Update cache in background
-                        if (response.ok) {
+                        if (isCacheable(response)) {
                             const responseClone = response.clone();
                             caches.open(CACHE_NAME).then((cache) => {
                                 cache.put(request, responseClone);
@@ -280,7 +295,7 @@ self.addEventListener("fetch", event => {
     event.respondWith(
         fetch(request)
             .then((response) => {
-                if (response.ok && url.origin === self.location.origin) {
+                if (url.origin === self.location.origin && isCacheable(response)) {
                     const responseClone = response.clone();
                     caches.open(CACHE_NAME).then((cache) => {
                         cache.put(request, responseClone);

@@ -1,7 +1,15 @@
 "use strict";
 
-const VERSION = "v1.0";
+const VERSION = "v1.1";
 const CACHE_NAME = `abuein-${VERSION}`;
+
+// Never cache Ghost Admin, Members API, previews, redirects or feeds.
+const BYPASS = /^\/(api|admin|ghost|members|\.ghost|p|r|email|unsubscribe|webmentions)(\/|$)|\/(rss\/?|sitemap[^/]*\.xml)$/;
+
+// Ghost marks signed-in member pages and other private responses "private" or "no-store".
+const isCacheable = (response) =>
+    response && response.status === 200 &&
+    !/no-store|private/i.test(response.headers.get("Cache-Control") ?? "");
 
 // Import map: Defines essential JS files to cache
 const importmap = {
@@ -62,6 +70,11 @@ if (ignoredPaths.some((path) => url.pathname.startsWith(path))) {
     return; // Don't handle the request, browser will proceed normally
 }
 
+// Never cache Ghost Admin, Members API, previews or feeds.
+if (url.origin === self.location.origin && BYPASS.test(url.pathname)) {
+    return;
+}
+
     // Skip non-HTTP(S) requests (e.g., chrome-extension://, file://)
     if (!url.protocol.startsWith("http")) return;
 
@@ -77,6 +90,7 @@ if (ignoredPaths.some((path) => url.pathname.startsWith(path))) {
         event.respondWith(
             fetch(event.request)
                 .then((networkResponse) => {
+                    if (!isCacheable(networkResponse)) return networkResponse;
                     return caches.open(CACHE_NAME).then((cache) => {
                         cache.put(event.request, networkResponse.clone());
                         return networkResponse;
@@ -95,6 +109,7 @@ if (ignoredPaths.some((path) => url.pathname.startsWith(path))) {
                     return cachedResponse;
                 } else {
                     return fetch(event.request).then((fetchResponse) => {
+                        if (!isCacheable(fetchResponse)) return fetchResponse;
                         return caches.open(CACHE_NAME).then((cache) => {
                             cache.put(event.request, fetchResponse.clone());
                             return fetchResponse;
