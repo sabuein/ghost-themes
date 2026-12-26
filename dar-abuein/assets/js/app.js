@@ -17,11 +17,11 @@ shadowRoot.adoptedStyleSheets = [cssModule.default];
 */
 
 // Import JS
-import { registerServiceWorker } from "web";
+import { registerServiceWorker } from "./vendor/ghost-pwa/register.mjs";
 import menuOpen from "./extra/menuOpen.js";
 import infiniteScroll from "./extra/infiniteScroll.js";
 
-registerServiceWorker();
+registerServiceWorker({ url: "/service-worker.js" });
 
 // Call the menu and infinite scroll functions
 menuOpen();

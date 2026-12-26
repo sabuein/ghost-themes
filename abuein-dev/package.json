@@ -66,5 +66,5 @@
         "test": "npm run scan"
     },
     "type": "module",
-    "ghostPackages": ["ui"]
+    "ghostPackages": ["pwa", "ui"]
 }

@@ -1,32 +1,10 @@
 "use strict";
 
 import { showNotification } from "./notifier.mjs";
+import { registerServiceWorker } from "../vendor/ghost-pwa/register.mjs";
 
 let deferredPrompt;
 let elements = {};
-
-const unregisterServiceWorkers = async () => {
-    const registrations = await navigator.serviceWorker.getRegistrations();
-    for (let registration of registrations) registration.unregister();
-};
-
-const registerServiceWorkers = async () => {
-    if (!("serviceWorker" in navigator)) {
-        console.warn("This browser doesn't support service workers.");
-        return null;
-    }
-
-    unregisterServiceWorkers();
-
-    try {
-        const registration = await navigator.serviceWorker.register("/service-worker.js", { scope: "/" });
-        console.log(`ServiceWorker registration successful with scope: ${registration.scope}.`);
-        return registration;
-    } catch (error) {
-        console.error("ServiceWorker registration failed:", error);
-        return null;
-    }
-};
 
 const initInstallApp = async () => {
     const installButton = document.getElementById("install-button");
@@ -94,7 +72,7 @@ const hideInstallWidget = () => {
 
 const detectNetworkThrottling = () => {
     // Manual reload feature.
-    document.querySelector("button").addEventListener("click", () => {
+    document.querySelector("main button")?.addEventListener("click", () => {
         window.location.reload();
     });
 
@@ -103,6 +81,9 @@ const detectNetworkThrottling = () => {
     window.addEventListener("online", () => {
         window.location.reload();
     });
+
+    // Opened directly while online: there is no page to go back to, so don't reload forever.
+    if (window.location.pathname === "/offline/") return;
 
     // Check if the server is responding and reload the page if it is.
     // This handles the case when the device is online, but the server
@@ -126,8 +107,6 @@ const detectNetworkThrottling = () => {
 
 const initializePWA = async () => {
 
-    await registerServiceWorkers();
-
     window.addEventListener("beforeinstallprompt", (event) => {
         // Stop the mini-infobar from appearing on mobile (block auto-prompt).
         event.preventDefault();
@@ -145,6 +124,9 @@ const initializePWA = async () => {
         console.log("PWA was installed.");
         showNotification("App successfully installed!");
     });
+
+    // Last, so the listeners above are ready before the browser offers the install prompt.
+    await registerServiceWorker({ url: "/service-worker.js" });
 };
 
 export { initializePWA as default, initInstallApp, detectNetworkThrottling };
