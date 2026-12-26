@@ -45,7 +45,7 @@ const THEME = basename(THEME_DIR);
 const DEFAULT_EXCLUDES = [
     ".git/**", ".github/**", "node_modules/**",
     "**/*.zip", "**/.gitignore", "**/.DS_Store", "**/Thumbs.db", "**/*.log",
-    "package-lock.json", "assets/labs/**"
+    "package-lock.json", "assets/labs/**", "**/assets/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.json"
 ];
 
 const fail = (msg) => { console.error(`✗ ${msg}`); process.exit(1); };

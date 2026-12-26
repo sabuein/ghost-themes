@@ -47,7 +47,8 @@
     },
     "themeZip": {
         "exclude": [
-            "assets/js/config.*"
+            "assets/js/config.*",
+            "assets/js/server/**"
         ]
     },
     "scripts": {
