@@ -45,7 +45,8 @@
         "build": "npm run build --workspaces --if-present",
         "work:link": "npm run link -w 2n1 -w rapid-is -w swifton-databases -w grace-gs",
         "work:scan": "npm run scan -w 2n1 -w rapid-is -w swifton-databases -w grace-gs",
-        "work:zip": "npm run zip -w 2n1 -w rapid-is -w swifton-databases -w grace-gs"
+        "work:zip": "npm run zip -w 2n1 -w rapid-is -w swifton-databases -w grace-gs",
+        "kit": "node --env-file-if-exists=.env.demo packages/kit/cli.mjs"
     },
     "devDependencies": {
         "archiver": "^8.0.0",
