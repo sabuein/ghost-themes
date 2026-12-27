@@ -191,7 +191,7 @@
                 return;
             }
 
-            if (url.pathname.startsWith("/assets/")) {
+            if (/^\/(?:assets|public)\//.test(url.pathname)) {
                 event.respondWith(url.searchParams.has("v")
                     ? cacheFirst(event, CACHES.static)
                     : staleWhileRevalidate(event, CACHES.static));
