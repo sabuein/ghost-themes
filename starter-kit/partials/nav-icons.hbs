@@ -1,10 +1,7 @@
-<!-- partials/nav-icons.hbs -->
-<nav class="nav-icons">
-    <button type="button" title="Install" id="appInstallBtn">{{> "icons/download"}}</button>
-    <button type="button" title="Search" data-ghost-search="true">{{> "icons/search"}}</button>
-    <button type="button" title="Account" data-portal="account">{{> "icons/user"}}</button>{{!--{{search}}--}}
-    <button type="button" title="Language" data-action="language">{{> "icons/language"}}</button>
-    <button type="button" title="Dark mode" data-action="mode">{{> "icons/moon"}}</button>
-    <button type="button" title="Light mode" data-action="mode" hidden="hidden" disabled="disabled">{{> "icons/sun"}}</button>
-    <button type="button" title="Menu" data-action="menu">{{> "icons/trigram"}}</button>
-</nav>
+<div class="nav-icons">
+    <button type="button" aria-label="Install app" title="Install app" data-action="install" hidden>{{> "icons/download"}}</button>
+    <button type="button" aria-label="Search" title="Search" data-ghost-search>{{> "icons/search"}}</button>
+    {{#if @site.members_enabled}}<button type="button" aria-label="Account" title="Account" data-portal="{{#if @member}}account{{else}}signin{{/if}}">{{> "icons/user"}}</button>{{/if}}
+    <button type="button" aria-label="Dark mode" title="Dark mode" data-action="mode" aria-pressed="false">{{> "icons/moon"}}</button>
+    <button type="button" aria-label="Menu" title="Menu" data-action="menu" aria-controls="site-menu" aria-expanded="false">{{> "icons/trigram"}}</button>
+</div>

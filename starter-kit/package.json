@@ -28,7 +28,7 @@
         "ghost": ">=6.67.0"
     },
     "config": {
-        "posts_per_page": 10,
+        "posts_per_page": 9,
         "card_assets": true,
         "image_sizes": {
             "xxs": { "width": 30 },
@@ -42,7 +42,7 @@
             "contact_phone": {
                 "type": "text",
                 "default": "",
-                "description": "Phone number shown in the footer and contact CTA."
+                "description": "Phone number shown in the footer."
             },
             "contact_email": {
                 "type": "text",
@@ -58,11 +58,6 @@
                 "type": "text",
                 "default": "",
                 "description": "WhatsApp number in international format, digits only."
-            },
-            "support_banner_url": {
-                "type": "text",
-                "default": "",
-                "description": "Optional ribbon link. Leave empty to hide the ribbon."
             }
         }
     },

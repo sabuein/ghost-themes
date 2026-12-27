@@ -1,11 +1,10 @@
-<!-- partials/loop-featured.hbs -->
-{{#get "posts" filter="featured:true" include="authors,tags" order="title asc, published_at desc" limit=@config.posts_per_page as |articles pages|}}<section class="loop">
-    <hgroup>
-        <h2>Featured posts</h2>
-        <p>A curated selection of highlighted posts&period;</p>
-    </hgroup>
-    <hr />
-    <div class="container">
-        {{#foreach articles}}{{> "post-card"}}{{else}}<p class="loop-empty">This Ghost site does not have any featured posts yet&period;</p>{{/foreach}}
+{{#get "posts" filter="featured:true" include="authors,tags" order="published_at desc" limit="3" as |articles|}}
+{{#if articles}}
+<section class="loop">
+    <h2>Featured posts</h2>
+    <div class="loop-grid">
+        {{#foreach articles}}{{> "post-card"}}{{/foreach}}
     </div>
-</section>{{else}}<pre class="loop-error">{{error}}</pre>{{/get}}
+</section>
+{{/if}}
+{{/get}}

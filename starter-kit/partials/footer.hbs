@@ -1,39 +1,11 @@
-<!-- partials/footer.hbs -->
 <footer class="footer">
     {{#if @site.secondary_navigation}}{{navigation type="secondary"}}{{/if}}
-    <div class="container">
-        <p class="meta">Built as a Progressive Web App with the <a href="https://ghost.org/" title="Ghost" target="_blank" rel="nofollow noopener">Ghost</a> publishing platform&period;</p>
-        <p class="meta"><span>Copyright&nbsp;&copy;</span>&nbsp;<span id="year">2016&nbsp;&dash;&nbsp;{{date format="YYYY"}}&period;</span>&nbsp;<span>All&nbsp;Rights&nbsp;Reserved&period;</span></p>
-    </div>
-    <div class="cards">
-        {{#if @custom.contact_phone}}<div class="card">
-            <h4>Make a call</h4>
-            <a href="tel:{{@custom.contact_phone}}" title="Make a call" aria-label="Make a call">{{> "icons/phone"}}<span>{{@custom.contact_phone}}</span></a>
-        </div>{{/if}}
-        {{#if @custom.contact_email}}<div class="card">
-            <h4>Drop us a line</h4>
-            <a href="mailto:{{@custom.contact_email}}" title="Send an email" aria-label="Send an email">{{@custom.contact_email}}</a>
-        </div>{{/if}}
-        {{#if @custom.contact_address}}<div class="card">
-            <h4>Find us</h4>
-            <address>{{@custom.contact_address}}</address>
-        </div>{{/if}}
-        <div class="card">
-            <h4>Follow us</h4>
-            {{> "social-media"}}
-        </div>
-    </div>
-    <div class="container">
-        <figure>
-            {{> "brands/ghost"}}
-            <figcaption><a href="https://ghost.org/" title="Publish with Ghost" target="_blank" rel="nofollow noopener">Publish with Ghost</a></figcaption>
-        </figure>
-        <p>Timezone&colon; <strong>{{@site.timezone}}</strong></p>
-        <p><a href="{{@site.url}}/sitemap.xml" title="XML Sitemap" target="_blank" rel="nofollow noopener" aria-label="XML Sitemap">{{> "icons/xml"}}</a></p>
-    </div>
-    <div class="fly">
-        {{#if @custom.whatsapp_number}}<a href="https://wa.me/{{@custom.whatsapp_number}}" title="Chat on WhatsApp" aria-label="Chat on WhatsApp" target="_blank" rel="nofollow noopener">{{> "brands/whatsapp"}}</a>{{/if}}
-        <a href="#app" title="Scroll back to top" aria-label="Scroll back to top" target="_top">{{> "icons/arrow-up"}}</a>
-    </div>
-    {{#if @custom.support_banner_url}}<a href="{{@custom.support_banner_url}}" title="Support this cause" id="support-banner">Support this cause</a>{{/if}}
+    <address>
+        {{#if @custom.contact_phone}}<a href="tel:{{@custom.contact_phone}}">{{@custom.contact_phone}}</a>{{/if}}
+        {{#if @custom.contact_email}}<a href="mailto:{{@custom.contact_email}}">{{@custom.contact_email}}</a>{{/if}}
+        {{#if @custom.whatsapp_number}}<a href="https://wa.me/{{@custom.whatsapp_number}}" target="_blank" rel="noopener">WhatsApp</a>{{/if}}
+        {{#if @custom.contact_address}}<span>{{@custom.contact_address}}</span>{{/if}}
+    </address>
+    {{> "social-media"}}
+    <p>&copy; {{date format="YYYY"}} {{@site.title}}. Published with <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>.</p>
 </footer>

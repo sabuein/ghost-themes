@@ -2,7 +2,7 @@
 
 A starter kit for building new Ghost themes.
 
-- **Live site:** not deployed yet (planned: ghost.abuein.dev)
+- **Live site:** [ghost.abuein.dev](https://ghost.abuein.dev/)
 - **Version:** 1.0.0 · **Ghost:** `>=6.67.0` · **Licence:** [MIT](LICENSE)
 - **Author:** [Salaheddin AbuEin](https://abuein.dev/)
 
@@ -18,17 +18,16 @@ A starter kit for building new Ghost themes.
 - Plain HTML5, CSS3 and ES6+ JavaScript, with no front-end frameworks
 - Responsive, mobile-first layout
 - Installable PWA, with a web app manifest, a service worker and an offline page
-- Standard Ghost templates: home, index, post, page, tag, author, error pages and custom-offline
-- Theme settings for contact details and an optional banner (`config.custom` in `package.json`)
+- Standard Ghost templates: home, index, post, page, tag, author, offline and error pages
+- Theme settings for contact details (`config.custom` in `package.json`)
 - Translations: English, Spanish
 
 ## Theme settings
 
 Customise in Ghost Admin under **Settings → Design & branding → Customize**:
 
-- `contact_phone`, `contact_email`, `contact_address` — shown in the footer and on pages when set
+- `contact_phone`, `contact_email`, `contact_address` — shown in the footer when set
 - `whatsapp_number` — adds a WhatsApp link to the footer when set
-- `support_banner_url` — adds a corner ribbon when set; leave empty to hide it
 
 ## Getting started
 
@@ -57,9 +56,9 @@ Run these inside `starter-kit/`, or from the repo root with `-w starter-kit` add
 | `npm run scan:zip` | Zip, then validate the zip |
 | `npm run demo` | Generate Ghost demo content (`npm run demo -- 100`) |
 
-## Custom templates
+## Offline page
 
-- `custom-offline.hbs`
+Create a page with the slug `offline` in Ghost Admin. `page-offline.hbs` is used for it automatically, and the service worker saves it for offline use.
 
 ## Credits
 
