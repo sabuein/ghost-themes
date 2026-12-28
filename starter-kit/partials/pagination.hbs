@@ -1,5 +1,7 @@
+{{#match pages ">" 1}}
 <nav class="pagination" aria-label="{{t "Pages"}}">
-    {{#if prev}}<a href="{{page_url prev}}" rel="prev"><span class="arrow" aria-hidden="true">&larr;</span> {{t "Newer"}}</a>{{/if}}
     <span>{{t "Page {page} of {pages}" page=page pages=pages}}</span>
-    {{#if next}}<a href="{{page_url next}}" rel="next">{{t "Older"}} <span class="arrow" aria-hidden="true">&rarr;</span></a>{{/if}}
+    {{#if prev}}<a href="{{page_url prev}}" rel="prev"><span class="arrow" aria-hidden="true">&larr;</span> {{t "Newer posts"}}</a>{{/if}}
+    {{#if next}}<a href="{{page_url next}}" rel="next">{{t "Older posts"}} <span class="arrow" aria-hidden="true">&rarr;</span></a>{{/if}}
 </nav>
+{{/match}}

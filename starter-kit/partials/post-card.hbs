@@ -1,16 +1,14 @@
 <!-- partials/post-card.hbs -->
-<article class="post-card {{post_class}}"{{> "content-language"}}>
+<article class="post-card{{#if lead}} post-card-lead{{/if}} {{post_class}}"{{> "content-language"}}>
     {{#if feature_image}}<figure class="post-card-image">
-        <img srcset="{{img_url feature_image size="s"}} 300w, {{img_url feature_image size="m"}} 600w, {{img_url feature_image size="l"}} 1000w, {{img_url feature_image size="xl"}} 2000w" sizes="(min-width: 1200px) 400px, 92vw" src="{{img_url feature_image size="m"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" loading="lazy" />
+        <img srcset="{{img_url feature_image size="s"}} 300w, {{img_url feature_image size="m"}} 600w, {{img_url feature_image size="l"}} 1200w" sizes="{{#if lead}}(min-width: 48rem) 55vw, 92vw{{else}}(min-width: 72rem) 370px, (min-width: 40rem) 46vw, 92vw{{/if}}" src="{{img_url feature_image size="m"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" loading="lazy" />
     </figure>{{/if}}
-    <hgroup class="post-card-content">
-        {{#primary_tag}}<a class="post-card-tag" href="{{url}}" title="{{name}}">{{name}}</a>{{/primary_tag}}
-        <h3 class="post-card-title"><a href="{{url}}" title="{{title}}"><bdi>{{title}}</bdi></a></h3>
+    <div class="post-card-content">
+        <h3 class="post-card-title"><a href="{{url}}"><bdi>{{title}}</bdi></a></h3>
         <p class="post-card-excerpt{{#unless custom_excerpt}} is-automatic{{/unless}}"><bdi>{{excerpt}}</bdi></p>
-    </hgroup>
-    <footer class="post-card-meta">
-        {{#primary_author}}<a href="{{url}}" title="{{name}}">{{name}}</a>{{/primary_author}}
+    </div>
+    <p class="post-card-meta">
+        {{#primary_tag}}<a class="post-card-tag" href="{{url}}">{{name}}</a>{{/primary_tag}}
         {{> "date" format="D MMM YYYY"}}
-        {{#if reading_time}}<span>{{reading_time minute=(t "1 min read") minutes=(t "% min read")}}</span>{{/if}}
-    </footer>
+    </p>
 </article>

@@ -6,7 +6,7 @@
 */
 "use strict";
 
-const VERSION = "v9";
+const VERSION = "v10";
 
 importScripts(`/assets/js/vendor/ghost-pwa/sw-core.js?v=${VERSION}`);
 
@@ -18,6 +18,10 @@ self.GhostPWA.start({
     precache: [
         "/app.webmanifest",
         "/assets/css/screen.css",
+        "/assets/fonts/ibm-plex-sans-arabic-latin-400.woff2",
+        "/assets/fonts/ibm-plex-sans-arabic-latin-600.woff2",
+        "/assets/fonts/ibm-plex-sans-arabic-arabic-400.woff2",
+        "/assets/fonts/ibm-plex-sans-arabic-arabic-600.woff2",
         "/assets/js/application.mjs",
         "/assets/js/vendor/ghost-pwa/register.mjs",
         "/assets/js/vendor/ui/behaviors.mjs"

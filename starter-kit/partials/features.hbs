@@ -1,0 +1,12 @@
+{{!-- Feature cards: Ghost pages with the internal tag #feature, oldest first. The card shows the title and excerpt. --}}
+{{#get "pages" filter="tag:hash-feature" limit="4" order="published_at asc" as |features|}}
+{{#if features}}
+<section class="features" aria-label="{{t "Features"}}">
+    {{#foreach features}}<div class="feature">
+        <h2><a href="{{url}}">{{title}}</a></h2>
+        {{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
+    </div>
+    {{/foreach}}
+</section>
+{{/if}}
+{{/get}}

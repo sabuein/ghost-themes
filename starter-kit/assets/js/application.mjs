@@ -24,7 +24,8 @@ const modeButton = qs('[data-action="mode"]');
 const showMode = () => {
     const dark = root.dataset.theme === "dark";
     modeButton?.setAttribute("aria-pressed", String(dark));
-    qs('meta[name="theme-color"]')?.setAttribute("content", dark ? "#111111" : "#f9f9f9");
+    const meta = qs('meta[name="theme-color"]');
+    if (meta) meta.content = meta.dataset[root.dataset.theme];
 };
 modeButton?.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";

@@ -10,8 +10,9 @@ A starter kit for building new Ghost themes.
 
 1. Copy `starter-kit/` to a new folder named after your theme.
 2. Update `name`, `description` and `version` in its `package.json`.
-3. Add the folder to `workspaces` in the root `package.json`, then run `npm install` at the root.
-4. Replace this README using [`tools/templates/THEME-README.template.md`](../tools/templates/THEME-README.template.md).
+3. Change the look in section 1 at the top of `assets/css/screen.css`: colours, corners, fonts and spacing.
+4. Add the folder to `workspaces` in the root `package.json`, then run `npm install` at the root.
+5. Replace this README using [`tools/templates/THEME-README.template.md`](../tools/templates/THEME-README.template.md).
 
 ## Features
 
@@ -19,7 +20,9 @@ A starter kit for building new Ghost themes.
 - Responsive, mobile-first layout
 - Installable PWA, with a web app manifest, a service worker and an offline page
 - Standard Ghost templates: home, index, post, page, tag, author, offline and error pages
-- Theme settings for contact details (`config.custom` in `package.json`)
+- Home page made of separate parts, one line each in `home.hbs`: remove or reorder the lines
+- Light and dark colours, with a button for visitors
+- Theme settings (`config.custom` in `package.json`)
 - Arabic and English, with full right-to-left support. The direction follows **Settings → General → Publication language**
 - Language button in the header, linking to the same site in the other language
 
@@ -27,10 +30,24 @@ A starter kit for building new Ghost themes.
 
 Customise in Ghost Admin under **Settings → Design & branding → Customize**:
 
+- `home_page_top` — cover image beside the site title, or behind it
+- `color_mode` — colours on a visitor's first view: same as their device, light or dark
 - `contact_phone`, `contact_email`, `contact_address` — shown in the footer when set
 - `whatsapp_number` — adds a WhatsApp link to the footer when set
 - `language_link` — address of the site in the other language; adds the language button when set
 - `language_label` — text of the language button; leave empty for العربية (or English on an Arabic site)
+
+The accent colour, logo, cover image and fonts come from **Design & branding → Brand** in Ghost Admin.
+
+## Feature cards
+
+Create a page for each card and give it the internal tag `#feature`. The page title and excerpt become the card, which links to the page. Up to four are shown. With no such pages, the section is not shown.
+
+## Colours and fonts
+
+- If you change `--bg` in `screen.css`, change `data-light` and `data-dark` in `default.hbs` to match. They colour the browser's address bar.
+- The font is IBM Plex Sans Arabic, which covers Latin and Arabic ([licence](assets/fonts/LICENSE.txt)). To replace it, change the files in `assets/fonts/`, the `@font-face` rules in `screen.css` and the list in `service-worker.mjs`.
+- Raise `VERSION` in `service-worker.mjs` with every release.
 
 ## Languages
 

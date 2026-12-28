@@ -1,12 +1,32 @@
-{{#if @site.members_enabled}}{{#unless @member}}
+{{!-- Visitors can subscribe or sign in; members see their account. Hidden when memberships are off. --}}
+{{#if @site.members_enabled}}
 <section class="cta">
-    <h2>{{t "Join the mailing list"}}</h2>
-    <p>{{t "New posts by email. Unsubscribe at any time."}}</p>
-    <form data-members-form="subscribe">
-        <input type="email" name="email" placeholder="you@example.com" aria-label="{{t "Email address"}}" autocomplete="email" dir="ltr" required data-members-email />
-        <button class="button" type="submit">{{t "Subscribe"}}</button>
-        <p class="success" role="status">{{t "Thank you. Please check your inbox to confirm."}}</p>
-        <p class="error" role="alert" data-members-error></p>
-    </form>
+    <div class="cta-inner">
+    {{#if @member}}
+        <div>
+            <h2>{{t "Your account"}}</h2>
+            <p>{{t "You are signed in as {email}." email=@member.email}}</p>
+        </div>
+        <div class="cta-actions">
+            <button class="button" type="button" data-portal="account">{{t "Manage account"}}</button>
+            <button type="button" data-members-signout>{{t "Sign out"}}</button>
+        </div>
+    {{else}}
+        <div>
+            <h2>{{t "Join the mailing list"}}</h2>
+            <p>{{t "New posts by email. Unsubscribe at any time."}}</p>
+        </div>
+        <form data-members-form="subscribe">
+            <label for="cta-email">{{t "Email address"}}</label>
+            <div class="cta-fields">
+                <input id="cta-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" dir="ltr" required data-members-email />
+                <button class="button" type="submit">{{t "Subscribe"}}</button>
+            </div>
+            <p class="success" role="status">{{t "Thank you. Please check your inbox to confirm."}}</p>
+            <p class="error" role="alert" data-members-error></p>
+            <p class="cta-note">{{t "Already a member?"}} <a href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a></p>
+        </form>
+    {{/if}}
+    </div>
 </section>
-{{/unless}}{{/if}}
+{{/if}}

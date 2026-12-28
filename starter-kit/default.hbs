@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 {{!-- For Hebrew, Persian or Urdu, add another match here and a file in locales/. --}}
-<html lang="{{@site.locale}}" dir="{{#match @site.locale "~^" "ar"}}rtl{{else}}ltr{{/match}}" data-theme="light">
+<html lang="{{@site.locale}}" dir="{{#match @site.locale "~^" "ar"}}rtl{{else}}ltr{{/match}}" data-theme="light" data-color-mode="{{#match @custom.color_mode "Dark"}}dark{{else}}{{#match @custom.color_mode "Light"}}light{{else}}auto{{/match}}{{/match}}" style="--on-accent: {{contrast_text_color @site.accent_color}}">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{{meta_title page=(t " (Page %)")}}</title>
-        <meta name="theme-color" content="#f9f9f9" />
+        <meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#14181d" />
         {{!-- Runs before first paint, so dark mode does not flash. --}}
         <script>
             (() => {
                 const root = document.documentElement;
                 let theme;
                 try { theme = localStorage.getItem("theme"); } catch {}
+                if (!theme && root.dataset.colorMode !== "auto") theme = root.dataset.colorMode; // the site's own default
                 theme ||= matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
                 root.dataset.theme = theme;
                 root.classList.add("js");
-                document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#111111" : "#f9f9f9";
+                const meta = document.querySelector('meta[name="theme-color"]');
+                meta.content = meta.dataset[theme];
             })();
         </script>
         <link rel="stylesheet" href="{{asset 'css/screen.css'}}" />
@@ -32,7 +34,7 @@
         </script>
         {{ghost_head}}
     </head>
-    <body class="{{body_class}}">
+    <body class="{{body_class}}" id="top">
         <a class="skip-link" href="#app">{{t "Skip to content"}}</a>
         <p class="offline-bar" id="offline-bar" role="status" hidden>{{t "You are offline. Showing saved pages."}}</p>
         {{> "header"}}

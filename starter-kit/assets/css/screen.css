@@ -2,36 +2,89 @@
    starter-kit: screen.css
    One file on purpose: {{asset}} adds a ?v= hash to this file only, so
    @imported files would stay in visitors' browsers for a year after a deploy.
-   Start a new client theme by changing the tokens in section 1.
+   Start a new client theme by changing the settings in section 1.
    ========================================================================== */
 
-/* ---------- 1. Tokens ---------- */
+/* ---------- 1. Settings: change these for each client ----------
+   The accent colour comes from Ghost Admin → Design & branding.
+   Changed --bg? Change data-light and data-dark in default.hbs to match. */
 
 :root {
   color-scheme: light;
-  --accent: var(--ghost-accent-color, #6200ea);
-  --bg: #f9f9f9;
-  --fg: #111;
-  --muted: #555;
-  --card: #fff;
-  --line: #ddd;
+  --bg: #fff;
+  --surface: #f3f5f7;
+  --fg: #1b2026;
+  --muted: #59626d;
+  --line: #dce1e6;
+  --radius: 0.625rem; /* 0 = square corners */
 
-  --font-body: var(--gh-font-body, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  --accent: var(--ghost-accent-color, #1f5fbf);
+  --font-body: var(--gh-font-body, "IBM Plex Sans Arabic", system-ui, sans-serif);
   --font-heading: var(--gh-font-heading, var(--font-body));
 
   --content-width: 42rem;
-  --max-width: 75rem;
-  --gap: 1.5rem;
-  --radius: 0.5rem;
+  --max-width: 72.5rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --space: clamp(2.75rem, 6vw, 4.75rem); /* between sections */
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111;
-  --fg: #eee;
-  --muted: #aaa;
-  --card: #1c1c1c;
-  --line: #333;
+  --bg: #14181d;
+  --surface: #1e242b;
+  --fg: #f2f3f4;
+  --muted: #b9bfc4;
+  --line: #363d45;
+}
+
+/* Fonts: Latin and Arabic in one family. A browser downloads only the files a page needs. */
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-arabic-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-arabic-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-arabic-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-arabic-arabic-600.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+/* Accent as a text colour: same hue, but always dark (or light) enough to read. */
+
+:root {
+  --link: var(--fg);
+}
+
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --link: oklch(from var(--accent) min(l, 0.5) c h);
+  }
+
+  [data-theme="dark"] {
+    --link: oklch(from var(--accent) max(l, 0.78) min(c, 0.12) h);
+  }
 }
 
 /* ---------- 2. Base ---------- */
@@ -57,7 +110,8 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   overflow-wrap: break-word;
 }
 
@@ -68,12 +122,17 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
-  line-height: 1.2;
+  font-weight: 600;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+}
+
+h2 {
+  font-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.25rem);
 }
 
 a {
@@ -87,7 +146,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--link);
   outline-offset: 2px;
 }
 
@@ -114,13 +173,21 @@ button {
 }
 
 .button {
-  display: inline-block;
-  padding: 0.6rem 1.1rem;
-  border: 1px solid var(--fg);
-  border-radius: var(--radius);
-  background: var(--fg);
-  color: var(--bg);
+  display: inline-grid;
+  place-items: center;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.6rem;
+  border: 0;
+  border-radius: min(var(--radius), 1.625rem);
+  background: var(--accent);
+  color: var(--on-accent, #fff); /* set in default.hbs */
+  font-weight: 600;
   text-decoration: none;
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 .skip-link {
@@ -133,30 +200,37 @@ button {
   top: 1rem;
   z-index: 100;
   padding: 0.5rem 1rem;
-  background: var(--card);
+  background: var(--surface);
 }
 
 /* ---------- 3. Layout ---------- */
 
 .header,
 .footer,
+.cta-inner,
 .app>* {
-  width: min(100% - 2rem, var(--max-width));
+  width: min(100% - 2 * var(--gutter), var(--max-width));
   margin-inline: auto;
 }
 
 .app {
   flex: 1;
-  padding-block: 2rem 4rem;
+  padding-block: clamp(1.25rem, 3vw, 2.25rem) var(--space);
 }
 
 .app>*+* {
-  margin-top: 3rem;
+  margin-top: var(--space);
 }
 
-/* Articles run edge to edge so wide and full-width cards can break out. */
-.app>article {
+/* Articles and bands run edge to edge, so wide and full-width parts can break out. */
+.app>article,
+.app>.cta,
+.app>.hero-cover {
   width: 100%;
+}
+
+.app:has(>.cta:last-child) {
+  padding-bottom: 0;
 }
 
 /* ---------- 4. Header and navigation ---------- */
@@ -165,15 +239,15 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem var(--gap);
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--line);
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.875rem;
 }
 
 .logo {
   margin-inline-end: auto;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -185,14 +259,14 @@ button {
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  gap: 0.25rem 1.6rem;
   padding: 0;
   list-style: none;
 }
 
 .nav a {
   display: block;
-  padding-block: 0.4rem;
+  padding-block: 0.55rem;
   text-decoration: none;
 }
 
@@ -200,17 +274,28 @@ button {
 .nav .nav-current a {
   text-decoration: underline;
   text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+.nav-account,
+[data-action="menu"] {
+  display: none !important;
 }
 
 .language-link {
-  padding: 0.6rem 0.25rem;
+  padding: 0.55rem 0.25rem;
   font-weight: 600;
   text-decoration: none;
 }
 
+.language-link:hover {
+  text-decoration: underline;
+}
+
 .nav-icons {
   display: flex;
-  gap: 0.25rem;
+  margin-inline-end: -0.625rem; /* lines the last icon up with the page edge */
 }
 
 .nav-icons button {
@@ -225,31 +310,37 @@ button {
 }
 
 .nav-icons button:hover {
-  background: var(--card);
+  background: var(--surface);
 }
 
-[data-action="menu"] {
-  display: none !important;
-}
-
-@media (max-width: 47.99rem) {
+@media (max-width: 53.99rem) {
   .js [data-action="menu"] {
     display: grid !important;
+  }
+
+  /* On small screens the account button moves into the menu, so the header stays on one line. */
+  .nav-account {
+    display: block !important;
+  }
+
+  .nav-icons [data-portal] {
+    display: none;
   }
 
   .header {
     column-gap: 0.25rem;
   }
 
-  .nav-icons {
-    gap: 0;
-    margin-inline-start: auto;
+  .logo {
+    font-size: 1.2rem;
   }
 
   .header .nav {
     order: 1;
     flex: 1 0 100%;
     flex-direction: column;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--line);
   }
 
   .js .header .nav:not(.menu-visible) {
@@ -257,94 +348,174 @@ button {
   }
 }
 
-/* ---------- 5. Home, tag and author headers ---------- */
+/* The smallest phones. */
+@media (max-width: 22.99rem) {
+  :root {
+    --gutter: 1rem;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .nav-icons button {
+    width: 2.5rem;
+  }
+}
+
+/* ---------- 5. Home: hero and feature cards ---------- */
 
 .hero {
   display: grid;
-  gap: var(--gap);
+  gap: 2rem 3.5rem;
   align-items: center;
 }
 
-.hero p,
-.page-header p {
+.hero h1 {
+  font-size: clamp(2.6rem, 1.7rem + 3.6vw, 4.25rem);
+  line-height: 1.15;
+}
+
+.hero-text>p {
+  max-width: 34ch;
+  margin-top: 1.1rem;
   color: var(--muted);
-  font-size: 1.1rem;
-  margin-top: 0.75rem;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  line-height: 1.55;
+}
+
+.hero-text .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.6rem;
+  max-width: none;
+  margin-top: 1.75rem;
+  color: inherit;
+  font-size: 1rem;
+}
+
+.hero-actions a:not(.button) {
+  padding-block: 0.6rem;
+  font-weight: 600;
 }
 
 .hero img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: clamp(17.5rem, 36vw, 28.75rem);
   object-fit: cover;
   border-radius: var(--radius);
 }
 
 @media (min-width: 48rem) {
-  .hero:has(img) {
-    grid-template-columns: 1fr 1fr;
+  .hero:has(img):not(.hero-cover) {
+    grid-template-columns: 1fr 1.25fr;
   }
 }
 
-.page-header {
-  text-align: center;
+/* "Text over image" in Ghost Admin → Design & branding. */
+.hero-cover {
+  position: relative;
+  min-height: clamp(26rem, 44vw, 36rem);
+  margin-top: calc(-1 * clamp(1.25rem, 3vw, 2.25rem));
+  padding: 3.5rem max(var(--gutter), (100% - var(--max-width)) / 2);
+  background: #22262b;
+  color: #fff;
 }
 
-.page-header img {
-  max-height: 20rem;
-  object-fit: cover;
+.hero-cover img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: 0;
+  opacity: 0.35; /* keeps white text readable over any photo */
+}
+
+.hero-cover .hero-text {
+  position: relative;
+  z-index: 1; /* in front of the photo */
+}
+
+.hero-cover .hero-text>p {
+  color: inherit;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.app>.hero+.features {
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.feature {
+  padding: 1.5rem;
   border-radius: var(--radius);
-  margin-bottom: 1rem;
+  background: var(--surface);
 }
 
-.page-header .avatar {
-  width: 6rem;
-  height: 6rem;
-  border-radius: 50%;
+.feature h2 {
+  font-size: 1.25rem;
 }
 
-/* ---------- 6. Post cards ---------- */
+.feature a {
+  text-decoration: none;
+}
 
-.loop>h2 {
-  margin-bottom: 1rem;
+.feature a:hover {
+  text-decoration: underline;
+}
+
+.feature p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+/* ---------- 6. Post cards, tag and author headers ---------- */
+
+.loop>:is(h1, h2) {
+  margin-bottom: 1.4rem;
 }
 
 .loop-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: var(--gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2.25rem 1.75rem;
 }
 
-.post-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
+/* On the home page, the newest post is not repeated when it is already the large featured card. */
+.loop-lead ~ #latest .post-card.featured:first-child:not(:only-child) {
+  display: none;
 }
 
 .post-card-image img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
+  border-radius: var(--radius);
 }
 
-.post-card-content {
-  padding: 1rem 1rem 0;
+.post-card-image+.post-card-content {
+  margin-top: 1rem;
 }
 
 .post-card-title {
-  font-size: 1.2rem;
-  margin-block: 0.25rem 0.5rem;
+  font-size: 1.375rem;
 }
 
 .post-card-title a {
   text-decoration: none;
 }
 
+.post-card-title a:hover {
+  text-decoration: underline;
+}
+
 .post-card-excerpt {
+  margin-top: 0.4rem;
   color: var(--muted);
-  font-size: 0.95rem;
 }
 
 /* Automatic excerpts: the browser adds "…" only when the text is really cut. */
@@ -360,20 +531,96 @@ button {
 .post-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: 0.1rem 1.1rem;
+  margin-top: 0.6rem;
   color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.post-card-meta {
-  margin-top: auto;
-  padding: 1rem;
+  font-size: 0.94rem;
 }
 
 .post-card-tag,
 .post-tag {
-  font-size: 0.85rem;
+  color: var(--link);
   font-weight: 600;
+  text-decoration: none;
+}
+
+:is(.post-card-tag, .post-tag):hover {
+  text-decoration: underline;
+}
+
+/* The large card for a featured post. */
+@media (min-width: 48rem) {
+  .post-card-lead {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 1.5rem 2.75rem;
+  }
+
+  .post-card-lead.no-image {
+    display: block;
+  }
+
+  .post-card-lead .post-card-image {
+    grid-row: 1 / 3;
+  }
+
+  .post-card-lead .post-card-image img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .post-card-lead .post-card-content {
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .post-card-lead .post-card-meta {
+    align-self: start;
+    margin-top: -0.75rem;
+  }
+
+  .post-card-lead.no-image .post-card-meta {
+    margin-top: 0.6rem;
+  }
+}
+
+.post-card-lead .post-card-title {
+  font-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.4rem);
+}
+
+.post-card-lead .post-card-excerpt {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+
+.page-header p {
+  max-width: var(--content-width);
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.page-header p>.button {
+  color: var(--on-accent, #fff);
+  font-size: 1rem;
+}
+
+.page-header img {
+  width: 100%;
+  max-height: 24rem;
+  margin-bottom: 1.5rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.page-header .avatar {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+}
+
+.app>.page-header+.loop {
+  margin-top: 2.5rem;
 }
 
 .tag-list {
@@ -382,11 +629,27 @@ button {
   gap: 0.5rem 1.25rem;
 }
 
+.app>.loop+.pagination {
+  margin-top: 2.25rem;
+}
+
 .pagination {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
   gap: 0.5rem 1.5rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+
+.pagination span:not(.arrow) {
+  margin-inline-end: auto;
+}
+
+.pagination a {
+  padding-block: 0.6rem;
+  color: var(--link);
+  font-weight: 600;
 }
 
 .loop-empty {
@@ -397,22 +660,23 @@ button {
 
 .post-header,
 .post-footer,
-.discussion {
-  width: min(100% - 2rem, var(--content-width));
+.app>.discussion {
+  width: min(100% - 2 * var(--gutter), var(--content-width));
   margin-inline: auto;
 }
 
-.app>.discussion {
-  width: min(100% - 2rem, var(--content-width));
-}
-
 .post-header>*+* {
-  margin-top: 0.75rem;
+  margin-top: 0.9rem;
 }
 
 .post-excerpt {
   color: var(--muted);
-  font-size: 1.2rem;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.35rem);
+  line-height: 1.55;
+}
+
+.post-header>.post-feature-image {
+  margin-top: 2rem;
 }
 
 .post-feature-image img {
@@ -420,10 +684,17 @@ button {
   border-radius: var(--radius);
 }
 
+/* The feature image is wider than the text when there is room. */
+@media (min-width: 66rem) {
+  .post-feature-image {
+    margin-inline: -9rem;
+  }
+}
+
 figcaption {
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   text-align: center;
 }
 
@@ -431,9 +702,10 @@ figcaption {
 .gh-content {
   display: grid;
   grid-template-columns:
-    [full-start] minmax(1rem, 1fr) [wide-start] minmax(0, 12rem) [main-start] min(var(--content-width), 100% - 2rem) [main-end] minmax(0, 12rem) [wide-end] minmax(1rem, 1fr) [full-end];
-  margin-block: 2rem;
-  font-size: 1.0625rem;
+    [full-start] minmax(var(--gutter), 1fr) [wide-start] minmax(0, 9rem) [main-start] min(var(--content-width), 100% - 2 * var(--gutter)) [main-end] minmax(0, 9rem) [wide-end] minmax(var(--gutter), 1fr) [full-end];
+  margin-block: 2.25rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
 }
 
 .gh-content>* {
@@ -453,12 +725,28 @@ figcaption {
   width: 100%;
 }
 
+.gh-content>:not(.kg-width-full) :is(.kg-image, .kg-gallery-image img) {
+  border-radius: var(--radius);
+}
+
 .gh-content>*+* {
-  margin-top: 1.25rem;
+  margin-top: 1.35rem;
 }
 
 .gh-content>*+ :is(h2, h3, h4) {
-  margin-top: 2.25rem;
+  margin-top: 2.5rem;
+}
+
+.gh-content> :is(h2, h3, h4)+* {
+  margin-top: 0.75rem;
+}
+
+.gh-content>h2 {
+  font-size: 1.85rem;
+}
+
+.gh-content>h3 {
+  font-size: 1.45rem;
 }
 
 .gh-content>*+.kg-card,
@@ -471,13 +759,17 @@ figcaption {
 }
 
 .gh-content li+li {
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.gh-content li::marker {
+  color: var(--link);
 }
 
 .gh-content>blockquote {
   padding-inline-start: 1.25rem;
   border-inline-start: 3px solid var(--accent);
-  font-style: italic;
+  font-size: 1.25rem;
 }
 
 .gh-content hr {
@@ -488,17 +780,16 @@ figcaption {
 
 .gh-content pre {
   overflow-x: auto;
-  padding: 1rem;
-  border: 1px solid var(--line);
+  padding: 1.25rem;
   border-radius: var(--radius);
-  background: var(--card);
-  font-size: 0.9rem;
+  background: var(--surface);
+  font-size: 0.95rem;
 }
 
 .gh-content :not(pre)>code {
   padding: 0.1em 0.35em;
   border-radius: 0.25rem;
-  background: var(--line);
+  background: var(--surface);
   font-size: 0.9em;
 }
 
@@ -509,7 +800,7 @@ figcaption {
 }
 
 .gh-content :is(th, td) {
-  padding: 0.5rem 0.75rem;
+  padding: 0.6rem 0.75rem;
   border-bottom: 1px solid var(--line);
   text-align: start;
 }
@@ -524,68 +815,145 @@ figcaption {
   aspect-ratio: 16 / 9;
 }
 
-.post-footer {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
+/* Ghost draws these cards in white, also in dark mode. */
+html[data-theme="dark"] :is(.kg-bookmark-card a.kg-bookmark-container, .kg-file-card a.kg-file-card-container, .kg-product-card-container) {
+  background: var(--surface);
+  color: var(--fg);
 }
 
 .post-footer>*+* {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.post-tags a {
+  padding: 0.3rem 0.9rem;
+  border-radius: min(var(--radius), 1.25rem);
+  background: var(--surface);
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+
+.post-tags a:hover {
+  text-decoration: underline;
+}
+
+.sharing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+.sharing h2 {
+  font-size: 1.0625rem;
 }
 
 .social-icons,
 .social-media {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
   padding: 0;
   list-style: none;
+}
+
+:is(.social-icons, .social-media) a {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+:is(.social-icons, .social-media) a:hover {
+  color: var(--link);
 }
 
 .prev-next {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1rem;
+  gap: 1rem 2rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--line);
+}
+
+.prev-next a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.prev-next a:hover bdi {
+  text-decoration: underline;
 }
 
 .prev-next span {
   display: block;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.94rem;
+  font-weight: 400;
 }
 
-/* ---------- 8. Sign-up and footer ---------- */
+/* ---------- 8. Sign-up, members and footer ---------- */
 
 .cta {
-  padding: 2rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
-  text-align: center;
+  padding-block: clamp(2.5rem, 5vw, 3.75rem);
+  background: var(--surface);
 }
 
-.cta form {
+.cta-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: center;
+  gap: 1.75rem 4rem;
+}
+
+.cta h2+p {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.cta label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.cta-fields {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
+  gap: 0.6rem;
 }
 
 .cta input {
-  flex: 0 1 20rem;
+  flex: 1 1 12rem;
   min-width: 0;
-  padding: 0.6rem 0.8rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.1rem;
   border: 1px solid var(--muted);
-  border-radius: var(--radius);
+  border-radius: min(var(--radius), 1.625rem);
   background: var(--bg);
   color: inherit;
 }
 
+.cta-note,
 .cta .success,
 .cta .error {
-  flex-basis: 100%;
+  margin-top: 0.75rem;
+}
+
+.cta-note a {
+  font-weight: 600;
+}
+
+.cta .success,
+.cta .error {
   display: none;
+  font-weight: 600;
 }
 
 .cta form.success .success,
@@ -593,28 +961,71 @@ figcaption {
   display: block;
 }
 
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.6rem;
+}
+
+.cta-actions button:not(.button) {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
 .footer {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-  padding-block: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2.5rem;
+  padding-block: 2.25rem;
+}
+
+/* The band above already separates the footer; elsewhere a line does. */
+.app:not(:has(>.cta:last-child))+.footer {
   border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.9rem;
-  text-align: center;
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+  padding-block: 0.55rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-to-top:hover {
+  text-decoration: underline;
 }
 
 .footer address {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 1.5rem;
+  gap: 0.25rem 1.6rem;
+  flex-basis: 100%;
   font-style: normal;
 }
 
 .footer address:not(:has(*)),
 .social-media:not(:has(*)) {
   display: none;
+}
+
+.footer .social-media {
+  margin-inline: -0.6rem;
+}
+
+.footer>p {
+  color: var(--muted);
 }
 
 /* ---------- 9. Arabic and right-to-left ----------
@@ -695,10 +1106,15 @@ time {
   font-size: 0.95rem;
 }
 
+.bar a {
+  text-decoration-color: currentColor;
+}
+
 .bar button {
-  padding: 0.35rem 0.9rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 1.1rem;
   border: 1px solid currentColor;
-  border-radius: var(--radius);
+  border-radius: min(var(--radius), 1.375rem);
   background: none;
 }
 
@@ -720,9 +1136,11 @@ time {
 
   .header .nav,
   .nav-icons,
+  .language-link,
   .cta,
   .bar,
   .footer,
+  .sharing,
   .discussion {
     display: none;
   }

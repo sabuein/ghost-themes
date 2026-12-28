@@ -1,10 +1,9 @@
-{{#get "posts" filter="featured:true" include="authors,tags" order="published_at desc" limit="3" as |articles|}}
+{{!-- The newest featured post, as a large card. --}}
+{{#get "posts" filter="featured:true" include="authors,tags" order="published_at desc" limit="1" as |articles|}}
 {{#if articles}}
-<section class="loop">
-    <h2>{{t "Featured posts"}}</h2>
-    <div class="loop-grid">
-        {{#foreach articles}}{{> "post-card"}}{{/foreach}}
-    </div>
+<section class="loop loop-lead">
+    <h2>{{t "Featured"}}</h2>
+    {{#foreach articles}}{{> "post-card" lead=true}}{{/foreach}}
 </section>
 {{/if}}
 {{/get}}

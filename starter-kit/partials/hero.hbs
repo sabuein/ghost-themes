@@ -1,0 +1,20 @@
+{{!-- The cover image comes from Ghost Admin. "Home page top" in Design settings puts the text beside it or over it. --}}
+<section class="hero{{#if @site.cover_image}}{{#match @custom.home_page_top "Text over image"}} hero-cover{{/match}}{{/if}}">
+    <div class="hero-text">
+        <h1>{{@site.title}}</h1>
+        {{#if @site.description}}<p>{{@site.description}}</p>{{/if}}
+        <p class="hero-actions">
+            <a class="button" href="#latest">{{t "Start reading"}}</a>
+            {{#if @site.members_enabled}}{{#unless @member}}<a href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>{{/unless}}{{/if}}
+        </p>
+    </div>
+    {{#if @site.cover_image}}<img
+        srcset="{{img_url @site.cover_image size="m"}} 600w,
+                {{img_url @site.cover_image size="l"}} 1200w,
+                {{img_url @site.cover_image size="xl"}} 2000w"
+        sizes="{{#match @custom.home_page_top "Text over image"}}100vw{{else}}(min-width: 48rem) 55vw, 100vw{{/match}}"
+        src="{{img_url @site.cover_image size="l"}}"
+        alt=""
+        fetchpriority="high"
+    />{{/if}}
+</section>

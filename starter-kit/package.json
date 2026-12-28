@@ -41,6 +41,19 @@
             "xl": { "width": 2000 }
         },
         "custom": {
+            "home_page_top": {
+                "type": "select",
+                "options": ["Text beside image", "Text over image"],
+                "default": "Text beside image",
+                "group": "homepage",
+                "description": "How the cover image and the site title sit together."
+            },
+            "color_mode": {
+                "type": "select",
+                "options": ["Same as the visitor's device", "Light", "Dark"],
+                "default": "Same as the visitor's device",
+                "description": "First view only. Visitors can still switch with the moon button."
+            },
             "contact_phone": {
                 "type": "text",
                 "default": "",

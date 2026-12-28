@@ -1,23 +1,11 @@
 {{!< default}}
-<section class="hero">
-    <div>
-        <h1>{{@site.title}}</h1>
-        {{#if @site.description}}<p>{{@site.description}}</p>{{/if}}
-    </div>
-    {{#if @site.cover_image}}<img
-        srcset="{{img_url @site.cover_image size="m"}} 600w,
-                {{img_url @site.cover_image size="l"}} 1200w"
-        sizes="(min-width: 48rem) 50vw, 100vw"
-        src="{{img_url @site.cover_image size="l"}}"
-        alt=""
-        fetchpriority="high"
-    />{{/if}}
-</section>
+{{!-- Each part below is one line: remove the line (and its file) if a client does not need it. --}}
+{{> "hero"}}
+{{> "features"}}
 {{> "loop-featured"}}
-<section class="loop">
+<section class="loop" id="latest">
     <h2>{{t "Latest posts"}}</h2>
     {{> "loop"}}
 </section>
 {{pagination}}
-{{> "loop-tags"}}
 {{> "cta-signup"}}
