@@ -1,0 +1,28 @@
+{{!-- Membership plans. Paid plans show only when Stripe is connected in Ghost Admin. --}}
+{{#if @site.members_enabled}}
+{{#get "tiers" filter="visibility:public" include="monthly_price,yearly_price,benefits" order="monthly_price asc" limit="10" as |plans|}}
+{{#if plans}}
+<section class="loop">
+    <h2>{{t "Membership plans"}}</h2>
+    <div class="features">
+        {{#foreach plans}}{{#match type "paid"}}{{#if @site.paid_members_enabled}}<div class="feature plan">
+            <h3>{{name}}</h3>
+            <p class="plan-price">{{t "{price} a month" price=(price monthly_price currency=currency)}}</p>
+            <p>{{t "or {price} a year" price=(price yearly_price currency=currency)}}</p>
+            {{#if description}}<p>{{description}}</p>{{/if}}
+            {{#if benefits}}<ul>{{#foreach benefits}}<li>{{this}}</li>{{/foreach}}</ul>{{/if}}
+            {{#if @member}}<a class="button" href="#/portal/account/plans" data-portal="account/plans">{{t "Change plan"}}</a>
+            {{else}}<a class="button" href="#/portal/signup" data-portal="signup/{{id}}/monthly">{{t "Choose {name}" name=name}}</a>{{/if}}
+        </div>{{/if}}{{else}}<div class="feature plan">
+            <h3>{{name}}</h3>
+            <p class="plan-price">{{t "Free"}}</p>
+            {{#if description}}<p>{{description}}</p>{{/if}}
+            {{#if benefits}}<ul>{{#foreach benefits}}<li>{{this}}</li>{{/foreach}}</ul>{{/if}}
+            {{#unless @member}}<a class="button" href="#/portal/signup/free" data-portal="signup/free">{{t "Choose {name}" name=name}}</a>{{/unless}}
+        </div>{{/match}}
+        {{/foreach}}
+    </div>
+</section>
+{{/if}}
+{{/get}}
+{{/if}}

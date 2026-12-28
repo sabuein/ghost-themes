@@ -283,6 +283,11 @@ button {
   display: none !important;
 }
 
+.nav-icon {
+  width: auto;
+  height: 1.25em;
+}
+
 .language-link {
   padding: 0.55rem 0.25rem;
   font-weight: 600;
@@ -471,6 +476,43 @@ button {
 .feature p {
   margin-top: 0.4rem;
   color: var(--muted);
+}
+
+.feature h3 {
+  font-size: 1.25rem;
+}
+
+/* Membership plans: the buttons line up at the bottom. */
+.plan {
+  display: flex;
+  flex-direction: column;
+}
+
+.plan .plan-price {
+  color: var(--fg);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.plan ul {
+  margin-block: 0.75rem;
+  padding-inline-start: 1.25rem;
+}
+
+.plan .button {
+  margin-top: auto;
+}
+
+.plan .button:hover {
+  text-decoration: underline;
+}
+
+.plan>:nth-last-child(2) {
+  margin-bottom: 1.25rem;
+}
+
+.features+p {
+  margin-top: 1rem;
 }
 
 /* ---------- 6. Post cards, tag and author headers ---------- */
@@ -821,6 +863,22 @@ html[data-theme="dark"] :is(.kg-bookmark-card a.kg-bookmark-container, .kg-file-
   color: var(--fg);
 }
 
+/* Shown in place of the hidden part of a members-only post. */
+.members-only {
+  padding: clamp(1.75rem, 5vw, 3rem);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+
+.members-only h2 {
+  font-size: 1.6rem;
+}
+
+.members-only p {
+  margin-top: 1rem;
+}
+
 .post-footer>*+* {
   margin-top: 1.75rem;
 }
@@ -915,6 +973,11 @@ html[data-theme="dark"] :is(.kg-bookmark-card a.kg-bookmark-container, .kg-file-
   margin-top: 0.6rem;
   color: var(--muted);
   font-size: 1.125rem;
+}
+
+.cta .member-count {
+  margin-top: 0.6rem;
+  font-weight: 600;
 }
 
 .cta label {

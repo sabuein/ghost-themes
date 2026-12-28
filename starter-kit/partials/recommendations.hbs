@@ -1,0 +1,14 @@
+{{!-- Ghost uses this file for {{recommendations}}. Nothing shows until recommendations are switched on in Ghost Admin. --}}
+{{#if recommendations}}
+<section class="loop">
+    <h2>{{t "Recommended sites"}}</h2>
+    <div class="features">
+        {{#foreach recommendations}}<div class="feature">
+            <h3>{{#if favicon}}<img src="{{favicon}}" alt="" width="24" height="24" loading="lazy" /> {{/if}}<a href="{{url}}" data-recommendation="{{id}}" target="_blank" rel="noopener">{{title}}</a></h3>
+            {{#if description}}<p>{{description}}</p>{{/if}}
+        </div>
+        {{/foreach}}
+    </div>
+    {{#match pagination.pages ">" 1}}<p><a href="#/portal/recommendations" data-portal="recommendations">{{t "Show all"}}</a></p>{{/match}}
+</section>
+{{/if}}

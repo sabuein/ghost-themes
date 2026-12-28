@@ -1,0 +1,15 @@
+{{!-- Ghost uses this file in place of the hidden part of members-only posts. Delete it to get Ghost's own message back. --}}
+{{{html}}}
+<aside class="members-only">
+    <h2>
+        {{#has visibility="members"}}{{#is "page"}}{{t "This page is for subscribers only"}}{{else}}{{t "This post is for subscribers only"}}{{/is}}{{/has}}
+        {{#has visibility="paid"}}{{#is "page"}}{{t "This page is for paying subscribers only"}}{{else}}{{t "This post is for paying subscribers only"}}{{/is}}{{/has}}
+        {{#has visibility="tiers"}}{{#is "page"}}{{{t "This page is only for: {tiers}" tiers=(tiers separator=", " lastSeparator=(t " and ") suffix="")}}}{{else}}{{{t "This post is only for: {tiers}" tiers=(tiers separator=", " lastSeparator=(t " and ") suffix="")}}}{{/is}}{{/has}}
+    </h2>
+    {{#if @member}}
+    <p><a class="button" href="#/portal/account/plans" data-portal="account/plans">{{t "Upgrade your account"}}</a></p>
+    {{else}}
+    <p><a class="button" href="#/portal/signup" data-portal="signup">{{t "Subscribe now"}}</a></p>
+    <p>{{t "Already have an account?"}} <a href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a></p>
+    {{/if}}
+</aside>

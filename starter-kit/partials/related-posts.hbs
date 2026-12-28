@@ -1,0 +1,11 @@
+{{!-- Three newest posts with the same main tag. Use inside {{#post}}. --}}
+{{#if primary_tag}}
+{{#get "posts" filter="id:-{{id}}+tag:{{primary_tag.slug}}" include="tags" limit="3" as |related|}}
+{{#if related}}
+<section class="loop">
+    <h2>{{t "Related posts"}}</h2>
+    <div class="loop-grid">{{#foreach related}}{{> "post-card"}}{{/foreach}}</div>
+</section>
+{{/if}}
+{{/get}}
+{{/if}}

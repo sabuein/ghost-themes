@@ -1,0 +1,3 @@
+{{!-- Ghost rounds larger totals down, for example "1,000+". For paying members only, use total_paid_members.
+    The "with" is needed: below a list of posts, total_members would show the number of posts instead. --}}
+{{#if @site.members_enabled}}<p class="member-count">{{t "Members:"}} {{#with @site}}{{total_members}}{{/with}}</p>{{/if}}

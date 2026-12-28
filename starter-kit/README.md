@@ -43,6 +43,25 @@ The accent colour, logo, cover image and fonts come from **Design & branding →
 
 Create a page for each card and give it the internal tag `#feature`. The page title and excerpt become the card, which links to the page. Up to four are shown. With no such pages, the section is not shown.
 
+## Optional parts
+
+Each part is one file in `partials/`. To switch one on, take its line out of the comment. To drop one, delete its file and its line.
+
+| Part | Where its line is | Shows when |
+| --- | --- | --- |
+| `loop-tags` | `home.hbs` | The site has tags |
+| `tiers` | `home.hbs` | Memberships are on. Paid plans also need Stripe |
+| `recommendations` | `home.hbs` | Recommendations are on in Ghost Admin |
+| `related-posts` | `post.hbs` | Other posts share the main tag |
+| `comment-count` | `partials/post-card.hbs` | Comments are on and the post has some |
+| `member-count` | `partials/cta-signup.hbs` | Memberships are on |
+
+Two more files need no line. `content-cta` is the message on members-only posts, and `navigation` shows menu icons if Ghost's beta for them is on.
+
+## Helpers page
+
+`custom-helpers.hbs` shows the Ghost helpers with live results, and the optional parts below them. Create a page in Ghost Admin, choose the **Helpers** template and open the preview. Leave the page as a draft. Delete the file before giving the theme to a client, if you like: nothing else uses it.
+
 ## Colours and fonts
 
 - If you change `--bg` in `screen.css`, change `data-light` and `data-dark` in `default.hbs` to match. They colour the browser's address bar.

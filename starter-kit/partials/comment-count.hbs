@@ -1,0 +1,2 @@
+{{!-- Number of comments. Shows nothing for a post without comments. --}}
+{{#if @site.comments_enabled}}<span>{{comment_count empty="" singular=(t "comment") plural=(t "comments") class="comment-count"}}</span>{{/if}}

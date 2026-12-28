@@ -1,0 +1,155 @@
+{{!< default}}
+{{!--
+    Every Ghost helper, live. For developers, so it is in English only.
+    Use: create a page in Ghost Admin, choose the "Helpers" template and open its preview. Leave it as a draft.
+    Not needed for a client? Delete this file. Nothing else uses it.
+--}}
+<style>
+    .helpers td { width: 50%; vertical-align: top; overflow-wrap: anywhere; }
+    .helpers table { display: table; width: 100%; table-layout: fixed; }
+</style>
+{{#post}}
+<article class="{{post_class}} helpers" lang="en" dir="ltr">
+    <header class="post-header">
+        <h1>{{title}}</h1>
+        <p class="post-excerpt">Copy the code on the left. The result on the right comes from this site.</p>
+    </header>
+    <div class="gh-content">
+        <h2>Site, settings and member</h2>
+        <table>
+            <thead><tr><th scope="col">Code</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+                <tr><td><code>\{{@site.title}}</code></td><td>{{@site.title}}</td></tr>
+                <tr><td><code>\{{@site.description}}</code></td><td>{{@site.description}}</td></tr>
+                <tr><td><code>\{{@site.url}}</code></td><td>{{@site.url}}</td></tr>
+                <tr><td><code>\{{@site.locale}}</code></td><td>{{@site.locale}}</td></tr>
+                <tr><td><code>\{{@site.timezone}}</code></td><td>{{@site.timezone}}</td></tr>
+                <tr><td><code>\{{@site.accent_color}}</code></td><td>{{@site.accent_color}}</td></tr>
+                <tr><td><code>\{{@site.signup_url}}</code></td><td>{{@site.signup_url}}</td></tr>
+                <tr><td><code>\{{#if @site.members_enabled}}yes\{{else}}no\{{/if}}</code></td><td>{{#if @site.members_enabled}}yes{{else}}no{{/if}}</td></tr>
+                <tr><td><code>\{{#if @site.paid_members_enabled}}yes\{{else}}no\{{/if}}</code></td><td>{{#if @site.paid_members_enabled}}yes{{else}}no{{/if}}</td></tr>
+                <tr><td><code>\{{#if @site.comments_enabled}}yes\{{else}}no\{{/if}}</code></td><td>{{#if @site.comments_enabled}}yes{{else}}no{{/if}}</td></tr>
+                <tr><td><code>\{{#if @site.recommendations_enabled}}yes\{{else}}no\{{/if}}</code></td><td>{{#if @site.recommendations_enabled}}yes{{else}}no{{/if}}</td></tr>
+                <tr><td><code>\{{@custom.home_page_top}}</code></td><td>{{@custom.home_page_top}}</td></tr>
+                <tr><td><code>\{{@custom.color_mode}}</code></td><td>{{@custom.color_mode}}</td></tr>
+                <tr><td><code>\{{@config.posts_per_page}}</code></td><td>{{@config.posts_per_page}}</td></tr>
+                <tr><td><code>\{{#if @member}}\{{@member.email}}\{{else}}not signed in\{{/if}}</code></td><td>{{#if @member}}{{@member.email}}{{else}}not signed in{{/if}}</td></tr>
+                <tr><td><code>\{{#if @member.paid}}paid\{{else}}free or visitor\{{/if}}</code></td><td>{{#if @member.paid}}paid{{else}}free or visitor{{/if}}</td></tr>
+            </tbody>
+        </table>
+        {{#get "posts" limit="1" include="authors,tags" as |sample|}}{{#foreach sample}}
+        <h2>Post</h2>
+        <p>Values from the newest post. Use them inside <code>\{{#post}}</code> or <code>\{{#foreach posts}}</code>.</p>
+        <table>
+            <thead><tr><th scope="col">Code</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+                <tr><td><code>\{{title}}</code></td><td>{{title}}</td></tr>
+                <tr><td><code>\{{url}}</code></td><td>{{url}}</td></tr>
+                <tr><td><code>\{{url absolute="true"}}</code></td><td>{{url absolute="true"}}</td></tr>
+                <tr><td><code>\{{excerpt words="10"}}</code></td><td>{{excerpt words="10"}}</td></tr>
+                <tr><td><code>\{{content words="10"}}</code></td><td>{{content words="10"}}</td></tr>
+                <tr><td><code>\{{date format="D MMMM YYYY"}}</code></td><td>{{date format="D MMMM YYYY"}}</td></tr>
+                <tr><td><code>\{{date timeago="true"}}</code></td><td>{{date timeago="true"}}</td></tr>
+                <tr><td><code>\{{reading_time}}</code></td><td>{{reading_time}}</td></tr>
+                <tr><td><code>\{{authors separator=", "}}</code></td><td>{{authors separator=", "}}</td></tr>
+                <tr><td><code>\{{tags separator=", " limit="2"}}</code></td><td>{{tags separator=", " limit="2"}}</td></tr>
+                <tr><td><code>\{{primary_author.name}}</code></td><td>{{primary_author.name}}</td></tr>
+                <tr><td><code>\{{primary_tag.name}}</code></td><td>{{primary_tag.name}}</td></tr>
+                <tr><td><code>\{{#has tag="#ar, #en"}}yes\{{else}}no\{{/has}}</code></td><td>{{#has tag="#ar, #en"}}yes{{else}}no{{/has}}</td></tr>
+                <tr><td><code>\{{visibility}}</code></td><td>{{visibility}}</td></tr>
+                <tr><td><code>\{{post_class}}</code></td><td>{{post_class}}</td></tr>
+                <tr><td><code>&lt;img src="\{{img_url feature_image size="s"}}" alt="" /&gt;</code></td><td>{{#if feature_image}}<img src="{{img_url feature_image size="s"}}" alt="" width="150" />{{else}}no image{{/if}}</td></tr>
+                <tr><td><code>\{{#prev_post}}\{{title}}\{{else}}none\{{/prev_post}}</code></td><td>{{#prev_post}}{{title}}{{else}}none{{/prev_post}}</td></tr>
+                <tr><td><code>\{{#next_post}}\{{title}}\{{else}}none\{{/next_post}}</code></td><td>{{#next_post}}{{title}}{{else}}none{{/next_post}}</td></tr>
+                <tr><td><code>\{{comment_count empty="no comments" singular="comment" plural="comments" class="count"}}</code></td><td>{{comment_count empty="no comments" singular="comment" plural="comments" class="count"}}</td></tr>
+            </tbody>
+        </table>
+        {{/foreach}}{{/get}}
+        <h2>Text, numbers and links</h2>
+        <table>
+            <thead><tr><th scope="col">Code</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+                <tr><td><code>\{{t "Search"}}</code></td><td>{{t "Search"}}</td></tr>
+                <tr><td><code>\{{plural 3 empty="No posts" singular="1 post" plural="% posts"}}</code></td><td>{{plural 3 empty="No posts" singular="1 post" plural="% posts"}}</td></tr>
+                <tr><td><code>\{{concat "a" "b" separator="-"}}</code></td><td>{{concat "a" "b" separator="-"}}</td></tr>
+                <tr><td><code>\{{encode "a &amp; b"}}</code></td><td>{{encode "a & b"}}</td></tr>
+                <tr><td><code>\{{#foreach (split "one,two" separator=",")}}[\{{this}}] \{{/foreach}}</code></td><td>{{#foreach (split "one,two" separator=",")}}[{{this}}] {{/foreach}}</td></tr>
+                <tr><td><code>\{{json @site.title}}</code></td><td>{{json @site.title}}</td></tr>
+                <tr><td><code>\{{readable_url "https://www.example.com/page/?a=1"}}</code></td><td>{{readable_url "https://www.example.com/page/?a=1"}}</td></tr>
+                <tr><td><code>\{{#match 5 "&gt;" 3}}yes\{{else}}no\{{/match}}</code></td><td>{{#match 5 ">" 3}}yes{{else}}no{{/match}}</td></tr>
+                <tr><td><code>\{{#is "page"}}a page\{{else}}something else\{{/is}}</code></td><td>{{#is "page"}}a page{{else}}something else{{/is}}</td></tr>
+                <tr><td><code>\{{#link href="/"}}Home\{{/link}}</code></td><td>{{#link href="/"}}Home{{/link}}</td></tr>
+                <tr><td><code>\{{link_class for="/" class="nav-home"}}</code></td><td>{{link_class for="/" class="nav-home"}}</td></tr>
+                <tr><td><code>\{{price 1500 currency="GBP"}}</code></td><td>{{price 1500 currency="GBP"}}</td></tr>
+                <tr><td><code>\{{color_to_rgba @site.accent_color 0.2}}</code></td><td>{{color_to_rgba @site.accent_color 0.2}}</td></tr>
+                <tr><td><code>\{{contrast_text_color @site.accent_color}}</code></td><td>{{contrast_text_color @site.accent_color}}</td></tr>
+                <tr><td><code>\{{asset "css/screen.css"}}</code></td><td>{{asset "css/screen.css"}}</td></tr>
+                <tr><td><code>\{{content_api_url}}</code></td><td>{{content_api_url}}</td></tr>
+            </tbody>
+        </table>
+        <h2>Lists</h2>
+        <table>
+            <thead><tr><th scope="col">Code</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+                <tr><td><code>\{{#get "posts" limit="3" filter="featured:false"}}\{{#foreach posts}}\{{@number}}. \{{title}}&lt;br /&gt;\{{/foreach}}\{{/get}}</code></td><td>{{#get "posts" limit="3" filter="featured:false"}}{{#foreach posts}}{{@number}}. {{title}}<br />{{/foreach}}{{/get}}</td></tr>
+                <tr><td><code>\{{#get "tags" limit="3" include="count.posts" order="count.posts desc"}}\{{#foreach tags}}\{{name}} (\{{count.posts}}) \{{/foreach}}\{{/get}}</code></td><td>{{#get "tags" limit="3" include="count.posts" order="count.posts desc"}}{{#foreach tags}}{{name}} ({{count.posts}}) {{/foreach}}{{/get}}</td></tr>
+                <tr><td><code>\{{#get "authors" limit="3"}}\{{#foreach authors}}\{{name}} \{{/foreach}}\{{/get}}</code></td><td>{{#get "authors" limit="3"}}{{#foreach authors}}{{name}} {{/foreach}}{{/get}}</td></tr>
+                <tr><td><code>\{{#get "tiers" limit="5"}}\{{#foreach tiers}}\{{name}} \{{/foreach}}\{{/get}}</code></td><td>{{#get "tiers" limit="5"}}{{#foreach tiers}}{{name}} {{/foreach}}{{/get}}</td></tr>
+                <tr><td><code>\{{#social_accounts @site}}\{{name}} \{{/social_accounts}}</code></td><td>{{#social_accounts @site}}{{name}} {{/social_accounts}}</td></tr>
+                <tr><td><code>\{{social_url type="bluesky"}}</code></td><td>{{social_url type="bluesky"}}</td></tr>
+            </tbody>
+        </table>
+        <h2>Members and search</h2>
+        <table>
+            <thead><tr><th scope="col">Code</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+                <tr><td><code>\{{#with @site}}\{{total_members}}\{{/with}}</code></td><td>{{#with @site}}{{total_members}}{{/with}}</td></tr>
+                <tr><td><code>\{{#with @site}}\{{total_paid_members}}\{{/with}}</code></td><td>{{#with @site}}{{total_paid_members}}{{/with}}</td></tr>
+                <tr><td><code>&lt;a href="#/portal/signup" data-portal="signup"&gt;Sign up&lt;/a&gt;</code></td><td><a href="#/portal/signup" data-portal="signup">Sign up</a></td></tr>
+                <tr><td><code>&lt;a href="#/portal/signin" data-portal="signin"&gt;Sign in&lt;/a&gt;</code></td><td><a href="#/portal/signin" data-portal="signin">Sign in</a></td></tr>
+                <tr><td><code>&lt;a href="#/portal/account" data-portal="account"&gt;Account&lt;/a&gt;</code></td><td><a href="#/portal/account" data-portal="account">Account</a></td></tr>
+                <tr><td><code>&lt;a href="#/portal/account/plans" data-portal="account/plans"&gt;Change plan&lt;/a&gt;</code></td><td><a href="#/portal/account/plans" data-portal="account/plans">Change plan</a></td></tr>
+                <tr><td><code>&lt;a href="#/portal/account/newsletters" data-portal="account/newsletters"&gt;Newsletters&lt;/a&gt;</code></td><td><a href="#/portal/account/newsletters" data-portal="account/newsletters">Newsletters</a></td></tr>
+                <tr><td><code>&lt;a href="#/portal/recommendations" data-portal="recommendations"&gt;Recommendations&lt;/a&gt;</code></td><td><a href="#/portal/recommendations" data-portal="recommendations">Recommendations</a></td></tr>
+                <tr><td><code>\{{search}}</code></td><td>{{search}}</td></tr>
+            </tbody>
+        </table>
+        <h2>Used elsewhere in the theme</h2>
+        <table>
+            <thead><tr><th scope="col">Code</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+                <tr><td><code>\{{ghost_head}} \{{ghost_foot}} \{{body_class}} \{{meta_title}} \{{{block "scripts"}}}</code></td><td>In <code>default.hbs</code>. Ghost needs the first two on every page.</td></tr>
+                <tr><td><code>\{{navigation}} \{{navigation type="secondary"}}</code></td><td>In the header and footer. Edit <code>partials/navigation.hbs</code>.</td></tr>
+                <tr><td><code>\{{pagination}} \{{page_url next}}</code></td><td>On lists of posts. Edit <code>partials/pagination.hbs</code>.</td></tr>
+                <tr><td><code>\{{comments}}</code></td><td>In <code>partials/discussion.hbs</code>.</td></tr>
+                <tr><td><code>\{{tiers}}</code></td><td>Plans that can read a post, in <code>partials/content-cta.hbs</code>.</td></tr>
+                <tr><td><code>\{{meta_description}}</code></td><td>Ghost already adds it through <code>\{{ghost_head}}</code>.</td></tr>
+                <tr><td><code>\{{#foreach @member.subscriptions}}\{{cancel_link}}\{{/foreach}}</code></td><td>Lets a paying member cancel. Ghost's account window already has this.</td></tr>
+                <tr><td><code>\{{content_api_key}}</code></td><td>Key for reading the site from JavaScript, with <code>\{{content_api_url}}</code>.</td></tr>
+                <tr><td><code>\{{\{{raw}}}} ... \{{\{{/raw}}}}</code></td><td>Shows the code inside without running it.</td></tr>
+                <tr><td><code>facebook_url, twitter_url, collection</code></td><td>Older helpers. Use <code>\{{social_url}}</code>, <code>\{{#social_accounts}}</code> and <code>\{{#get}}</code> instead.</td></tr>
+            </tbody>
+        </table>
+        <h2>Optional parts</h2>
+        <p>One file each in <code>partials/</code>. To switch one on, take its line out of the comment in the file named here. A part stays empty until Ghost has something to show.</p>
+        <ul>
+            <li><code>\{{> "loop-tags"}}</code>, <code>\{{> "tiers"}}</code> and <code>\{{recommendations}}</code>: <code>home.hbs</code></li>
+            <li><code>\{{> "related-posts"}}</code>: <code>post.hbs</code></li>
+            <li><code>\{{> "comment-count"}}</code>: <code>partials/post-card.hbs</code></li>
+            <li><code>\{{> "member-count"}}</code>: <code>partials/cta-signup.hbs</code></li>
+            <li>The members-only message, <code>partials/content-cta.hbs</code>, is always on.</li>
+        </ul>
+    </div>
+</article>
+{{/post}}
+{{> "loop-tags"}}
+{{> "tiers"}}
+{{recommendations limit="3"}}
+{{#get "posts" limit="1" include="tags" as |sample|}}{{#foreach sample}}
+{{> "related-posts"}}
+<section class="loop">
+    <p>{{> "comment-count"}}</p>
+    {{> "member-count"}}
+    {{> "content-cta" html="" visibility="members"}}
+</section>
+{{/foreach}}{{/get}}
