@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{@site.locale}}" data-theme="light">
+{{!-- For Hebrew, Persian or Urdu, add another match here and a file in locales/. --}}
+<html lang="{{@site.locale}}" dir="{{#match @site.locale "~^" "ar"}}rtl{{else}}ltr{{/match}}" data-theme="light">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{{meta_title}}</title>
+        <title>{{meta_title page=(t " (Page %)")}}</title>
         <meta name="theme-color" content="#f9f9f9" />
         {{!-- Runs before first paint, so dark mode does not flash. --}}
         <script>
@@ -32,14 +33,15 @@
         {{ghost_head}}
     </head>
     <body class="{{body_class}}">
-        <a class="skip-link" href="#app">Skip to content</a>
-        <p class="offline-bar" id="offline-bar" role="status" hidden>You are offline. Showing saved pages.</p>
+        <a class="skip-link" href="#app">{{t "Skip to content"}}</a>
+        <p class="offline-bar" id="offline-bar" role="status" hidden>{{t "You are offline. Showing saved pages."}}</p>
         {{> "header"}}
         <main id="app" class="app">
             {{{body}}}
         </main>
         {{> "footer"}}
         {{> "cookies"}}
+        {{> "update-bar"}}
         <script type="module" src="{{asset 'js/application.mjs'}}"></script>
         {{{block "scripts"}}}
         {{ghost_foot}}

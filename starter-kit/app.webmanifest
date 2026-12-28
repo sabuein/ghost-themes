@@ -4,7 +4,7 @@
     "short_name": "Starter",
     "description": "A minimal Ghost theme and progressive web app.",
     "lang": "en",
-    "dir": "ltr",
+    "dir": "auto",
     "start_url": "/?source=pwa",
     "scope": "/",
     "display": "standalone",

@@ -1,7 +1,7 @@
 {{#get "tags" include="count.posts" order="count.posts desc" limit="12"}}
 {{#if tags}}
 <section class="loop">
-    <h2>Tags</h2>
+    <h2>{{t "Tags"}}</h2>
     <p class="tag-list">{{#foreach tags}}<a href="{{url}}">{{name}} ({{count.posts}})</a>{{/foreach}}</p>
 </section>
 {{/if}}

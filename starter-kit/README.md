@@ -20,7 +20,8 @@ A starter kit for building new Ghost themes.
 - Installable PWA, with a web app manifest, a service worker and an offline page
 - Standard Ghost templates: home, index, post, page, tag, author, offline and error pages
 - Theme settings for contact details (`config.custom` in `package.json`)
-- Translations: English, Spanish
+- Arabic and English, with full right-to-left support. The direction follows **Settings → General → Publication language**
+- Language button in the header, linking to the same site in the other language
 
 ## Theme settings
 
@@ -28,6 +29,16 @@ Customise in Ghost Admin under **Settings → Design & branding → Customize**:
 
 - `contact_phone`, `contact_email`, `contact_address` — shown in the footer when set
 - `whatsapp_number` — adds a WhatsApp link to the footer when set
+- `language_link` — address of the site in the other language; adds the language button when set
+- `language_label` — text of the language button; leave empty for العربية (or English on an Arabic site)
+
+## Languages
+
+- One Ghost site per language. Set the publication language to `ar` or `en`, then link the two sites with `language_link`.
+- Every text in the templates goes through `{{t}}`. Add new texts to both `locales/en.json` and `locales/ar.json`.
+- To show a single post in the other language, give it the internal tag `#ar` or `#en`.
+- In CSS, use logical properties (`margin-inline-start`, not `margin-left`), so both directions work.
+- `app.webmanifest` cannot be translated by Ghost: set its `lang`, `name` and `description` for each client.
 
 ## Getting started
 

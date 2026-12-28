@@ -67,11 +67,9 @@ watchConnection((online) => {
 registerServiceWorker({
     // Asks before reloading, so nobody loses their place while reading.
     onUpdate: (activate) => {
-        const bar = document.createElement("div");
-        bar.className = "bar";
-        bar.setAttribute("role", "status");
-        bar.innerHTML = 'A new version is available. <button type="button">Refresh</button>';
-        bar.querySelector("button").addEventListener("click", activate, { once: true });
-        document.body.append(bar);
+        const bar = qs("#update-bar");
+        if (!bar) return;
+        qs('[data-action="update"]')?.addEventListener("click", activate, { once: true });
+        bar.hidden = false;
     }
 });

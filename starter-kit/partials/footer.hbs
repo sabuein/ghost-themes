@@ -1,11 +1,11 @@
 <footer class="footer">
     {{#if @site.secondary_navigation}}{{navigation type="secondary"}}{{/if}}
     <address>
-        {{#if @custom.contact_phone}}<a href="tel:{{@custom.contact_phone}}">{{@custom.contact_phone}}</a>{{/if}}
+        {{#if @custom.contact_phone}}<a href="tel:{{@custom.contact_phone}}" dir="ltr">{{@custom.contact_phone}}</a>{{/if}}
         {{#if @custom.contact_email}}<a href="mailto:{{@custom.contact_email}}">{{@custom.contact_email}}</a>{{/if}}
         {{#if @custom.whatsapp_number}}<a href="https://wa.me/{{@custom.whatsapp_number}}" target="_blank" rel="noopener">WhatsApp</a>{{/if}}
         {{#if @custom.contact_address}}<span>{{@custom.contact_address}}</span>{{/if}}
     </address>
     {{> "social-media"}}
-    <p>&copy; {{date format="YYYY"}} {{@site.title}}. Published with <a href="https://ghost.org/" target="_blank" rel="noopener">Ghost</a>.</p>
+    <p>&copy; {{date format="YYYY" locale="en"}} {{@site.title}}. {{{t "Published with {ghost}." ghost="<a href='https://ghost.org/' target='_blank' rel='noopener'>Ghost</a>"}}}</p>
 </footer>

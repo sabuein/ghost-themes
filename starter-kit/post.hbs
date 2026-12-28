@@ -2,14 +2,14 @@
 {{!-- post.hbs --}}
 {{#post}}
 <article class="{{post_class}}">
-    <header class="post-header">
+    <header class="post-header"{{> "content-language"}}>
         {{#primary_tag}}<a class="post-tag" href="{{url}}">{{name}}</a>{{/primary_tag}}
-        <h1 class="post-title">{{title}}</h1>
-        {{#if custom_excerpt}}<p class="post-excerpt">{{custom_excerpt}}</p>{{/if}}
+        <h1 class="post-title"><bdi>{{title}}</bdi></h1>
+        {{#if custom_excerpt}}<p class="post-excerpt"><bdi>{{custom_excerpt}}</bdi></p>{{/if}}
         <p class="post-meta">
             <span>{{authors separator=", "}}</span>
-            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMMM YYYY"}}</time>
-            {{#if reading_time}}<span>{{reading_time}}</span>{{/if}}
+            {{> "date" format="D MMMM YYYY"}}
+            {{#if reading_time}}<span>{{reading_time minute=(t "1 min read") minutes=(t "% min read")}}</span>{{/if}}
         </p>
         {{#if feature_image}}<figure class="post-feature-image">
             <img
@@ -24,7 +24,7 @@
         </figure>{{/if}}
     </header>
 
-    <section class="gh-content">
+    <section class="gh-content"{{> "content-language"}}>
         {{content}}
     </section>
 

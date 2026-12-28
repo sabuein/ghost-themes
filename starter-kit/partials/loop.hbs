@@ -1,4 +1,4 @@
 <!-- partials/loop.hbs -->
 <div class="loop-grid">
-    {{#foreach posts}}{{> "post-card"}}{{else}}<p class="loop-empty">There are no posts yet&period;</p>{{/foreach}}
+    {{#foreach posts}}{{> "post-card"}}{{else}}<p class="loop-empty">{{t "There are no posts yet."}}</p>{{/foreach}}
 </div>

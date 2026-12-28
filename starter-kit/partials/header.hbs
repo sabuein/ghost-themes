@@ -1,5 +1,6 @@
 <header class="header">
     <a class="logo" href="{{@site.url}}">{{#if @site.logo}}<img src="{{img_url @site.logo size="s"}}" alt="{{@site.title}}" />{{else}}{{@site.title}}{{/if}}</a>
     {{navigation}}
+    {{> "language-link"}}
     {{> "nav-icons"}}
 </header>

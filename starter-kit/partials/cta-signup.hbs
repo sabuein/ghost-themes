@@ -1,11 +1,11 @@
 {{#if @site.members_enabled}}{{#unless @member}}
 <section class="cta">
-    <h2>Join the mailing list</h2>
-    <p>New posts by email. Unsubscribe at any time.</p>
+    <h2>{{t "Join the mailing list"}}</h2>
+    <p>{{t "New posts by email. Unsubscribe at any time."}}</p>
     <form data-members-form="subscribe">
-        <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required data-members-email />
-        <button class="button" type="submit">Subscribe</button>
-        <p class="success" role="status">Thank you. Please check your inbox to confirm.</p>
+        <input type="email" name="email" placeholder="you@example.com" aria-label="{{t "Email address"}}" autocomplete="email" dir="ltr" required data-members-email />
+        <button class="button" type="submit">{{t "Subscribe"}}</button>
+        <p class="success" role="status">{{t "Thank you. Please check your inbox to confirm."}}</p>
         <p class="error" role="alert" data-members-error></p>
     </form>
 </section>

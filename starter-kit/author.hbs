@@ -9,7 +9,7 @@
 </header>
 {{/author}}
 <section class="loop">
-    <h2>{{plural pagination.total empty="No posts" singular="% post" plural="% posts"}}</h2>
+    <h2>{{plural pagination.total empty=(t "No posts") singular=(t "% post") plural=(t "% posts")}}</h2>
     {{> "loop"}}
 </section>
 {{pagination}}

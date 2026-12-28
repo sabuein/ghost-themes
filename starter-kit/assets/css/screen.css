@@ -125,11 +125,11 @@ button {
 
 .skip-link {
   position: absolute;
-  left: -999rem;
+  inset-inline-start: -999rem; /* not "left": in RTL that makes the page thousands of pixels wide */
 }
 
 .skip-link:focus {
-  left: 1rem;
+  inset-inline-start: 1rem;
   top: 1rem;
   z-index: 100;
   padding: 0.5rem 1rem;
@@ -171,7 +171,7 @@ button {
 }
 
 .logo {
-  margin-right: auto;
+  margin-inline-end: auto;
   font-size: 1.25rem;
   font-weight: 700;
   text-decoration: none;
@@ -202,6 +202,12 @@ button {
   text-decoration-color: var(--accent);
 }
 
+.language-link {
+  padding: 0.6rem 0.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .nav-icons {
   display: flex;
   gap: 0.25rem;
@@ -229,6 +235,15 @@ button {
 @media (max-width: 47.99rem) {
   .js [data-action="menu"] {
     display: grid !important;
+  }
+
+  .header {
+    column-gap: 0.25rem;
+  }
+
+  .nav-icons {
+    gap: 0;
+    margin-inline-start: auto;
   }
 
   .header .nav {
@@ -330,6 +345,15 @@ button {
 .post-card-excerpt {
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+/* Automatic excerpts: the browser adds "…" only when the text is really cut. */
+.post-card-excerpt.is-automatic {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 
 .post-card-meta,
@@ -443,7 +467,7 @@ figcaption {
 }
 
 .gh-content> :is(ul, ol) {
-  padding-left: 1.5rem;
+  padding-inline-start: 1.5rem;
 }
 
 .gh-content li+li {
@@ -451,8 +475,8 @@ figcaption {
 }
 
 .gh-content>blockquote {
-  padding-left: 1.25rem;
-  border-left: 3px solid var(--accent);
+  padding-inline-start: 1.25rem;
+  border-inline-start: 3px solid var(--accent);
   font-style: italic;
 }
 
@@ -487,7 +511,7 @@ figcaption {
 .gh-content :is(th, td) {
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid var(--line);
-  text-align: left;
+  text-align: start;
 }
 
 .gh-content iframe {
@@ -593,7 +617,66 @@ figcaption {
   display: none;
 }
 
-/* ---------- 9. PWA and notices ---------- */
+/* ---------- 9. Arabic and right-to-left ----------
+   Everything above uses logical properties (inline-start, not left), so layouts
+   mirror by themselves. Only what cannot mirror by itself goes here. */
+
+:is(h1, h2, h3, h4, h5, h6):lang(ar) {
+  line-height: 1.4;
+}
+
+/* Arabic has no italics. */
+.gh-content :is(blockquote, cite, em, i):lang(ar) {
+  font-style: normal;
+}
+
+.gh-content :is(em, i):lang(ar) {
+  font-weight: 600;
+}
+
+.arrow {
+  display: inline-block;
+}
+
+.arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* Like <bdi>: a date keeps its own word order inside text in the other direction. */
+time {
+  unicode-bidi: plaintext;
+}
+
+/* Code, and audio and video controls, always read left to right. */
+.gh-content pre,
+.kg-audio-player,
+.kg-video-player {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Ghost's own cards use left and right. */
+.kg-callout-card div.kg-callout-emoji:dir(rtl) {
+  padding-inline: 0 0.8em;
+}
+
+.kg-toggle-card-icon:dir(rtl) {
+  margin-inline: 1em 0;
+}
+
+.kg-bookmark-icon:dir(rtl) {
+  margin-inline: 0 6px;
+}
+
+.kg-product-card-rating:dir(rtl) {
+  padding-inline: 16px 0;
+}
+
+:is(.kg-signup-card-text, .kg-header-card-text):not(.kg-align-center):dir(rtl) {
+  text-align: start;
+}
+
+/* ---------- 10. PWA and notices ---------- */
 
 .bar {
   position: fixed;

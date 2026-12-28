@@ -22,7 +22,9 @@
         "ghost",
         "ghost-theme",
         "theme",
-        "pwa"
+        "pwa",
+        "rtl",
+        "arabic"
     ],
     "engines": {
         "ghost": ">=6.67.0"
@@ -58,6 +60,16 @@
                 "type": "text",
                 "default": "",
                 "description": "WhatsApp number in international format, digits only."
+            },
+            "language_link": {
+                "type": "text",
+                "default": "",
+                "description": "Address of this site in the other language. Adds a language button to the header."
+            },
+            "language_label": {
+                "type": "text",
+                "default": "",
+                "description": "Language button text. Leave empty for العربية or English."
             }
         }
     },

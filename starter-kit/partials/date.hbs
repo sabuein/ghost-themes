@@ -1,0 +1,2 @@
+{{!-- Usage: {{> "date" format="D MMMM YYYY"}}. "ar-ly" keeps Arabic month names with the digits 0-9, to match page numbers. --}}
+<time datetime="{{date published_at format="YYYY-MM-DD" locale="en"}}">{{#match @site.locale "~^" "ar"}}{{date published_at format=format locale="ar-ly"}}{{else}}{{date published_at format=format}}{{/match}}</time>
