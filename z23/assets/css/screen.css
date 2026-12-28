@@ -505,7 +505,7 @@ input:disabled {
 
 .skipnav a {
     position: absolute;
-    left: -10000px;
+    inset-inline-start: -10000px; /* not "left": in RTL that makes the page thousands of pixels wide */
     width: 1px;
     height: 1px;
     overflow: hidden;
@@ -514,7 +514,7 @@ input:disabled {
 .skipnav a:active,
 .skipnav a:focus {
     position: static;
-    left: 0;
+    inset-inline-start: auto;
     width: auto;
     height: auto;
     overflow: visible;

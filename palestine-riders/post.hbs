@@ -7,8 +7,8 @@
         <h1 id="content-title">{{title}}</h1>
         {{#if custom_excerpt}}<p class="quote">{{custom_excerpt}}</p>{{/if}}
         <p><span>By&colon;</span> {{authors}}</p>
-        <p><time datetime="{{date published_at format='YYYY-MM-DD'}}" title="Published at">{{> "nav/events"}}{{date published_at format="DD MMMM YYYY"}}</time></p>
-        <p><time datetime="{{date updated_at format='YYYY-MM-DD'}}" title="Updated at">{{> "nav/events"}}{{date updated_at format="DD MMMM YYYY"}}</time></p>
+        <p><time datetime="{{date published_at format='YYYY-MM-DD' locale='en'}}" title="Published at">{{> "nav/events"}}{{date published_at format="DD MMMM YYYY"}}</time></p>
+        <p><time datetime="{{date updated_at format='YYYY-MM-DD' locale='en'}}" title="Updated at">{{> "nav/events"}}{{date updated_at format="DD MMMM YYYY"}}</time></p>
         {{#match featured}}<p>{{> "nav/featured"}}</p>{{/match}}
         {{#if reading_time}}<p><span>{{reading_time}}</span></p>{{/if}}
     </hgroup>

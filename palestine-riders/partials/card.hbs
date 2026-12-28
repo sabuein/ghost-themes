@@ -8,7 +8,7 @@
         {{tags prefix="<div class='card-category'>" separator="&comma;&nbsp;" autolink="false" limit="5" visibility="public" suffix="</div>"}}<!-- all / internal / public -->
         <div class="card-title">{{title}}</div>
         <div class="card-meta">
-            <time datetime="{{date format='YYYY-MM-DD'}}" title="Published on">{{> "nav/events"}}{{date format="DD MMMM YYYY"}}</time>
+            <time datetime="{{date format='YYYY-MM-DD' locale='en'}}" title="Published on">{{> "nav/events"}}{{date format="DD MMMM YYYY"}}</time>
         </div>
         <ul class="card-authors">
             {{#foreach authors}}<li>{{#if profile_image}}<a type="text/html" href="{{url}}" target="_top" title="Read more by {{name}}" aria-label="Read more by {{name}}"><img class="author-profile-image" src="{{img_url profile_image size=" xs"}}" alt="{{name}}" /></a>{{else}}<a type="text/html" href="{{url}}" target="_top" title="Read more by {{name}}" class="author-avatar author-profile-image" aria-label="Read more of {{name}}">{{> "nav/avatar"}}</a>{{/if}}</li>{{/foreach}}

@@ -13,12 +13,12 @@
         <h2 role="heading" aria-level="2" title="{{title}}" tabindex="0"><span>{{#link href=(url) activeClass="current"}}&#35;{{/link}}</span>{{title}}</h2>
     </header>
     <section class="content">
-        <header><h5>Published <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at timeago="true"}}</time>{{#if reading_time}}&comma;&nbsp;{{reading_time minute=(t "1 min read") minutes=(t "% min read")}}{{/if}}&period;</h5></header>
+        <header><h5>Published <time datetime="{{date format="YYYY-MM-DD" locale="en"}}">{{date published_at timeago="true"}}</time>{{#if reading_time}}&comma;&nbsp;{{reading_time minute=(t "1 min read") minutes=(t "% min read")}}{{/if}}&period;</h5></header>
         <!-- Start content -->
         {{content}}
         <!-- End content -->
         <footer>
-            <h5>Published on <time datetime="{{date format="YYYY-MM-DD"}}">{{date published_at format="MMMM DD, YYYY"}}</time>&period;</h5>
+            <h5>Published on <time datetime="{{date format="YYYY-MM-DD" locale="en"}}">{{date published_at format="MMMM DD, YYYY"}}</time>&period;</h5>
         </footer>
     </section>
 </article>

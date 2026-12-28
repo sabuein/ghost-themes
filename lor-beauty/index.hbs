@@ -13,7 +13,7 @@
             {{#if excerpt}}<p class="post-list-item-excerpt">{{excerpt words="30"}}</p>{{/if}}
             <p class="post-list-item-meta">
                 <a href="{{primary_author.url}}">{{primary_author.name}}</a>
-                <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMMM YYYY"}}</time>
+                <time datetime="{{date format="YYYY-MM-DD" locale="en"}}">{{date format="D MMMM YYYY"}}</time>
                 <span>{{reading_time minute=(t "1 min read") minutes=(t "% min read")}}</span>
             </p>
         </article>{{/has}}{{else}}<p>{{t "No posts"}}</p>{{/foreach}}

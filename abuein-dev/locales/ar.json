@@ -28,5 +28,16 @@
     "% posts": "% posts",
     "1 min read": "1 min read",
     "% min read": "% min read",
-    "Proudly published with {ghostlink}": "Proudly published with {ghostlink}"
+    "Proudly published with {ghostlink}": "Proudly published with {ghostlink}",
+    "This page is for paying subscribers only": "هذه الصفحة للمشتركين بخطة مدفوعة فقط",
+    "This post is for paying subscribers only": "هذا المقال للمشتركين بخطة مدفوعة فقط",
+    "This page is for subscribers only": "هذه الصفحة للمشتركين فقط",
+    "This post is for subscribers only": "هذا المقال للمشتركين فقط",
+    "This page is for subscribers on the {tiers} only": "هذه الصفحة لمشتركي {tiers} فقط",
+    "This post is for subscribers on the {tiers} only": "هذا المقال لمشتركي {tiers} فقط",
+    " and ": " و",
+    "Upgrade your account": "ترقية الحساب",
+    "Subscribe now": "اشترك الآن",
+    "Already have an account?": "لديك حساب بالفعل؟",
+    "Sign in": "تسجيل الدخول"
 }
