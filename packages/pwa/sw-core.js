@@ -14,6 +14,7 @@
 
   Strategies
     • Pages (navigations) ...... network-first → cached copy → offline page → inline fallback
+    • Start page ............... saved at install, so the app opens offline after one visit
     • /assets/ with ?v=hash .... cache-first; offline, falls back to any cached copy of that file
     • /assets/ without ?v ...... stale-while-revalidate
     • Same-origin images ....... stale-while-revalidate, capped
@@ -23,7 +24,7 @@
 "use strict";
 
 (() => {
-    const CORE_VERSION = "0.2.0";
+    const CORE_VERSION = "0.3.0";
 
     // Paths Ghost owns that must always go straight to the network.
     const GHOST_BYPASS = /^\/(?:ghost|members|\.ghost|p|r|email|unsubscribe|webmentions)(?:\/|$)|\/(?:rss\/?|sitemap[^/]*\.xml)$/;
@@ -46,6 +47,7 @@
             version,
             takeOver = false,
             offlineUrl = "/offline/",
+            startUrl = "/",          // saved at install; null turns this off
             precache = [],
             limits = {},
             bypass = [],             // extra RegExps tested against url.pathname
@@ -83,7 +85,9 @@
             const limit = LIMITS[cacheName];
             if (!limit) return;
             const cache = await caches.open(cacheName);
-            const keys = await cache.keys();
+            // The start page is never trimmed, so the app can always open offline.
+            const startHref = startUrl && new URL(startUrl, self.location.origin).href;
+            const keys = (await cache.keys()).filter(({ url }) => url !== startHref);
             const excess = keys.length - limit;
             if (excess > 0) await Promise.all(keys.slice(0, excess).map((key) => cache.delete(key)));
         };
@@ -96,6 +100,19 @@
             const cache = await caches.open(cacheName);
             await cache.put(request, response);
             await trimCache(cacheName);
+        };
+
+        // Kept with the other pages, not in the core cache, so later visits replace this copy.
+        // A redirect (e.g. to /private/) is skipped: browsers refuse a stored redirect for a page load.
+        const saveStartPage = async () => {
+            if (!startUrl) return;
+            try {
+                const request = new Request(startUrl, { cache: "reload" });
+                const response = await fetch(request);
+                if (!response.redirected) await putSafe(CACHES.pages, request, response);
+            } catch {
+                console.warn("[GhostPWA] Could not save the start page", startUrl);
+            }
         };
 
         const offlineResponse = () => new Response(OFFLINE_HTML, {
@@ -113,7 +130,8 @@
                 return response;
             } catch {
                 log("offline, serving cached page", request.url);
-                return (await caches.match(request, { ignoreSearch: true }))
+                return (await caches.match(request))
+                    ?? (await caches.match(request, { ignoreSearch: true }))
                     ?? (await caches.match(offlineUrl))
                     ?? offlineResponse();
             }
@@ -158,6 +176,7 @@
                 results.forEach((result, i) => {
                     if (result.status === "rejected") console.warn("[GhostPWA] Could not precache", PRECACHE[i]);
                 });
+                await saveStartPage();
                 if (takeOver) await self.skipWaiting();
             })());
         });
