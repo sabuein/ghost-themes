@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /*
-  @sabuein/ghost-kit: one command for running a theme against a Ghost site.
+  tools/kit.mjs: one command for running a theme against a Ghost site.
 
-    npx ghost-kit dev <theme>          vendor, link and start the local Ghost
-    npx ghost-kit deploy <theme>       zip, upload and activate the theme
-    npx ghost-kit demo [count]         generate demo content and import it (default 25)
+    npm run kit -- dev <theme>         vendor, link and start the local Ghost
+    npm run kit -- deploy <theme>      zip, upload and activate the theme
+    npm run kit -- demo [count]        generate demo content and import it (default 25)
 
   deploy and demo use the Admin API, so they work on local and online sites:
     GHOST_ADMIN_URL=http://localhost:2368
     GHOST_ADMIN_KEY=<id>:<secret>
+  `npm run kit` reads both from .env.demo at the repo root.
 
   Which key: deploy works with a custom integration's Admin API key. demo needs an
   owner's or administrator's staff access token, because Ghost does not let
@@ -27,7 +28,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fail = (msg) => { console.error(`✗ ${msg}`); process.exit(1); };
 const ok = (msg) => console.log(`✓ ${msg}`);
 
@@ -42,7 +43,7 @@ const [command, arg] = positionals;
 function site() {
     const { GHOST_ADMIN_URL: url, GHOST_ADMIN_KEY: key } = process.env;
     if (!url || !/^[0-9a-f]+:[0-9a-f]+$/i.test(key ?? "")) {
-        fail("Set GHOST_ADMIN_URL and GHOST_ADMIN_KEY, e.g. node --env-file=.env.demo packages/kit/cli.mjs …");
+        fail("Set GHOST_ADMIN_URL and GHOST_ADMIN_KEY, for example in .env.demo at the repo root.");
     }
     const { origin, hostname, pathname } = new URL(url);
     const local = ["localhost", "127.0.0.1", "[::1]"].includes(hostname);
@@ -83,7 +84,7 @@ const fileForm = (field, content, name, type) => {
 
 function themeDir(theme) {
     if (!/^[a-z0-9-]+$/i.test(theme ?? "")) fail("Name a theme, e.g. starter-kit");
-    const dir = join(ROOT, theme);
+    const dir = join(ROOT, "themes", theme);
     if (!existsSync(join(dir, "package.json"))) fail(`No theme called ${theme}`);
     return dir;
 }
@@ -125,7 +126,7 @@ const COMMANDS = {
         // Ghost does not de-duplicate: a second import would copy every post.
         const { pages } = await api(target, "GET", "pages/?filter=slug:demo-guide&fields=id");
         if (pages.length) fail(`${target.base} already has the demo content.`);
-        const { generateDemoContent } = await import("../../tools/demo-content.mjs");
+        const { generateDemoContent } = await import("./demo-content.mjs");
         const content = JSON.stringify(generateDemoContent(Number(count)));
         await api(target, "POST", "db/", fileForm("importfile", content, "demo.json", "application/json"));
         ok(`Sent ${count} demo posts to ${target.base} (Ghost may take a minute to finish importing)`);

@@ -22,7 +22,7 @@ The site is called ***Dar AbuEin***. *Dar* can mean a publishing house, and that
 
 ## Getting started
 
-From the repo root (one-off setup is in the [main README](../README.md#getting-started)):
+From the repo root (one-off setup is in the [main README](../../README.md#getting-started)):
 
 ```bash
 npm install
@@ -53,7 +53,7 @@ Run these inside `dar-abuein/`, or from the repo root with `-w dar-abuein` added
 
 ## Credits
 
-Designed and built by **[Salaheddin AbuEin](https://abuein.dev/)**. Part of the [ghost-themes](../README.md) collection.
+Designed and built by **[Salaheddin AbuEin](https://abuein.dev/)**. Part of the [ghost-themes](../../README.md) collection.
 
 ## Licence
 

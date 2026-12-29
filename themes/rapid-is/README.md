@@ -24,7 +24,7 @@ A custom Ghost theme for Rapid Information Systems.
 
 ## Getting started
 
-From the repo root (one-off setup is in the [main README](../README.md#getting-started)):
+From the repo root (one-off setup is in the [main README](../../README.md#getting-started)):
 
 ```bash
 npm install
@@ -57,7 +57,7 @@ Run these inside `rapid-is/`, or from the repo root with `-w rapid-is` added.
 
 ## Credits
 
-Designed and built by **[Salaheddin AbuEin](https://abuein.dev/)**. Part of the [ghost-themes](../README.md) collection.
+Designed and built by **[Salaheddin AbuEin](https://abuein.dev/)**. Part of the [ghost-themes](../../README.md) collection.
 
 ## Licence
 

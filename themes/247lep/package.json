@@ -9,11 +9,11 @@
         "email": "salaheddin@abuein.dev",
         "url": "https://abuein.dev/"
     },
-    "homepage": "https://github.com/sabuein/ghost-themes/tree/main/247lep#readme",
+    "homepage": "https://github.com/sabuein/ghost-themes/tree/main/themes/247lep#readme",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/sabuein/ghost-themes.git",
-        "directory": "247lep"
+        "directory": "themes/247lep"
     },
     "bugs": {
         "url": "https://github.com/sabuein/ghost-themes/issues"
@@ -55,17 +55,17 @@
         "exclude": []
     },
     "scripts": {
-        "start": "node ../tools/theme.mjs start",
-        "stop": "node ../tools/theme.mjs stop",
-        "restart": "node ../tools/theme.mjs restart",
-        "debug": "node ../tools/theme.mjs debug",
-        "log": "node ../tools/theme.mjs log",
-        "update": "node ../tools/theme.mjs update",
-        "link": "node ../tools/theme.mjs link",
-        "unlink": "node ../tools/theme.mjs unlink",
+        "start": "ghost-theme start",
+        "stop": "ghost-theme stop",
+        "restart": "ghost-theme restart",
+        "debug": "ghost-theme debug",
+        "log": "ghost-theme log",
+        "update": "ghost-theme update",
+        "link": "ghost-theme link",
+        "unlink": "ghost-theme unlink",
         "scan": "gscan .",
-        "zip": "npm run build --if-present && node ../tools/theme.mjs zip",
-        "scan:zip": "npm run zip && node ../tools/theme.mjs scan-zip",
+        "zip": "npm run build --if-present && ghost-theme zip",
+        "scan:zip": "npm run zip && ghost-theme scan-zip",
         "test": "npm run scan"
     },
     "type": "module",

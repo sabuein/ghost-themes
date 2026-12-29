@@ -1,0 +1,12 @@
+{
+    "name": "@sabuein/ghost-tools",
+    "version": "0.1.0",
+    "private": true,
+    "license": "MIT",
+    "type": "module",
+    "bin": {
+        "ghost-theme": "theme.mjs",
+        "ghost-kit": "kit.mjs",
+        "ghost-demo": "demo-content.mjs"
+    }
+}

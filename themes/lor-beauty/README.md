@@ -31,7 +31,7 @@ Home · Shop (listing) · Product (reusable template) · About · Contact · FAQ
 
 ## Getting started
 
-From the repo root (one-off setup is in the [main README](../README.md#getting-started)):
+From the repo root (one-off setup is in the [main README](../../README.md#getting-started)):
 
 ```bash
 npm install
@@ -72,7 +72,7 @@ Edit these in Ghost Admin under **Settings → Design & branding → Customise**
 
 ## Credits
 
-Designed and built by **[Salaheddin AbuEin](https://abuein.dev/)**. Part of the [ghost-themes](../README.md) collection.
+Designed and built by **[Salaheddin AbuEin](https://abuein.dev/)**. Part of the [ghost-themes](../../README.md) collection.
 
 ## Licence
 

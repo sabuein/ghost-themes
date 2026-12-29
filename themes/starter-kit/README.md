@@ -8,11 +8,11 @@ A starter kit for building new Ghost themes.
 
 ## Using it as a starting point
 
-1. Copy `starter-kit/` to a new folder named after your theme.
-2. Update `name`, `description` and `version` in its `package.json`.
+1. Copy `themes/starter-kit/` to a new folder in `themes/`, named after your theme.
+2. In its `package.json`, set `name` to the folder name, then update `description`, `version`, `homepage` and `repository.directory`.
 3. Change the look in section 1 at the top of `assets/css/screen.css`: colours, corners, fonts and spacing.
-4. Add the folder to `workspaces` in the root `package.json`, then run `npm install` at the root.
-5. Replace this README using [`tools/templates/THEME-README.template.md`](../tools/templates/THEME-README.template.md).
+4. Run `npm install` at the repo root, so npm finds the new theme.
+5. Replace this README using [`tools/templates/THEME-README.template.md`](../../tools/templates/THEME-README.template.md).
 
 ## Features
 
@@ -78,7 +78,7 @@ Two more files need no line. `content-cta` is the message on members-only posts,
 
 ## Getting started
 
-From the repo root (one-off setup is in the [main README](../README.md#getting-started)):
+From the repo root (one-off setup is in the [main README](../../README.md#getting-started)):
 
 ```bash
 npm install
@@ -117,7 +117,7 @@ Create a page with the slug `offline` in Ghost Admin. `page-offline.hbs` is used
 
 ## Credits
 
-Designed and built by **[Salaheddin AbuEin](https://abuein.dev/)**. Part of the [ghost-themes](../README.md) collection.
+Designed and built by **[Salaheddin AbuEin](https://abuein.dev/)**. Part of the [ghost-themes](../../README.md) collection.
 
 ## Licence
 

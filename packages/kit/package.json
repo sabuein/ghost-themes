@@ -1,8 +1,0 @@
-{
-    "name": "@sabuein/ghost-kit",
-    "version": "0.1.0",
-    "private": true,
-    "license": "MIT",
-    "type": "module",
-    "bin": { "ghost-kit": "cli.mjs" }
-}

@@ -163,7 +163,7 @@ Optional site‑level feeds:
 
 ## Getting started
 
-From the repo root (one-off setup is in the [main README](../README.md#getting-started)):
+From the repo root (one-off setup is in the [main README](../../README.md#getting-started)):
 
 ```bash
 npm install
@@ -194,11 +194,11 @@ Edit these in Ghost Admin under **Settings → Design & branding → Customise**
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
 | `linkedin_url` | text | `https://www.linkedin.com/in/sabuein/` |  |
-| `github_url` | text | `https://github.com/sabuein/ghost-themes/tree/main/tufan` |  |
+| `github_url` | text | `https://github.com/sabuein/ghost-themes/tree/main/themes/tufan` |  |
 
 ## Credits
 
-Designed and built by **[Salaheddin AbuEin](https://abuein.dev/)**. Part of the [ghost-themes](../README.md) collection.
+Designed and built by **[Salaheddin AbuEin](https://abuein.dev/)**. Part of the [ghost-themes](../../README.md) collection.
 
 ## Licence
 

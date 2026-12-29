@@ -18,7 +18,7 @@
 
 ## Getting started
 
-From the repo root (see the [main README](../README.md) for one-off setup):
+From the repo root (see the [main README](../../README.md) for one-off setup):
 
 ```bash
 npm install

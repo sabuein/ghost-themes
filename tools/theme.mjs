@@ -7,8 +7,8 @@
   https://abuein.dev/
   SPDX-License-Identifier: MIT
 
-  Run it from a theme folder (npm scripts do this for you):
-    node ../tools/theme.mjs <command>
+  Every theme's npm scripts call it as `ghost-theme <command>`. npm makes that name
+  available from "bin" in tools/package.json when you run `npm install` at the root.
 
   Commands:
     start | stop | restart | update | log   Ghost-CLI against your local instance
@@ -60,7 +60,7 @@ function readJson(file) {
 function loadSettings() {
     const pkgFile = join(THEME_DIR, "package.json");
     if (THEME_DIR === REPO_ROOT || !existsSync(pkgFile)) {
-        fail("Run this from a theme folder, e.g. `npm run zip -w 2n1` or `cd 2n1 && npm run zip`.");
+        fail("Run this from a theme folder, e.g. `npm run zip -w 2n1`.");
     }
     const pkg = readJson(pkgFile);
     const localFile = join(REPO_ROOT, "ghost.local.json");
@@ -162,17 +162,16 @@ function scanZip(s) {
 }
 
 // Copy shared package files into a theme so Ghost can serve them from its own assets.
-// Replaces vendor() in tools/theme.mjs. Each shared package says where it goes in a theme,
-// in its own package.json:
+// Each shared package says where it goes in a theme, in its own package.json:
 //   packages/pwa/package.json       "ghostTheme": { "target": "assets/js/vendor/ghost-pwa" }
 //   packages/ui/package.json        "ghostTheme": { "target": "assets/js/vendor/ui" }
-//   packages/partials/package.json  "ghostTheme": { "target": "partials/vendor" }
+//   a package of partials would use "partials/vendor"
 // Each theme opts in, in its package.json:
-//   "ghostPackages": ["pwa", "ui", "partials"]
+//   "ghostPackages": ["pwa", "ui"]
 // ("ghostPwa": true still works and means ["pwa"].)
 //
-// Make each theme's "scan" script vendor first, or gscan reports vendored partials as missing:
-//   "scan": "node ../tools/theme.mjs vendor && gscan ."
+// A theme that uses vendored partials needs them before gscan runs:
+//   "scan": "ghost-theme vendor && gscan ."
 const SKIP = /(?:^|[\\/])(?:node_modules|package\.json|README\.md|CHANGELOG\.md|tests?)(?:[\\/]|$)/;
 
 async function vendor(s) {

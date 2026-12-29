@@ -22,22 +22,8 @@
     },
     "workspaces": [
         "packages/*",
-        "247lep",
-        "2n1",
-        "abuein-dev",
-        "auntysuzy",
-        "bdde-zawake",
-        "dar-abuein",
-        "elite-drivers-hertfordshire",
-        "grace-gs",
-        "greenrock",
-        "lor-beauty",
-        "palestine-riders",
-        "rapid-is",
-        "starter-kit",
-        "swifton-databases",
-        "tufan",
-        "z23"
+        "themes/*",
+        "tools"
     ],
     "scripts": {
         "scan": "npm run scan --workspaces --if-present",
@@ -46,7 +32,7 @@
         "work:link": "npm run link -w 2n1 -w rapid-is -w swifton-databases -w grace-gs",
         "work:scan": "npm run scan -w 2n1 -w rapid-is -w swifton-databases -w grace-gs",
         "work:zip": "npm run zip -w 2n1 -w rapid-is -w swifton-databases -w grace-gs",
-        "kit": "node --env-file-if-exists=.env.demo packages/kit/cli.mjs"
+        "kit": "node --env-file-if-exists=.env.demo tools/kit.mjs"
     },
     "devDependencies": {
         "archiver": "^8.0.0",

@@ -3,7 +3,7 @@
 **/assets/labs/
 **/*.zip
 ghost.local.json
-package-lock.json
+themes/*/package-lock.json
 **/backups/
 *.ghost.*.json
 **/assets/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.json

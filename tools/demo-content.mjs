@@ -6,13 +6,13 @@
     node tools/demo-content.mjs [count] [output]
 
     count   number of demo posts to include (0-100, default 100)
-    output  path for the JSON file (default starter-kit/demo-content.ghost.<timestamp>.json)
+    output  path for the JSON file (default themes/starter-kit/demo-content.ghost.<timestamp>.json)
 
   As a module:
     import { generateDemoContent, writeDemoContent } from "./tools/demo-content.mjs";
 
     const importData = generateDemoContent(100);   // { db: [{ meta, data }] }
-    writeDemoContent(25, "starter-kit/demo-25.ghost.json");
+    writeDemoContent(25, "themes/starter-kit/demo-25.ghost.json");
 
   The generated file can be imported in Ghost Admin under Settings -> Advanced -> Import.
   It contains posts, pages, tags, authors (staff users), roles and site settings,
@@ -25,7 +25,7 @@
 */
 
 import { createHash } from "node:crypto";
-import { writeFileSync } from "node:fs";
+import { realpathSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -1107,7 +1107,7 @@ function defaultOutputPath() {
         .slice(0, 19)
         .replace("T", "-")
         .replace(/:/g, "-");
-    return resolve(REPO_ROOT, "starter-kit", `demo-content.ghost.${stamp}.json`);
+    return resolve(REPO_ROOT, "themes", "starter-kit", `demo-content.ghost.${stamp}.json`);
 }
 
 // ---------------------------------------------------------------------------
@@ -1157,7 +1157,7 @@ function printHelp() {
             "Usage: node tools/demo-content.mjs [count] [output]",
             "",
             `  count   number of demo posts, 0-${MAX_POSTS} (default ${MAX_POSTS})`,
-            "  output  path for the JSON file (default starter-kit/demo-content.ghost.<timestamp>.json)",
+            "  output  path for the JSON file (default themes/starter-kit/demo-content.ghost.<timestamp>.json)",
             "",
             "The file can be imported in Ghost Admin under Settings -> Advanced -> Import."
         ].join("\n")
@@ -1217,7 +1217,7 @@ async function main() {
 
 const isMain =
     process.argv[1] &&
-    pathToFileURL(resolve(process.argv[1])).href === import.meta.url;
+    pathToFileURL(realpathSync(process.argv[1])).href === import.meta.url;
 
 if (isMain) {
     await main();

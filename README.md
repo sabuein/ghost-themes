@@ -14,22 +14,22 @@ accessible, and most are installable as progressive web apps (PWAs).
 
 | Theme | Description | Live site | Version |
 | --- | --- | --- | --- |
-| [247lep](247lep/) | Plumbing and heating services | [247lep.co.uk](https://247lep.co.uk/) | 1.1.0 |
-| [2n1](2n1/) | UK-based holding company | [2n1.co.uk](https://2n1.co.uk/) | 1.0.1 |
-| [abuein-dev](abuein-dev/) | Personal site with RTL support | [abuein.dev](https://abuein.dev/) | 0.1.0 |
-| [auntysuzy](auntysuzy/) | Sole traders, with a SumUp shop | [auntysuzy.co.uk](https://auntysuzy.co.uk/) | 0.1.0 |
-| [bdde-zawake](bdde-zawake/) | Arabic/RTL e-commerce for Zawake | [zawake.com](https://zawake.com/) | 1.0.0 |
-| [dar-abuein](dar-abuein/) | Publishing with RTL (Arabic) support | [abuein.com](https://abuein.com/) | 1.0.0 |
-| [elite-drivers-hertfordshire](elite-drivers-hertfordshire/) | Airport transfers and ground transport | [servex.business](https://servex.business/) | 0.5.0 |
-| [grace-gs](grace-gs/) | Grace Governance Solutions | [gracegs.com](https://gracegs.com/) | 1.0.0 |
-| [greenrock](greenrock/) | "Under construction" PWA | [greenrockps.com](https://greenrockps.com/) | 1.0.0 |
-| [lor-beauty](lor-beauty/) | Premium skincare brand | [lor.beauty](https://lor.beauty/) | 1.0.0 |
-| [palestine-riders](palestine-riders/) | Exploring Occupied Palestine on two wheels | [palestineriders.com](https://palestineriders.com/) | 1.0.0 |
-| [rapid-is](rapid-is/) | Rapid Information Systems | [rapid-is.co.uk](https://www.rapid-is.co.uk/) | 1.0.0 |
-| [starter-kit](starter-kit/) | Boilerplate for new themes | — | 1.0.0 |
-| [swifton-databases](swifton-databases/) | Swifton Databases Limited | [swifton.co.uk](https://swifton.co.uk/) | 1.0.0 |
-| [tufan](tufan/) | Indie publishing and community media PWA | [tufan.uk](https://tufan.uk/) | 1.0.0 |
-| [z23](z23/) | Art galleries | [zawyeh.dev](https://zawyeh.dev/) | 0.1.0 |
+| [247lep](themes/247lep/) | Plumbing and heating services | [247lep.co.uk](https://247lep.co.uk/) | 1.1.0 |
+| [2n1](themes/2n1/) | UK-based holding company | [2n1.co.uk](https://2n1.co.uk/) | 1.0.1 |
+| [abuein-dev](themes/abuein-dev/) | Personal site with RTL support | [abuein.dev](https://abuein.dev/) | 0.1.0 |
+| [auntysuzy](themes/auntysuzy/) | Sole traders, with a SumUp shop | [auntysuzy.co.uk](https://auntysuzy.co.uk/) | 0.1.0 |
+| [bdde-zawake](themes/bdde-zawake/) | Arabic/RTL e-commerce for Zawake | [zawake.com](https://zawake.com/) | 1.0.0 |
+| [dar-abuein](themes/dar-abuein/) | Publishing with RTL (Arabic) support | [abuein.com](https://abuein.com/) | 1.0.0 |
+| [elite-drivers-hertfordshire](themes/elite-drivers-hertfordshire/) | Airport transfers and ground transport | [servex.business](https://servex.business/) | 0.5.0 |
+| [grace-gs](themes/grace-gs/) | Grace Governance Solutions | [gracegs.com](https://gracegs.com/) | 1.0.0 |
+| [greenrock](themes/greenrock/) | "Under construction" PWA | [greenrockps.com](https://greenrockps.com/) | 1.0.0 |
+| [lor-beauty](themes/lor-beauty/) | Premium skincare brand | [lor.beauty](https://lor.beauty/) | 1.0.0 |
+| [palestine-riders](themes/palestine-riders/) | Exploring Occupied Palestine on two wheels | [palestineriders.com](https://palestineriders.com/) | 1.0.0 |
+| [rapid-is](themes/rapid-is/) | Rapid Information Systems | [rapid-is.co.uk](https://www.rapid-is.co.uk/) | 1.0.0 |
+| [starter-kit](themes/starter-kit/) | Boilerplate for new themes | — | 1.0.0 |
+| [swifton-databases](themes/swifton-databases/) | Swifton Databases Limited | [swifton.co.uk](https://swifton.co.uk/) | 1.0.0 |
+| [tufan](themes/tufan/) | Indie publishing and community media PWA | [tufan.uk](https://tufan.uk/) | 1.0.0 |
+| [z23](themes/z23/) | Art galleries | [zawyeh.dev](https://zawyeh.dev/) | 0.1.0 |
 
 Versions below `1.0.0` are still in development.
 
@@ -93,7 +93,8 @@ or from inside the theme folder without it.
 Root-level shortcuts run across every theme: `npm run scan`, `npm run build`,
 `npm run zip`.
 
-All of this runs through one script, [`tools/theme.mjs`](tools/theme.mjs). Some
+All of this runs through one script, [`tools/theme.mjs`](tools/theme.mjs),
+which the themes call as `ghost-theme`. Some
 files never go in a zip: `node_modules`, `.git`, `assets/labs`, `*.zip`, logs
 and lock files. To exclude more files for one theme, list them in that theme's
 `package.json`:
@@ -108,21 +109,39 @@ and lock files. To exclude more files for one theme, list them in that theme's
 2. In Ghost Admin, open **Settings → Design & branding → Change theme → Upload theme**.
 3. Pick `<theme>.zip` from your `zipDir` and activate it.
 
+To upload and activate a theme in one step, put the site's address and key in
+`.env.demo` at the repo root (git-ignored), then run:
+
+```bash
+npm run kit -- deploy <theme> --remote <host>
+```
+
+## Adding a theme
+
+1. Copy [`themes/starter-kit/`](themes/starter-kit/) to a new folder in `themes/`, and follow its README.
+2. Run `npm install` at the repo root. Every folder in `themes/` is picked up automatically.
+
 ## Repository layout
 
 ```text
 ghost-themes/
-├── tools/
-│   ├── theme.mjs              # shared, cross-platform theme tooling
-│   └── templates/             # README and LICENSE templates for new themes
+├── themes/                    # one folder per theme, ready to zip and upload
+│   └── <theme>/
+│       ├── package.json       # Ghost theme config + the standard scripts
+│       ├── README.md
+│       ├── LICENSE
+│       └── …                  # .hbs templates, partials/, assets/, locales/
+├── packages/                  # code copied into the themes that ask for it
+│   ├── pwa/                   # service worker core and page-side helpers
+│   └── ui/                    # menu, dialog and share-link behaviour
+├── tools/                     # commands you run; never part of a theme
+│   ├── theme.mjs              # link, start, zip and scan a theme
+│   ├── kit.mjs                # deploy a theme, or import demo content
+│   ├── demo-content.mjs       # build demo content for Ghost
+│   ├── clean-injection.mjs    # find and remove injected code (see CLEAN-INJECTION.md)
+│   └── templates/             # README, licence, routes and redirects for new themes
 ├── ghost.local.example.json   # copy to ghost.local.json (git-ignored)
-├── package.json               # workspaces + shared dev dependencies
-├── <theme>/
-│   ├── package.json           # Ghost theme config + the standard scripts
-│   ├── README.md
-│   ├── LICENSE
-│   └── …                      # .hbs templates, partials/, assets/, locales/
-└── …
+└── package.json               # workspaces + shared dev dependencies
 ```
 
 ## Resources
