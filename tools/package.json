@@ -7,6 +7,6 @@
     "bin": {
         "ghost-theme": "theme.mjs",
         "ghost-kit": "kit.mjs",
-        "ghost-demo": "demo-content.mjs"
+        "ghost-demo": "demo/index.mjs"
     }
 }

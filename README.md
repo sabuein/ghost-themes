@@ -121,6 +121,40 @@ npm run kit -- deploy <theme> --remote <host>
 1. Copy [`themes/starter-kit/`](themes/starter-kit/) to a new folder in `themes/`, and follow its README.
 2. Run `npm install` at the repo root. Every folder in `themes/` is picked up automatically.
 
+## Demo content
+
+Fill a new or test site with posts, pages, tags and authors:
+
+```bash
+npm run demo -w starter-kit                      # 100 posts in English
+npm run demo -w starter-kit -- 20                # any number, spread across all topics
+npm run demo -w starter-kit -- --lang ar         # 30 posts in Arabic
+npm run demo -w starter-kit -- 100 --settings    # also the site title, menus and colour
+```
+
+This writes a file to import in Ghost Admin. To send it straight to a site, use
+`kit` with an owner's staff access token in `.env.demo`:
+
+```bash
+npm run kit -- demo starter-kit 100 --settings --remote <host>
+```
+
+For a client's theme, add a `demo.json` to its folder. The posts are marked as
+samples; real ones can go under `articles`. The options are described in
+[`tools/demo/index.mjs`](tools/demo/index.mjs).
+
+```json
+{
+    "site": "Olive & Thyme",
+    "language": "en",
+    "topics": ["Recipes", "Events", "Our suppliers"],
+    "authors": ["Mona Saleh", "Adam Price"],
+    "posts": 40
+}
+```
+
+Ghost does not check for duplicates, so delete the old demo content before importing again.
+
 ## Repository layout
 
 ```text
@@ -137,7 +171,7 @@ ghost-themes/
 ├── tools/                     # commands you run; never part of a theme
 │   ├── theme.mjs              # link, start, zip and scan a theme
 │   ├── kit.mjs                # deploy a theme, or import demo content
-│   ├── demo-content.mjs       # build demo content for Ghost
+│   ├── demo/                  # demo posts in English and Arabic, and sample posts for clients
 │   ├── clean-injection.mjs    # find and remove injected code (see CLEAN-INJECTION.md)
 │   └── templates/             # README, licence, routes and redirects for new themes
 ├── ghost.local.example.json   # copy to ghost.local.json (git-ignored)

@@ -4,7 +4,8 @@
 
     npm run kit -- dev <theme>         vendor, link and start the local Ghost
     npm run kit -- deploy <theme>      zip, upload and activate the theme
-    npm run kit -- demo [count]        generate demo content and import it (default 25)
+    npm run kit -- demo <theme> [count] [--lang ar] [--settings]
+                                       generate demo content and import it
 
   deploy and demo use the Admin API, so they work on local and online sites:
     GHOST_ADMIN_URL=http://localhost:2368
@@ -34,9 +35,9 @@ const ok = (msg) => console.log(`✓ ${msg}`);
 
 const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { remote: { type: "string" } }
+    options: { remote: { type: "string" }, lang: { type: "string" }, settings: { type: "boolean" } }
 });
-const [command, arg] = positionals;
+const [command, ...args] = positionals;
 
 /* ---------- Admin API ---------- */
 
@@ -121,17 +122,25 @@ const COMMANDS = {
         }
     },
 
-    async demo(count = "25") {
+    async demo(theme, count) {
+        const dir = themeDir(theme);
+        if (count !== undefined && !/^\d+$/.test(count)) fail(`"${count}" is not a whole number`);
         const target = site();
-        // Ghost does not de-duplicate: a second import would copy every post.
-        const { pages } = await api(target, "GET", "pages/?filter=slug:demo-guide&fields=id");
-        if (pages.length) fail(`${target.base} already has the demo content.`);
-        const { generateDemoContent } = await import("./demo-content.mjs");
-        const content = JSON.stringify(generateDemoContent(Number(count)));
-        await api(target, "POST", "db/", fileForm("importfile", content, "demo.json", "application/json"));
-        ok(`Sent ${count} demo posts to ${target.base} (Ghost may take a minute to finish importing)`);
+        const { generateDemoContent, readBrief } = await import("./demo/index.mjs");
+        const content = generateDemoContent({
+            count: count === undefined ? undefined : Number(count),
+            lang: values.lang, settings: values.settings, brief: readBrief(dir)
+        });
+        // Ghost does not check for duplicates: a second import would copy every post.
+        const posts = content.db[0].data.posts.filter((post) => post.type === "post");
+        const known = posts.slice(0, 20).map((post) => post.slug).join(",");
+        const { posts: found } = known ? await api(target, "GET", `posts/?filter=slug:[${known}]&fields=id&limit=1`) : { posts: [] };
+        if (found.length) fail(`${target.base} already has demo posts. Delete them first, or Ghost will copy them all.`);
+        await api(target, "POST", "db/", fileForm("importfile", JSON.stringify(content), "demo.json", "application/json"));
+        ok(`Sent ${posts.length} demo posts to ${target.base} (Ghost may take a minute to finish importing)`);
     }
 };
 
 if (!Object.hasOwn(COMMANDS, command ?? "")) fail(`Use one of: ${Object.keys(COMMANDS).join(", ")}`);
-await COMMANDS[command](arg);
+try { await COMMANDS[command](...args); }
+catch (error) { fail(error.message); }
