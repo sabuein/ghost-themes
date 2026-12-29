@@ -883,6 +883,11 @@ html[data-theme="dark"] :is(.kg-bookmark-card a.kg-bookmark-container, .kg-file-
   color: var(--fg);
 }
 
+/* Ghost's comments and Subscribe button are iframes. Without this, browsers paint them white in dark mode. */
+iframe {
+  color-scheme: light;
+}
+
 /* Shown in place of the hidden part of a members-only post. */
 .members-only {
   padding: clamp(1.75rem, 5vw, 3rem);
