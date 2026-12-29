@@ -1,4 +1,4 @@
 <ul class="nav"{{#unless isSecondary}} id="site-menu"{{/unless}}>
     {{#foreach navigation}}<li class="{{#match url "~^" "#"}}nav-{{slug}}{{else}}{{link_class for=(url) class=(concat "nav-" slug)}}{{/match}}"><a href="{{url absolute="true"}}">{{#if @navigationIcons}}{{#if icon}}<img class="nav-icon" src="{{icon}}" alt="{{iconAlt}}" /> {{/if}}{{/if}}{{label}}</a></li>{{/foreach}}
-    {{#unless isSecondary}}{{#if @site.members_enabled}}<li class="nav-account"><a href="#/portal/{{#if @member}}account{{else}}signin{{/if}}" data-portal="{{#if @member}}account{{else}}signin{{/if}}">{{#if @member}}{{t "Account"}}{{else}}{{t "Sign in"}}{{/if}}</a></li>{{/if}}{{/unless}}
+    {{#unless isSecondary}}<li class="nav-install">{{> "install"}}</li>{{#if @site.members_enabled}}<li class="nav-account"><a href="#/portal/{{#if @member}}account{{else}}signin{{/if}}" data-portal="{{#if @member}}account{{else}}signin{{/if}}">{{#if @member}}{{t "Account"}}{{else}}{{t "Sign in"}}{{/if}}</a></li>{{/if}}{{/unless}}
 </ul>

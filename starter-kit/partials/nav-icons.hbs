@@ -1,5 +1,4 @@
 <div class="nav-icons">
-    <button type="button" aria-label="{{t "Install app"}}" title="{{t "Install app"}}" data-action="install" hidden>{{> "icons/download"}}</button>
     <button type="button" aria-label="{{t "Search"}}" title="{{t "Search"}}" data-ghost-search>{{> "icons/search"}}</button>
     {{#if @site.members_enabled}}<button type="button" aria-label="{{t "Account"}}" title="{{t "Account"}}" data-portal="{{#if @member}}account{{else}}signin{{/if}}">{{> "icons/user"}}</button>{{/if}}
     <button type="button" aria-label="{{t "Dark mode"}}" title="{{t "Dark mode"}}" data-action="mode" aria-pressed="false">{{> "icons/moon"}}</button>

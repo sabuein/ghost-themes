@@ -283,6 +283,26 @@ button {
   display: none !important;
 }
 
+/* Shown when the browser can install the app: see default.hbs and application.mjs. */
+html:not(.can-install) .nav-install {
+  display: none;
+}
+
+@media (min-width: 54rem) {
+  .nav-install {
+    align-self: center;
+  }
+}
+
+/* The browser refuses an <install> that is see-through, tiny or hard to read. */
+.install,
+.install button {
+  padding: 0.55rem 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
 .nav-icon {
   width: auto;
   height: 1.25em;
@@ -1187,6 +1207,18 @@ time {
   color: #fff;
   font-size: 0.9rem;
   text-align: center;
+}
+
+/* A short fade between pages. Browsers without support just load the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.15s;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

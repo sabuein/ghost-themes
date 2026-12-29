@@ -6,7 +6,7 @@
 */
 "use strict";
 
-const VERSION = "v11";
+const VERSION = "v12";
 
 importScripts(`/assets/js/vendor/ghost-pwa/sw-core.js?v=${VERSION}`);
 

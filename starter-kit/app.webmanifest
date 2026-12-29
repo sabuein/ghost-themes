@@ -28,18 +28,24 @@
             "purpose": "maskable"
         }
     ],
+    "shortcuts": [
+        { "name": "Latest posts", "url": "/#latest" },
+        { "name": "Search", "url": "/#/search" },
+        { "name": "Account", "url": "/#/portal/account" }
+    ],
     "screenshots": [
         {
-            "src": "/assets/images/starter-kit-720x720.png",
-            "sizes": "720x720",
-            "type": "image/png",
+            "src": "/assets/images/screenshot-wide.webp",
+            "sizes": "1280x800",
+            "type": "image/webp",
             "form_factor": "wide",
             "label": "Home page on a computer"
         },
         {
-            "src": "/assets/images/starter-kit-1080x720.webp",
-            "sizes": "1080x720",
+            "src": "/assets/images/screenshot-narrow.webp",
+            "sizes": "780x1688",
             "type": "image/webp",
+            "form_factor": "narrow",
             "label": "Home page on a phone"
         }
     ]

@@ -36,27 +36,40 @@ showMode();
 
 /* ---------- Cookie notice ---------- */
 const cookies = qs("#cookies");
-if (cookies) cookies.hidden = store.get("cookiesSeen") === "true";
+const cookiesSeen = store.get("cookiesSeen") === "true";
+if (cookies) cookies.hidden = cookiesSeen;
 qs('[data-action="cookies"]')?.addEventListener("click", () => {
     store.set("cookiesSeen", "true");
     cookies.hidden = true;
 });
 
-/* ---------- Install button: shown only while the browser offers to install ---------- */
-const installButton = qs('[data-action="install"]');
-let installEvent = null;
-window.addEventListener("beforeinstallprompt", (event) => {
-    if (!installButton) return;
-    event.preventDefault();
-    installEvent = event;
-    installButton.hidden = false;
+/* ---------- Install: only for browsers without the <install> element ---------- */
+if (!("HTMLInstallElement" in window)) {
+    let installEvent = null;
+    window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        installEvent = event;
+        root.classList.add("can-install");
+    });
+    qs('[data-action="install"]')?.addEventListener("click", async () => {
+        await installEvent?.prompt();
+        installEvent = null; // a prompt can be used once
+        root.classList.remove("can-install");
+    });
+    window.addEventListener("appinstalled", () => root.classList.remove("can-install"));
+}
+
+/* ---------- Install tip for iPhone and iPad ---------- */
+// navigator.standalone exists only in Apple's browsers: false means "not opened from the Home Screen".
+// It waits until the cookie notice is gone, so there is one message at a time.
+const installTip = qs("#install-tip");
+if (installTip && navigator.standalone === false && navigator.maxTouchPoints > 1) {
+    installTip.hidden = store.get("installTipSeen") === "true" || Boolean(cookies && !cookiesSeen);
+}
+qs('[data-action="install-tip"]')?.addEventListener("click", () => {
+    store.set("installTipSeen", "true");
+    installTip.hidden = true;
 });
-installButton?.addEventListener("click", async () => {
-    await installEvent?.prompt();
-    installEvent = null; // a prompt can be used once
-    installButton.hidden = true;
-});
-window.addEventListener("appinstalled", () => { if (installButton) installButton.hidden = true; });
 
 /* ---------- Online / offline ---------- */
 watchConnection((online) => {
@@ -71,6 +84,7 @@ registerServiceWorker({
         const bar = qs("#update-bar");
         if (!bar) return;
         qs('[data-action="update"]')?.addEventListener("click", activate, { once: true });
+        if (installTip) installTip.hidden = true;
         bar.hidden = false;
     }
 });

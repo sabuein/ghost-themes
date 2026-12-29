@@ -16,6 +16,8 @@
                 theme ||= matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
                 root.dataset.theme = theme;
                 root.classList.add("js");
+                // The browser has its own install button, and this is not the installed app.
+                if ("HTMLInstallElement" in window && !matchMedia("(display-mode: standalone)").matches) root.classList.add("can-install");
                 const meta = document.querySelector('meta[name="theme-color"]');
                 meta.content = meta.dataset[theme];
             })();
@@ -43,6 +45,7 @@
         </main>
         {{> "footer"}}
         {{> "cookies"}}
+        {{> "install-tip"}}
         {{> "update-bar"}}
         <script type="module" src="{{asset 'js/application.mjs'}}"></script>
         {{{block "scripts"}}}

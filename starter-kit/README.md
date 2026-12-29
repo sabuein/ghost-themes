@@ -103,6 +103,14 @@ Run these inside `starter-kit/`, or from the repo root with `-w starter-kit` add
 | `npm run scan:zip` | Zip, then validate the zip |
 | `npm run demo` | Generate Ghost demo content (`npm run demo -- 100`) |
 
+## Install as an app
+
+- **Computers:** Chrome and Edge draw their own button through the `<install>` element (`partials/install.hbs`).
+- **Android:** the theme's own button appears in the menu once the browser is ready to install.
+- **iPhone and iPad:** a one-time tip explains "Add to Home Screen" (`partials/install-tip.hbs`).
+
+For each client, change these in `app.webmanifest`: the names, description and colours, the shortcut names, and the two screenshots in `assets/images/` (1280 × 800 and 780 × 1688). Replace the app icons too. Shortcuts open when someone right-clicks or long-presses the app icon.
+
 ## Offline page
 
 Create a page with the slug `offline` in Ghost Admin. `page-offline.hbs` is used for it automatically, and the service worker saves it for offline use.
