@@ -54,6 +54,7 @@ function computePageList(current, total, siblings) {
 }
 
 function pageUrl(n) {
-    // Ghost's URL pattern: / for page 1, /page/N/ for page N>1
-    return n === 1 ? "/" : `/page/${n}/`;
+    // Works on every list: /, /tag/x/ and /author/x/, with or without /page/N/ at the end
+    const base = location.pathname.replace(/page\/\d+\/?$/, "");
+    return n === 1 ? base : `${base}page/${n}/`;
 }

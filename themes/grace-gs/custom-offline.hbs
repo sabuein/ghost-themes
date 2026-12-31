@@ -94,12 +94,13 @@
   if ('caches' in window) {
     (async () => {
       try {
-        const cache = await caches.open('grace-gs-v1');
-        const requests = await cache.keys();
+        const name = (await caches.keys()).find((key) => key.startsWith('grace-gs-v'));
+        if (!name) return;
+        const requests = await (await caches.open(name)).keys();
         const pages = requests
           .map(r => new URL(r.url))
           .filter(u => u.origin === location.origin)
-          .filter(u => !u.pathname.match(/\\.(css|js|mjs|png|jpg|jpeg|svg|ico|woff2?)$/))
+          .filter(u => !u.pathname.match(/\.(css|js|mjs|png|jpg|jpeg|svg|ico|webmanifest|xml|jsonld|woff2?)$/))
           .filter(u => u.pathname !== '/offline/' && u.pathname !== '/offline')
           .slice(0, 8);
 

@@ -26,6 +26,9 @@ export async function initPWA() {
         return;
     }
 
+    // Without a controller this is the first visit: there is nothing old to replace, so no reload.
+    const hadController = Boolean(navigator.serviceWorker.controller);
+
     try {
         const reg = await navigator.serviceWorker.register(SW_URL, {
             scope: SW_SCOPE,
@@ -46,7 +49,7 @@ export async function initPWA() {
         // Refresh the page when the new SW takes over
         let refreshing = false;
         navigator.serviceWorker.addEventListener("controllerchange", () => {
-            if (refreshing) return;
+            if (!hadController || refreshing) return;
             refreshing = true;
             location.reload();
         });

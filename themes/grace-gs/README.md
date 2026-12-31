@@ -11,7 +11,7 @@ sites.
 
 - **Live deployment:** https://gracegs.com/
 - **Author:** [Salaheddin AbuEin](https://abuein.dev/)
-- **Engine:** Ghost `>= 6.67.0`
+- **Engine:** Ghost `>= 6.76.0`
 - **License:** MIT — see [LICENSE](LICENSE)
 
 ## Highlights

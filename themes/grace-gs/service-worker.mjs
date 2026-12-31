@@ -14,7 +14,7 @@
  * @license MIT
  */
 
-const CACHE_VERSION = 4;
+const CACHE_VERSION = 5;
 const CACHE_NAME = `grace-gs-v${CACHE_VERSION}`;
 
 // Never cache Ghost Admin, Members API, previews, redirects or feeds.
@@ -28,7 +28,7 @@ const isCacheable = (response) =>
 // Assets to pre-cache during install
 const SHELL_ASSETS = [
     "/",
-    "/offline",                             // pre-cache offline route
+    "/offline/",                            // pre-cache offline route
     "/assets/app.webmanifest",
     "/assets/appxmanifest.xml",
     "/assets/icons/favicon.ico",

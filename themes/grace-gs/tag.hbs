@@ -1,0 +1,28 @@
+{{!< default}}
+{{!--
+  Copyright (c) 2026 AbuEin Technologies — Salaheddin AbuEin <salaheddin@abuein.dev>
+  https://abuein.dev/
+  SPDX-License-Identifier: MIT
+
+  tag.hbs — Tag archive page.
+  Scope: tag (the active tag), posts (its posts), pagination.
+--}}
+{{#tag}}
+<header class="page-header container">
+  <h1 class="page-title">{{name}}</h1>
+  {{#if description}}<p class="page-description">{{description}}</p>{{/if}}
+</header>
+{{/tag}}
+<section class="container post-feed">
+  {{#if posts}}
+    <ul class="post-feed-grid post-feed-grid--standard">
+      {{#foreach posts}}
+        <li>{{> "card"}}</li>
+      {{/foreach}}
+    </ul>
+
+    {{pagination}}
+  {{else}}
+    <p class="loop-empty">No posts yet — check back soon.</p>
+  {{/if}}
+</section>
