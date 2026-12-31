@@ -131,60 +131,27 @@ const includeHTML = () => {
     }
 };
 
+// Opening is done by data-dialog (see vendor/ui/behaviors.mjs). This adds the Close button and gives focus back.
 const setupDialogs = () => {
-    try { // body inert
-        const dialogs = document.querySelectorAll("dialog"),
-            showButtons = document.querySelectorAll("dialog + button"),
-            closeButtons = document.querySelectorAll("dialog > button"),
-            submitButtons = document.querySelectorAll("dialog > button"),
-            outputs = document.querySelectorAll("*.modal > output");
+    document.querySelectorAll("dialog[id]").forEach((dialog) => {
+        let opener = null;
+        document.querySelectorAll(`[data-dialog="${dialog.id}"]`).forEach((button) =>
+            button.addEventListener("click", () => { opener = button; }));
+        dialog.querySelector(":scope > button")?.addEventListener("click", () => dialog.close());
+        dialog.addEventListener("close", () => opener?.focus());
+    });
+};
 
-        dialogs.forEach((dialog, index, arr) => {
-            dialog.addEventListener("close", (event) => {
-                window.document.body.style.overflow = "auto";
-                event.preventDefault();
-
-                if (dialog.returnValue === "cancel") {
-                    console.log(dialog?.returnValue);
-                } else if (dialog.returnValue === "confirm") {
-                    console.log(dialog?.returnValue);
-                }
-
-                outputs[index].textContent = dialog.returnValue;
-                dialogs[index].querySelector("form")?.reset();
-
-                showButtons[index].scrollTo({
-                    top: 0,
-                    left: 0,
-                    behavior: "smooth",
-                });
-                showButtons[index].focus();
-            });
-
-            dialog.addEventListener("cancel", (event) => {
-                event.preventDefault();
-                dialogs[index].close();
-            });
-        });
-
-        showButtons.forEach((button, index, arr) => button.addEventListener("click", () => {
-            window.document.body.style.overflow = "hidden";
-            dialogs[index].showModal();
-            dialogs[index].querySelector("form")?.scrollIntoView();
-        }));
-
-        closeButtons.forEach((button, index, arr) => button.addEventListener("click", () => dialogs[index].close()));
-
-        submitButtons.forEach((button, index, arr) => {
-            button.addEventListener("click", (event) => {
-                event.preventDefault();
-                dialogs[index].close();
-            });
-        });
-
-    } catch (error) {
-        console.log(error);
-    }
+// A disabled fieldset is not checked and not sent, so a one-way booking needs no return details.
+const setupReturnFields = () => {
+    document.querySelectorAll('input[name="return-add"]').forEach((toggle) => {
+        const fields = toggle.form?.querySelector("[data-return-fields]");
+        if (!fields) return;
+        const sync = () => { fields.disabled = !toggle.checked; };
+        toggle.addEventListener("change", sync);
+        toggle.form.addEventListener("reset", () => setTimeout(sync));
+        sync();
+    });
 };
 
 export {
@@ -193,4 +160,5 @@ export {
     toggleBackToTopButton,
     scrollBackToTop,
     setupDialogs,
+    setupReturnFields,
 };

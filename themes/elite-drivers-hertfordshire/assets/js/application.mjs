@@ -18,7 +18,8 @@ import {
     horizontalScrolling,
     toggleBackToTopButton,
     scrollBackToTop,
-    setupDialogs
+    setupDialogs,
+    setupReturnFields
 } from "view";
 
 switch (document.readyState) {
@@ -33,6 +34,7 @@ switch (document.readyState) {
 
         offlineDetection();
         setupDialogs();
+        setupReturnFields();
 
         const consent = window.localStorage.getItem("isCookiesVisible");
         if (!!id("cookies")) {
@@ -63,15 +65,15 @@ switch (document.readyState) {
             const menu = qs(`ul.primary-nav`);
             if (!!menu) menuButton.addEventListener("click", () => menu.classList.toggle("menu-visible"));
             // Activate close button
-            menu.querySelector(`li:first-child button`).addEventListener("click", () => menuButton.click());
+            menu?.querySelector(`li:first-child button`)?.addEventListener("click", () => menuButton.click());
         }
 
         const clearButton = id("clearSiteDataButton");
         if (!!clearButton) clearButton.addEventListener("click", clearSiteData);
 
         const backToTop = qs(`a[href="#site-header"]`);
-        backToTop.addEventListener("click", scrollBackToTop);
-        window.onscroll = () => toggleBackToTopButton(backToTop);
+        backToTop?.addEventListener("click", scrollBackToTop);
+        if (backToTop) window.onscroll = () => toggleBackToTopButton(backToTop);
 
         // Enable client left auto-scrolling
         horizontalScrolling(document.querySelector(".inner-clients"), 850, 3000);

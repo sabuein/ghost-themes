@@ -3,7 +3,7 @@
 A Ghost theme for airport transfer and ground transportation services.
 
 - **Live site:** [servex.business](https://servex.business/)
-- **Version:** 0.5.0 · **Ghost:** `>=6.67.0` · **Licence:** [MIT](LICENSE)
+- **Version:** 0.5.0 · **Ghost:** `>=6.76.0` · **Licence:** [MIT](LICENSE)
 - **Author:** [Salaheddin AbuEin](https://abuein.dev/)
 
 ## Features
@@ -11,6 +11,13 @@ A Ghost theme for airport transfer and ground transportation services.
 - Plain HTML5, CSS3 and ES6+ JavaScript, with no front-end frameworks
 - Responsive, mobile-first layout
 - Installable PWA, with a web app manifest, a service worker and an offline page
+
+## Theme settings
+
+In Ghost Admin under **Settings → Design & branding → Customize**. Each takes the address that a form service such as [Formspree](https://formspree.io/) gives you:
+
+- `booking_form_url` — receives bookings. While empty, "Book now" shows the office phone number
+- `contact_form_url` — receives enquiries. While empty, the contact form is hidden
 
 ## Getting started
 

@@ -25,7 +25,7 @@
         "pwa"
     ],
     "engines": {
-        "ghost": ">=6.67.0"
+        "ghost": ">=6.76.0"
     },
     "demo": "https://servex.business/",
     "screenshots": {
@@ -35,6 +35,18 @@
     "config": {
         "posts_per_page": 10,
         "card_assets": true,
+        "custom": {
+            "booking_form_url": {
+                "type": "text",
+                "default": "",
+                "description": "Form address for bookings (e.g. Formspree). If empty, Book now shows the phone number."
+            },
+            "contact_form_url": {
+                "type": "text",
+                "default": "",
+                "description": "Form address for enquiries (e.g. Formspree). If empty, the form is hidden."
+            }
+        },
         "image_sizes": {
             "xxs": { "width": 30 },
             "xs": { "width": 100 },
@@ -53,7 +65,9 @@
     },
     "themeZip": {
         "exclude": [
-            "assets/images/photo-gallery/**"
+            "assets/images/photo-gallery/**",
+            "**/*.psd",
+            "**/*.eps"
         ]
     },
     "scripts": {
@@ -71,5 +85,5 @@
         "test": "npm run scan"
     },
     "type": "module",
-    "ghostPackages": ["ui"]
+    "ghostPackages": ["pwa", "ui"]
 }

@@ -1,9 +1,11 @@
 <!-- partials/dialog-booking.hbs -->
-<dialog class="flexy book-now" aria-modal="true" role="dialog">
+{{!-- Shown once, from nav-extra. Any button with data-dialog="booking-dialog" opens it. --}}
+<dialog id="booking-dialog" class="flexy book-now" aria-modal="true" role="dialog">
     <h3 title="Please fill out the form below">Please fill out the form below&hellip;</h3>
     <button type="button" title="Close" autofocus="autofocus" formnovalidate="formnovalidate" aria-label="Close" value="Cancel">&cross; Close</button>
-    <form class="flexy" action="." method="dialog" enctype="multipart/form-data" autocomplete="on" spellcheck="false" accept-charset="utf-8" target="_top" rel="nofollow">
+    <form class="flexy" action="{{@custom.booking_form_url}}" method="post" enctype="multipart/form-data" autocomplete="on" spellcheck="false" accept-charset="utf-8" target="_top" rel="nofollow">
         {{> "form-validity"}}
+        <input type="hidden" name="_subject" value="New booking request" />
         <fieldset class="flexy">
             <label for="category" title="Category" class="flexy"><span aria-label="required">*</span><strong>Category</strong><select name="category" id="category" class="flexy row" disabled="disabled" required="required" aria-required="true">
                 <option value="" disabled="disabled" hidden="hidden" title="Please choose an option">Please choose an option</option>
@@ -13,12 +15,12 @@
         <fieldset class="flexy">
             <legend class="flexy"><h4>Your details</h4></legend>
             <div class="flexy row">
-                <label for="fname" title="First name" class="flexy"><span aria-label="required">*</span><strong>First name</strong><input type="text" name="fname" id="fname" placeholder="David" autocomplete="given-name" pattern="[A-Za-z]*" maxlength="35" required="required" aria-required="true" /></label>
-                <label for="surname" title="Surname" class="flexy"><span aria-label="required">*</span><strong>Surname</strong><input type="text" name="surname" id="surname" placeholder="Johnson" autocomplete="family-name" pattern="[A-Za-z]*" maxlength="35" required="required" aria-required="true" /></label>
+                <label for="fname" title="First name" class="flexy"><span aria-label="required">*</span><strong>First name</strong><input type="text" name="fname" id="fname" placeholder="David" autocomplete="given-name" maxlength="35" required="required" aria-required="true" /></label>
+                <label for="surname" title="Surname" class="flexy"><span aria-label="required">*</span><strong>Surname</strong><input type="text" name="surname" id="surname" placeholder="Johnson" autocomplete="family-name" maxlength="35" required="required" aria-required="true" /></label>
             </div>
             <div class="flexy row">
-                <label for="email" title="Email" class="flexy"><span aria-label="required">*</span><strong>Email</strong><input type="email" name="email" id="email" placeholder="david.johnson@mail.co.uk" autocomplete="email" pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" minlength="8" required="required" aria-required="true" /></label>
-                <label for="phone" title="Phone" class="flexy"><strong>Phone</strong><input type="tel" name="phone" id="phone" placeholder="01707357000" autocomplete="tel" pattern="\d+" /></label>
+                <label for="email" title="Email" class="flexy"><span aria-label="required">*</span><strong>Email</strong><input type="email" name="email" id="email" placeholder="david.johnson@mail.co.uk" autocomplete="email" minlength="8" required="required" aria-required="true" /></label>
+                <label for="phone" title="Phone" class="flexy"><strong>Phone</strong><input type="tel" name="phone" id="phone" placeholder="01707357000" autocomplete="tel" /></label>
             </div>
         </fieldset>
         <fieldset class="flexy">
@@ -66,7 +68,8 @@
             </div>
         </fieldset>
         <label for="return-add" class="switch" title="Add return"><strong class="switch-message">Add return&quest;</strong><input type="checkbox" id="return-add" name="return-add" value="true" /><span class="slider"></span></label>
-        <fieldset class="flexy">
+        {{!-- Disabled until "Add return" is ticked: hidden required fields would block the form. See setupReturnFields in view.mjs. --}}
+        <fieldset class="flexy" data-return-fields disabled="disabled">
             <legend class="flexy"><h4>Returning</h4></legend>
             <label for="return-datetime" title="Pick a return date and time" class="flexy row"><span aria-label="required">*</span><strong>Pick a return date and time&colon;</strong><input type="datetime-local" id="return-datetime" name="return-datetime" required="required" aria-required="true" /></label>
             <div class="flexy row">

@@ -1009,7 +1009,7 @@ option[selected]:disabled {
             place-items: center;
             gap: 1rem;
 
-            label[for="terms-conditions"] {
+            label:is([for="terms-conditions"], [for="contact-terms-conditions"]) {
                 align-self: flex-end;
             }
         }
@@ -1479,7 +1479,7 @@ section.flexy:has(> *.secondary-nav) {
 }
 
 #site-header {
-    dialog + button[type="button"] {
+    button[data-dialog] {
         margin: 0;
         font-size: 1.1rem;
     }
@@ -2009,7 +2009,7 @@ section.flexy:has(> *.secondary-nav) {
         position: static;
     }
 
-    dialog + button[type="button"] {
+    button[data-dialog] {
         margin-top: 2rem;
         font-size: 1.5rem;
     }
@@ -2465,7 +2465,7 @@ dialog:has(form.flexy.error) {
         width: 30rem;
         flex: 0 0 30rem;
 
-        dialog + button[type="button"] {
+        button[data-dialog] {
             margin: 0;
         }
 

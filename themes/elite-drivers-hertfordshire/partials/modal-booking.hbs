@@ -3,8 +3,6 @@
     <h3>We are here whenever you need us</h3>
     <hr />
     <h4>24&sol;7 service and support</h4>
-    {{> "dialog-booking"}}
-    <button type="button" title="Click to open the booking form">Book now&excl;</button>
-    <output class="flexy"></output>
+    {{#if @custom.booking_form_url}}<button type="button" data-dialog="booking-dialog" title="Click to open the booking form">Book now&excl;</button>{{else}}<p>Book now&colon; <a href="tel:+441707527111" title="Call us to book">01707 527 111</a></p>{{/if}}
     {{> "sharing"}}
 </section>
