@@ -3,7 +3,7 @@
   tools/kit.mjs: one command for running a theme against a Ghost site.
 
     npm run kit -- dev <theme>         vendor, link and start the local Ghost
-    npm run kit -- deploy <theme>      zip, upload and activate the theme
+    npm run kit -- deploy <theme>      zip, scan, back up the old copy, upload and activate
     npm run kit -- demo <theme> [count] [--lang ar] [--settings]
                                        generate demo content and import it
 
@@ -23,7 +23,7 @@
 */
 import { spawnSync } from "node:child_process";
 import { createHmac } from "node:crypto";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -97,6 +97,22 @@ function themeTool(theme, sub, env = {}) {
     if (res.status !== 0) process.exit(res.status ?? 1);
 }
 
+// Keeps a copy of the theme that is about to be replaced, in tools/backups/ (ignored by Git).
+// Ghost lets only staff tokens download a theme, so with an integration key this just warns.
+async function backupTheme(target, theme) {
+    const res = await fetch(`${target.base}/ghost/api/admin/themes/${theme}/download/`, {
+        redirect: "manual",
+        headers: { Authorization: `Ghost ${token(target.key)}`, "Accept-Version": "v6.0" }
+    });
+    if (res.status === 404) return; // the site does not have this theme yet
+    if (!res.ok) return console.warn(`! No backup of the current ${theme} (HTTP ${res.status}). Use a staff access token to get one.`);
+    const dir = join(ROOT, "tools", "backups", "themes");
+    mkdirSync(dir, { recursive: true });
+    const file = join(dir, `${theme}-${new Date().toISOString().replace(/[:.]/g, "-")}.zip`);
+    writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+    ok(`Saved the current ${theme} to ${file}`);
+}
+
 const COMMANDS = {
     dev(theme) {
         themeTool(theme, "link");   // vendors first
@@ -113,6 +129,8 @@ const COMMANDS = {
         const tmp = mkdtempSync(join(tmpdir(), "ghost-kit-"));
         try {
             themeTool(theme, "zip", { THEME_ZIP_DIR: tmp });
+            themeTool(theme, "scan-zip", { THEME_ZIP_DIR: tmp }); // stops here if gscan finds an error
+            await backupTheme(target, theme);
             const zip = readFileSync(join(tmp, `${theme}.zip`));
             await api(target, "POST", "themes/upload/", fileForm("file", zip, `${theme}.zip`, "application/zip"));
             await api(target, "PUT", `themes/${theme}/activate/`);
