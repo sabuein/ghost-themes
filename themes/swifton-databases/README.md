@@ -3,7 +3,7 @@
 A custom Ghost theme for Swifton Databases Limited.
 
 - **Live site:** [swifton.co.uk](https://swifton.co.uk/)
-- **Version:** 1.0.0 · **Ghost:** `>=6.67.0` · **Licence:** [MIT](LICENSE)
+- **Version:** 1.0.0 · **Ghost:** `>=6.76.0` · **Licence:** [MIT](LICENSE)
 - **Author:** [Salaheddin AbuEin](https://abuein.dev/)
 
 ## Design

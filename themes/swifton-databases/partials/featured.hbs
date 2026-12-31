@@ -1,7 +1,6 @@
 <!-- featured.hbs -->
 <section id="featured-posts" class="cards palette flexy row">
-    {{#get "posts" include="authors, tags" filter="featured:true+visibility:public+tag:{{slug}}" order="featured desc,
-    published_at asc" limit="3" as |featured pages|}}{{^if featured}}<p class="total-results">Found no featured
+    {{#get "posts" include="authors, tags" filter="featured:true+visibility:public+tag:{{slug}}" order="featured desc, published_at asc" limit="3" as |featured pages|}}{{^if featured}}<p class="total-results">Found no featured
         posts&period;</p>
     <p class="get-posts-error">Error&colon; {{error}}</p>
 </section>{{else}}<div class="container flexy row">
@@ -22,7 +21,6 @@
                     class="shadowed flexy">Learn more</a></p>
         </div>
     </article>{{/foreach}}
-    <p class="total-results">{{plural pages.total empty="Found no results" singular="Found % result" plural="Found %
-        results"}}&period;</p>
+    <p class="total-results">{{plural pages.total empty="Found no results" singular="Found % result" plural="Found % results"}}&period;</p>
 </div>{{/if}}{{/get}}
 </section>

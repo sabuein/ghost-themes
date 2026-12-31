@@ -13,8 +13,16 @@
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net/" />
     <link rel="prefetch" href="https://cdn.jsdelivr.net/ghost/portal@~2.36/umd/portal.min.js" />
     <link rel="prefetch" href="https://cdn.jsdelivr.net/ghost/sodo-search@~1.1/umd/sodo-search.min.js" />
-    <link rel="stylesheet" href="{{asset 'css/screen.css'}}" type="text/css" media="all" />
+    {{> "styles"}}
     <link rel="stylesheet" href="{{asset 'css/media.css'}}" type="text/css" media="all" />
+    <script type="importmap">
+        {
+            "imports": {
+                "/assets/js/mods/cookieConsentWidget.mjs": "{{asset 'js/mods/cookieConsentWidget.mjs'}}",
+                "/assets/js/vendor/ui/behaviors.mjs": "{{asset 'js/vendor/ui/behaviors.mjs'}}"
+            }
+        }
+    </script>
     <script src="{{asset 'js/application.mjs'}}" type="module"></script>
     <title>{{#is "home"}}{{@site.title}} &#8211; {{@site.description}}{{else is "page, post"}}{{meta_title}} &#8211; {{@site.title}}{{else}}{{meta_title}}{{/is}}</title>
     {{ghost_head}}
@@ -22,7 +30,6 @@
 
 <body class="{{body_class}} flexy w-100">
     {{> "header"}}
-    {{> "dialog"}}
     <!-- body -->
     <main id="main-content" class="flexy {{post_class}}" role="main">
         {{{body}}}

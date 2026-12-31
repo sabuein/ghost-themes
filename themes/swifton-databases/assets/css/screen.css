@@ -1,4 +1,5 @@
-@import url("./cookieConsentWidget.css");
+/* The component files are linked one by one in partials/styles.hbs, so Ghost adds a version to each
+   address. A file loaded with @import would stay in visitors' browsers for a year after an update. */
 
 /* Base Styles */
 :root {
