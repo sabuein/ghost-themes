@@ -1,12 +1,6 @@
 <!-- pagination.hbs -->
-<nav class="pagination flex row gap-x2">
-    {{#post}}
-    {{#prev_post}}
-    <a href="{{url aboslute='true'}}" title="{{title}}">&LeftArrow;</a>
-    {{/prev_post}}
+{{#match pages ">" 1}}<nav class="pagination flex row gap-x2">
+    {{#if prev}}<a href="{{page_url prev}}" title="{{t "Newer posts"}}">&LeftArrow;</a>{{/if}}
     <span>Page {{page}} of {{pages}}</span>
-    {{#next_post}}
-    <a href="{{url aboslute='true'}}" title="{{title}}">&RightArrow;</a>
-    {{/next_post}}
-    {{/post}}
-</nav>
+    {{#if next}}<a href="{{page_url next}}" title="{{t "Older posts"}}">&RightArrow;</a>{{/if}}
+</nav>{{/match}}

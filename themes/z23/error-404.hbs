@@ -1,2 +1,7 @@
 {{!< default}}
 <!-- error-404.hbs -->
+<section>
+    <h2>{{statusCode}}</h2>
+    <p>{{t "Page not found"}}&period;</p>
+    <p><a href="{{@site.url}}" title="{{@site.title}}">{{t "Go to the home page"}}</a></p>
+</section>

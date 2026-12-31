@@ -8,10 +8,15 @@
     </header>
     {{#if facebook}}<a href="{{social_url type="facebook"}}">Follow on Facebook</a>{{/if}}
     {{#if twitter}}<a href="{{social_url type="twitter"}}">Follow on Twitter</a>{{/if}}
-    {{#if website}}<a href="{{website_url}}">Visit website</a>{{/if}}
+    {{#if website}}<a href="{{website}}">Visit website</a>{{/if}}
     {{#if location}}<p>{{location}}</p>{{/if}}
     {{#if bio}}<p>{{bio}}</p>{{/if}}
     <p>Total&colon; {{plural ../pagination.total empty=(t "No posts") singular=(t "1 post") plural=(t "% posts")}}&period;</p>
-    {{#foreach posts as |my_post|}}{{#my_post}}{{@number}} &dash; {{@index}}{{/my_post}}{{/foreach}}
 </article>
 {{/author}}
+<section>
+    {{#if posts}}<ul>
+        {{#foreach posts}}<li><a href="{{url}}" title="{{title}}">{{title}}</a></li>{{/foreach}}
+    </ul>{{/if}}
+    {{pagination}}
+</section>
