@@ -8,11 +8,5 @@ Tags: Ghost, Website
 
 */
 
-/* Base layers */
-@import url("layers/reset.css");
-@import url("layers/base.css");
-@import url("layers/ghost.css");
-@import url("layers/custom.css");
-@import url("layers/utilities.css");
-@import url("layers/pwa.css");
-@import url("layers/media.css");
+/* The component files are linked one by one in partials/styles.hbs, so Ghost adds a version to each
+   address. A file loaded with @import would stay in visitors' browsers for a year after an update. */

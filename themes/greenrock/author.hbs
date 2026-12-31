@@ -43,6 +43,9 @@
 <section class="loop">
     <h2>Author posts&colon;</h2>
     <hr />
-    {{> "loop"}}
+    <div class="flexy-r">
+        {{#foreach posts}}{{> "loop"}}{{/foreach}}
+    </div>
+    {{pagination}}
 </section>
 {{/is}}

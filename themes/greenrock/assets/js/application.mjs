@@ -56,15 +56,15 @@ switch (document.readyState) {
             const menu = qs(`ul.primary-nav`);
             if (!!menu) menuButton.addEventListener("click", () => menu.classList.toggle("menu-visible"));
             // Activate close button
-            menu.querySelector(`li:first-child button`).addEventListener("click", () => menuButton.click());
+            menu?.querySelector(`li:first-child button`)?.addEventListener("click", () => menuButton.click());
         }
 
         const clearButton = id("clearSiteDataButton");
         if (!!clearButton) clearButton.addEventListener("click", clearSiteData);
 
         const backToTop = qs(`a[href="#app"]`);
-        backToTop.addEventListener("click", scrollBackToTop);
-        window.onscroll = () => toggleBackToTopButton(backToTop);
+        backToTop?.addEventListener("click", scrollBackToTop);
+        if (backToTop) window.onscroll = () => toggleBackToTopButton(backToTop);
 
         // Initialize light mode
         if (document.documentElement.dataset.theme === "") document.documentElement.dataset.theme = "light";

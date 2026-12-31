@@ -1,0 +1,14 @@
+{{!< default}}
+<!-- tag.hbs -->
+{{#tag}}
+<header>
+    <h1 class="page-title">{{name}}</h1>
+    {{#if description}}<h2 class="page-description">{{description}}</h2>{{/if}}
+</header>
+{{/tag}}
+<section class="loop">
+    <div class="flexy-r">
+        {{#foreach posts}}{{> "loop"}}{{else}}<p>لا توجد أي تدوينات منشورة بعد&period;</p>{{/foreach}}
+    </div>
+    {{pagination}}
+</section>

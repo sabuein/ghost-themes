@@ -11,6 +11,9 @@ https://medium.freecodecamp.org/a-guide-to-responsive-images-with-ready-to-use-t
 <section class="flexy loop">
     <h2>Index posts&colon;</h2>
     <hr />
-    {{> "loop"}}
+    <div class="flexy-r">
+        {{#foreach posts}}{{> "loop"}}{{/foreach}}
+    </div>
+    {{pagination}}
 </section>
 {{/is}}
