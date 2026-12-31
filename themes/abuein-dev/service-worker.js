@@ -6,7 +6,7 @@
 */
 "use strict";
 
-const VERSION = "v4";
+const VERSION = "v5";
 
 importScripts(`/assets/js/vendor/ghost-pwa/sw-core.js?v=${VERSION}`);
 
@@ -36,10 +36,8 @@ self.GhostPWA.start({
         "/assets/css/widgets/portfolio.css",
         "/assets/css/widgets/default.css",
         "/assets/js/application.mjs",
-        "/assets/js/mods/beaconClient.mjs",
         "/assets/js/mods/notifier.mjs",
         "/assets/js/mods/pwa.mjs",
-        "/assets/js/mods/router.mjs",
         "/assets/js/mods/theme.mjs",
         "/assets/js/mods/ui.mjs",
         "/assets/js/vendor/ghost-pwa/register.mjs",

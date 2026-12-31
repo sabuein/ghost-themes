@@ -7,7 +7,6 @@
 		<!-- <meta http-equiv="refresh" content="30" /> -->
 		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#1a202c" media="(prefers-color-scheme: dark)" />
-		<meta name="description" content="AbuEin Technologies &mdash; Professional IT services including PWA development, software solutions, technical support, and more." />
         <!-- <link rel="preload" href="{{asset 'css/screen.css'}}" type="text/css" as="style" /> -->
         <link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin="anonymous" />
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net/" />
@@ -15,27 +14,27 @@
         <link rel="prefetch" href="https://cdn.jsdelivr.net/ghost/sodo-search@~1.5/umd/sodo-search.min.js" />
 		<link rel="prefetch" href="https://cdn.jsdelivr.net/ghost/announcement-bar@~1.1/umd/announcement-bar.min.js" />
 		
-		<link rel="apple-touch-icon" href="{{asset 'images/icons/icon-192x192.png'}}" />
+		<link rel="apple-touch-icon" href="{{asset 'images/favicons/apple-touch-icon.png'}}" />
 		<link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials" />
 		<link rel="shortcut icon" href="{{asset 'images/favicons/favicon.ico'}}" sizes="any" />
 		<link rel="icon" href="{{asset 'images/favicons/favicon.svg'}}" type="image/svg+xml" />
-		<link rel="stylesheet" href="{{asset 'css/screen.css'}}" type="text/css" />
-		<!--
-			<script type="importmap">
-			    {
-			        "imports": {
-			            "links": "{{asset 'js/context/links.mjs'}}",
-			            "interface": "{{asset 'js/mods/interface.mjs'}}",
-			            "media": "{{asset 'js/mods/media.mjs'}}",
-			            "service": "{{asset 'js/mods/service.mjs'}}",
-			            "utils": "{{asset 'js/mods/utils.mjs'}}",
-			            "web": "{{asset 'js/mods/web.mjs'}}",
-			            "app": "{{asset 'js/app.js'}}",
-			            "infiniteScroll": "{{asset 'js/extra/infiniteScroll.js'}}",
-			        }
-			    }
-			</script>
-			-->
+		{{> "styles"}}
+		<script type="importmap">
+			{
+				"imports": {
+					"/assets/js/mods/careers.mjs": "{{asset 'js/mods/careers.mjs'}}",
+					"/assets/js/mods/contact.mjs": "{{asset 'js/mods/contact.mjs'}}",
+					"/assets/js/mods/notifier.mjs": "{{asset 'js/mods/notifier.mjs'}}",
+					"/assets/js/mods/portfolio.mjs": "{{asset 'js/mods/portfolio.mjs'}}",
+					"/assets/js/mods/pwa.mjs": "{{asset 'js/mods/pwa.mjs'}}",
+					"/assets/js/mods/theme.mjs": "{{asset 'js/mods/theme.mjs'}}",
+					"/assets/js/mods/ui.mjs": "{{asset 'js/mods/ui.mjs'}}",
+					"/assets/js/pages/testing.mjs": "{{asset 'js/pages/testing.mjs'}}",
+					"/assets/js/vendor/ghost-pwa/register.mjs": "{{asset 'js/vendor/ghost-pwa/register.mjs'}}",
+					"/assets/js/vendor/ui/behaviors.mjs": "{{asset 'js/vendor/ui/behaviors.mjs'}}"
+				}
+			}
+		</script>
 		<title>{{#is "home"}}Homepage{{else}}{{#is "post"}}{{#post}}{{title}}{{/post}}{{else}}{{meta_title}}{{/is}}{{/is}} &mdash; {{@site.title}}</title>
 		{{!-- Outputs important meta data and settings, should always be in <head> --}}
 		{{ghost_head}}

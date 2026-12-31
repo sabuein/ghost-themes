@@ -1,5 +1,7 @@
 "use strict";
 
+import { showNotification } from "./notifier.mjs";
+
 /**
  * Careers Widget
  * A standalone widget for displaying job listings and handling applications
@@ -235,6 +237,13 @@ function initializeCareersWidget() {
       }
     })
 
+    // FormSubmit refuses large uploads
+    const files = [...resumeInput.files, ...additionalDocsInput.files]
+    if (files.reduce((total, file) => total + file.size, 0) > 5 * 1024 * 1024) {
+      document.getElementById("resume-error").textContent = "Your files are larger than 5MB in total"
+      isValid = false
+    }
+
     // Validate email format
     const emailInput = document.getElementById("email")
     const emailError = document.getElementById("email-error")
@@ -253,33 +262,26 @@ function initializeCareersWidget() {
     return re.test(String(email).toLowerCase())
   }
 
-  // Handle form submission
+  // Handle form submission: a normal form post, so FormSubmit also receives the files.
+  // It then sends the visitor back here with ?application=sent (see "_next" in page-careers.hbs).
   submitBtn.addEventListener("click", () => {
-    if (validateForm()) {
-      // In a real implementation, you would send the form data to your server here
-      // For this demo, we'll just show a success message
-
-      // Create success message
-      const successMessage = document.createElement("div")
-      successMessage.className = "form-success"
-      successMessage.innerHTML = `
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-          <span>Your application has been submitted successfully! We'll be in touch soon.</span>
-        `
-
-      // Clear form and show success message
-      dialog.querySelector(".dialog-body").innerHTML = ""
-      dialog.querySelector(".dialog-body").appendChild(successMessage)
-
-      // Change footer buttons
-      dialog.querySelector(".dialog-footer").innerHTML = `
-          <button class="btn btn-primary" id="close-success">Close</button>
-        `
-
-      // Add event listener to close button
-      document.getElementById("close-success").addEventListener("click", closeDialog)
-    }
+    if (!validateForm()) return
+    submitBtn.disabled = true
+    submitBtn.textContent = "Sending…"
+    applicationForm.submit()
   })
+
+  // The browser may restore this page with the button still disabled
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return
+    submitBtn.disabled = false
+    submitBtn.textContent = "Submit Application"
+  })
+
+  if (new URLSearchParams(window.location.search).get("application") === "sent") {
+    showNotification("Your application has been sent. We will be in touch soon.", "success", 10000)
+    window.history.replaceState(null, "", window.location.pathname)
+  }
 
   // Check for dark mode preference
   const prefersDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches

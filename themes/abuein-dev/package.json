@@ -26,7 +26,7 @@
         "pwa"
     ],
     "engines": {
-        "ghost": ">=6.67.0"
+        "ghost": ">=6.76.0"
     },
     "demo": "https://abuein.dev/",
     "screenshots": {
@@ -47,8 +47,7 @@
     },
     "themeZip": {
         "exclude": [
-            "assets/js/config.*",
-            "assets/js/server/**"
+            "assets/js/config.*"
         ]
     },
     "scripts": {

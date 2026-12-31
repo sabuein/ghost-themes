@@ -90,7 +90,10 @@
         <button class="dialog-close" id="dialog-close" aria-label="Close dialog">&times;</button>
     </hgroup>
     <div class="dialog-body">
-        <form id="application-form" novalidate>
+        <form id="application-form" action="https://formsubmit.co/salaheddin@abuein.dev" method="post" enctype="multipart/form-data" novalidate>
+            <input type="hidden" name="_subject" value="New job application">
+            <input type="hidden" name="_next" value="{{@site.url}}/careers/?application=sent">
+            <input type="text" name="_honey" style="display: none;" tabindex="-1" autocomplete="off">
             <input type="hidden" id="job-id-input" name="jobId" value="">
 
             <div class="form-row">
@@ -161,7 +164,7 @@
                     </svg>
                     <div class="file-upload-text">
                         <span id="resume-file-name">Upload your resume</span>
-                        <p class="file-upload-info">PDF, DOCX or TXT (Max 5MB)</p>
+                        <p class="file-upload-info">PDF, DOCX or TXT (Max 5MB in total)</p>
                     </div>
                 </label>
                 <input type="file" id="resume" name="resume" class="form-file" accept=".pdf,.docx,.doc,.txt"

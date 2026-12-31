@@ -5,24 +5,13 @@ import "./vendor/ui/behaviors.mjs";
 import initPWA, { initInstallApp } from "./mods/pwa.mjs";
 import initTheme from "./mods/theme.mjs";
 import initNotifier from "./mods/notifier.mjs";
-import initRouter from "./mods/router.mjs";
 import { initializeBackToTop, initializeInfiniteScroll, initializeAnimateOnScroll, CookieManager } from "./mods/ui.mjs";
-import { createBeacon } from "./mods/beaconClient.mjs";
-
-const beacon = createBeacon({
-    endpoint: "http://localhost:3001/log",
-    getContext: () => ({ app: "myPWA", version: "1.0.0" }),
-});
 
 window.addEventListener("load", async () => {
     try {
-        // Some risky code
         await initPWA();
-
-        // Custom events
-        beacon.event("hello", { who: "world" });
-    } catch (err) {
-        beacon.error(err, { where: "bootstrap" });
+    } catch (error) {
+        console.error("The app could not start fully:", error);
     }
 });
 
@@ -30,7 +19,6 @@ window.addEventListener("load", async () => {
 document.addEventListener("DOMContentLoaded", async () => {
 
     const results = await Promise.allSettled([
-        initRouter(),
         await initTheme(),
         await initNotifier(),
         await initInstallApp(),
@@ -46,13 +34,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             console.error("Error:", result.reason);
         }
     });
-
-    // Custom events
-    beacon.event("route_change", { path: location.pathname });
-
-    // Guard when you have unsaved form edits
-    beacon.enableBeforeUnloadGuard(() => "You have unsaved edits.");
-    // beacon.disableBeforeUnloadGuard();
 
     // DOM Elements
     const menuToggle = document.querySelector(".menu-toggle");
