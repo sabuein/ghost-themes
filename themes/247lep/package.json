@@ -25,7 +25,7 @@
         "pwa"
     ],
     "engines": {
-        "ghost": ">=6.67.0"
+        "ghost": ">=6.76.0"
     },
     "demo": "https://247lep.co.uk/",
     "screenshots": {
@@ -69,5 +69,5 @@
         "test": "npm run scan"
     },
     "type": "module",
-    "ghostPackages": ["ui"]
+    "ghostPackages": ["pwa", "ui"]
 }

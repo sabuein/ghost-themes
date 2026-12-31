@@ -62,8 +62,8 @@ document.onreadystatechange = (event) => {
             }
 
             showSubMenu("*.app-navigation *.primary-nav *.nav-services button", "*.app-navigation *.primary-nav *.services-nav");
-            id(`appShowMenu`).addEventListener("click", showMobileMenu, false);
-            id(`appHideMenu`).addEventListener("click", hideMobileMenu, false);
+            id(`appShowMenu`)?.addEventListener("click", showMobileMenu, false);
+            id(`appHideMenu`)?.addEventListener("click", hideMobileMenu, false);
 
             document.onkeydown = function (ev) {
                 const event = ev || window.event;
@@ -74,10 +74,10 @@ document.onreadystatechange = (event) => {
                 if (isEscape) {
                     if (vw() <= 1080) {
                         document.dispatchEvent(new Event("click"));
-                        id("appHideMenu").click();
+                        id("appHideMenu")?.click();
                     } else {
-                        qs("*.services-nav").classList.remove("visible");
-                        id("servicesMenuButton").blur();
+                        qs("*.services-nav")?.classList.remove("visible");
+                        id("servicesMenuButton")?.blur();
                     }
                 }
             };
@@ -93,15 +93,15 @@ document.onreadystatechange = (event) => {
                 const menu = qs(`ul.primary-nav`);
                 if (!!menu) menuButton.addEventListener("click", () => menu.classList.toggle("menu-visible"));
                 // Activate close button
-                menu.querySelector(`li:first-child button`).addEventListener("click", () => menuButton.click());
+                menu?.querySelector(`li:first-child button`)?.addEventListener("click", () => menuButton.click());
             }
 
             const clearButton = id("clearSiteDataButton");
             if (!!clearButton) clearButton.addEventListener("click", clearSiteData);
 
             const backToTop = qs(`a[href="#site-header"]`);
-            backToTop.addEventListener("click", scrollBackToTop);
-            window.onscroll = () => toggleBackToTop(qs(`:has(> a[href="#site-header"])`));
+            backToTop?.addEventListener("click", scrollBackToTop);
+            if (backToTop) window.onscroll = () => toggleBackToTop(qs(`:has(> a[href="#site-header"])`));
 
             // Enable client left auto-scrolling
             horizontalScrolling(document.querySelector(".inner-clients"), 850, 3000);

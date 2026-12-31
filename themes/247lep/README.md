@@ -3,7 +3,7 @@
 A Ghost theme for providers of plumbing and heating services.
 
 - **Live site:** [247lep.co.uk](https://247lep.co.uk/)
-- **Version:** 1.1.0 · **Ghost:** `>=6.67.0` · **Licence:** [MIT](LICENSE)
+- **Version:** 1.1.0 · **Ghost:** `>=6.76.0` · **Licence:** [MIT](LICENSE)
 - **Author:** [Salaheddin AbuEin](https://abuein.dev/)
 
 ## Features

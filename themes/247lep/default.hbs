@@ -32,8 +32,9 @@
         <script type="importmap">
             {
                 "imports": {
-                    "helpers": "/assets/js/modules/helpers.mjs",
-                    "view": "/assets/js/modules/view.mjs"
+                    "helpers": "{{asset 'js/modules/helpers.mjs'}}",
+                    "view": "{{asset 'js/modules/view.mjs'}}",
+                    "/assets/js/vendor/ui/behaviors.mjs": "{{asset 'js/vendor/ui/behaviors.mjs'}}"
                 }
             }
         </script>

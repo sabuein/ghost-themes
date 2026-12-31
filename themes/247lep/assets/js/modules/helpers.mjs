@@ -280,7 +280,7 @@ const setCountries = () => {
 };
 
 const registerServiceWorker = (env = "LIVE") => {
-    if (!("serviceWorker" in navigator)) false;
+    if (!("serviceWorker" in navigator)) return false;
     // Wait to not block other work
     window.addEventListener("load", async () => {
         try {

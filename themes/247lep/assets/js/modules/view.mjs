@@ -181,6 +181,7 @@ const setupDialogs = () => {
 const showSubMenu = (triggerSelector, menuSelector) => {
     const trigger = document.querySelector(triggerSelector),
         menu = document.querySelector(menuSelector);
+    if (!trigger || !menu) return; // the menu has no "Services" item
 
     /*
     trigger.addEventListener("mouseenter", (e) => menu.style.display = "flex");
