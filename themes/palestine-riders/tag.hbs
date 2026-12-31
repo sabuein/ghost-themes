@@ -1,0 +1,12 @@
+{{!< default}}
+<!-- tag.hbs -->
+<section id="home-view" class="view active">
+    {{#tag}}<header style="padding: 1.5rem;">
+        <h1 class="page-title">{{name}}</h1>
+        {{#if description}}<p class="page-description">{{description}}</p>{{/if}}
+    </header>{{/tag}}
+    <div id="content-grid">
+        {{> "card"}}
+    </div>
+    {{pagination}}
+</section>

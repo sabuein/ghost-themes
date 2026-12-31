@@ -26,14 +26,15 @@
     <link rel="prefetch" href="https://cdn.jsdelivr.net/ghost/sodo-search@~1.1/umd/sodo-search.min.js" type="text/javascript" />
     <link rel="shortcut icon" type="image/x-icon" href="{{asset 'favicon.ico'}}" />
     <link rel="icon" type="image/x-icon" href="{{asset 'favicon.ico'}}" />
-    <link rel="stylesheet" href="{{asset 'css/screen.css'}}" {{!-- hasMinFile='true' --}} type="text/css" media="all" />
+    {{> "styles"}}
     <link rel="manifest" href="/app.webmanifest" type="application/manifest+json" crossorigin="anonymous" />
     <script type="importmap">
         {
             "imports": {
                 "helpers": "{{asset 'js/mods/helpers.mjs'}}",
                 "nav": "{{asset 'js/mods/navigation.mjs'}}",
-                "ghost-pwa": "{{asset 'js/vendor/ghost-pwa/register.mjs'}}"
+                "ghost-pwa": "{{asset 'js/vendor/ghost-pwa/register.mjs'}}",
+                "/assets/js/vendor/ui/behaviors.mjs": "{{asset 'js/vendor/ui/behaviors.mjs'}}"
             }
         }
     </script>

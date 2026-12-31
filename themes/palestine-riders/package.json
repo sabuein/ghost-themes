@@ -25,7 +25,7 @@
         "pwa"
     ],
     "engines": {
-        "ghost": ">=6.67.0"
+        "ghost": ">=6.76.0"
     },
     "demo": "https://palestineriders.com/",
     "screenshots": {

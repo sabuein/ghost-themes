@@ -6,9 +6,10 @@
     {{#if @site.description}}<h2 class="page-description">{{@site.description}}</h2>{{/if}}
 </header>
 {{#if @site.cover_image}}<img class="site-header-cover" srcset="{{img_url @site.cover_image size="s"}} 300w, {{img_url @site.cover_image size="m"}} 600w, {{img_url @site.cover_image size="l"}} 1000w, {{img_url @site.cover_image size="xl"}} 2000w" sizes="100vw" src="{{img_url @site.cover_image size="xl"}}" alt="{{@site.title}}" />{{/if}}
-<section class="flexy loop">
-    <h2>Index posts&colon;</h2>
-    <hr />
-    {{> "card"}}
+<section id="home-view" class="view active">
+    <div id="content-grid">
+        {{> "card"}}
+    </div>
+    {{pagination}}
 </section>
 {{/is}}
