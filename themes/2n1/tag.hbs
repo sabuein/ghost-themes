@@ -13,6 +13,9 @@
 <section class="flexy loop">
     <h2>Tag posts&colon;</h2>
     <hr />
-    {{!--> "loop"--}}
+    {{#if posts}}<ul>
+        {{#foreach posts}}<li><a href="{{url}}" title="{{title}}">{{title}}</a></li>{{/foreach}}
+    </ul>
+    {{pagination}}{{else}}<p>No posts yet&period;</p>{{/if}}
 </section>
 {{/is}}

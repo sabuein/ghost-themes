@@ -3,7 +3,7 @@
 A Ghost theme for a UK-based holding company.
 
 - **Live site:** [2n1.co.uk](https://2n1.co.uk/)
-- **Version:** 1.0.1 · **Ghost:** `>=6.67.0` · **Licence:** [MIT](LICENSE)
+- **Version:** 1.0.1 · **Ghost:** `>=6.76.0` · **Licence:** [MIT](LICENSE)
 - **Author:** [Salaheddin AbuEin](https://abuein.dev/)
 
 ## Features
