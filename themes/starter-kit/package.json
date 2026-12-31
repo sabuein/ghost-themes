@@ -27,7 +27,7 @@
         "arabic"
     ],
     "engines": {
-        "ghost": ">=6.67.0"
+        "ghost": ">=6.76.0"
     },
     "config": {
         "posts_per_page": 9,
