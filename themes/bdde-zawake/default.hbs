@@ -9,6 +9,13 @@
         <link rel="stylesheet" type="text/css" href="{{asset 'css/elements.css'}}" />
         <link rel="stylesheet" type="text/css" href="{{asset 'css/main.css'}}" />
         <link rel="stylesheet" type="text/css" href="{{asset 'css/presentations.css'}}" />
+        <script type="importmap">
+            {
+                "imports": {
+                    "/assets/js/resources/extensions.js": "{{asset 'js/resources/extensions.js'}}"
+                }
+            }
+        </script>
         <script type="module" src="{{asset 'js/behavior.js'}}"></script>
         {{{block "head_scripts"}}}
         {{ghost_head}}
@@ -32,7 +39,7 @@
             <div class="snipcart-trigger-aside-div transition-this" title="{{t "Total price"}}"><span class="sep-right">{{t "Total price"}}&colon;</span><span class="snipcart-total-price"></span></div>
         </aside>
         {{#contentFor "foot_scripts"}}<script type="module">
-            import { updateProgress } from "/assets/js/helpers/helpers.js";
+            import { updateProgress } from "/assets/js/resources/extensions.js";
             requestAnimationFrame(updateProgress);
         </script>{{/contentFor}}
         {{{block "foot_scripts"}}}

@@ -3,7 +3,7 @@
 A Ghost theme for Zawake project, an e-commerce venture between a brother (myself) and his sister (Hanan).
 
 - **Live site:** [zawake.com](https://zawake.com/)
-- **Version:** 1.0.0 · **Ghost:** `>=6.67.0` · **Licence:** [MIT](LICENSE)
+- **Version:** 1.0.0 · **Ghost:** `>=6.76.0` · **Licence:** [MIT](LICENSE)
 - **Author:** [Salaheddin AbuEin](https://abuein.dev/)
 
 ## About

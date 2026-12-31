@@ -1,1 +1,7 @@
 {{!< default}}
+<!-- index.hbs -->
+<header><h1>{{@site.title}}</h1></header>
+<section class="flex row align-content-center justify-content-center align-items-center" style="flex-wrap: wrap;">
+    {{#foreach posts}}{{> "post-card"}}{{else}}<p class="empty-shelves">{{t "Sorry, there are no products in this collection"}}</p>{{/foreach}}
+</section>
+{{#match pagination.pages ">" 1}}{{pagination}}{{/match}}
