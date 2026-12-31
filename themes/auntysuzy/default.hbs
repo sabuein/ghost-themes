@@ -7,17 +7,14 @@
 		<!-- <meta http-equiv="refresh" content="30" /> -->
 		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#1a202c" media="(prefers-color-scheme: dark)" />
-		<meta name="description" content="AbuEin Technologies &mdash; Professional IT services including PWA development, software solutions, technical support, and more." />
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net/" />
 		<link rel="preconnect" href="https://cdn.jsdelivr.net/" crossorigin="anonymous" />
         <link rel="prefetch" href="https://cdn.jsdelivr.net/ghost/portal@~2.50/umd/portal.min.js" />
         <link rel="prefetch" href="https://cdn.jsdelivr.net/ghost/sodo-search@~1.5/umd/sodo-search.min.js" />
 		<link rel="prefetch" href="https://cdn.jsdelivr.net/ghost/announcement-bar@~1.1/umd/announcement-bar.min.js" />
-		<link rel="apple-touch-icon" href="{{asset 'images/icons/icon-192x192.png'}}" />
+		{{#if @site.icon}}<link rel="apple-touch-icon" href="{{img_url @site.icon absolute='true'}}" />{{/if}}
 		<link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials" />
-		<link rel="shortcut icon" href="{{asset 'images/favicons/favicon.ico'}}" sizes="any" />
-		<link rel="icon" href="{{asset 'images/favicons/favicon.svg'}}" type="image/svg+xml" />
-		<link rel="stylesheet" href="{{asset 'css/screen.css'}}" type="text/css" />
+		{{> "styles"}}
 		<title>{{#is "home"}}{{@site.title}} &mdash; {{@site.description}}{{else}}{{#is "post"}}{{#post}}{{title}}{{/post}}{{else}}{{meta_title page=(t "Page %")}}{{/is}} &mdash; {{@site.title}}{{/is}}</title>
 		{{ghost_head}}
 	</head>
@@ -30,6 +27,13 @@
 		{{> "site-footer"}}
     {{> "install-pwa"}}
 	{{> "cookie"}}
+	<script type="importmap">
+		{
+			"imports": {
+				"/assets/js/vendor/ghost-pwa/register.mjs": "{{asset 'js/vendor/ghost-pwa/register.mjs'}}"
+			}
+		}
+	</script>
 	<script type="module" src="{{asset 'js/pwa.mjs'}}"></script>
 	{{ghost_foot}}
 	</body>

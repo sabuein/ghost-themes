@@ -3,7 +3,7 @@
 A theme for sole traders.
 
 - **Live site:** [auntysuzy.co.uk](https://auntysuzy.co.uk/)
-- **Version:** 0.1.0 · **Ghost:** `>=6.67.0` · **Licence:** [MIT](LICENSE)
+- **Version:** 0.1.0 · **Ghost:** `>=6.76.0` · **Licence:** [MIT](LICENSE)
 - **Author:** [Salaheddin AbuEin](https://abuein.dev/)
 
 ## Features
@@ -14,6 +14,12 @@ A theme for sole traders.
 - Translations: English, Spanish
 - Ghost members, sign-up and account pages
 - Shop powered by [SumUp](https://www.sumup.com/en-gb/)
+
+## Theme settings
+
+In Ghost Admin under **Settings → Design & branding → Customize**. Each takes the address that a form service such as [Formspree](https://formspree.io/) gives you:
+
+- `support_form_url` — receives messages from the Support page. While empty, only the email addresses show
 
 ## Getting started
 

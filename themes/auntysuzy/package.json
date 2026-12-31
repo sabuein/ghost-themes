@@ -25,7 +25,7 @@
         "pwa"
     ],
     "engines": {
-        "ghost": ">=6.67.0"
+        "ghost": ">=6.76.0"
     },
     "demo": "https://auntysuzy.co.uk/",
     "screenshots": {
@@ -35,6 +35,13 @@
     "config": {
         "posts_per_page": 8,
         "card_assets": true,
+        "custom": {
+            "support_form_url": {
+                "type": "text",
+                "default": "",
+                "description": "Form address for support messages (e.g. Formspree). If empty, the form is hidden."
+            }
+        },
         "image_sizes": {}
     },
     "gpm": {

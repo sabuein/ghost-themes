@@ -1,5 +1,5 @@
-@import url("./widgets/featured-box.css");
-@import url("./widgets/instagram.css");
+/* The component files are linked one by one in partials/styles.hbs, so Ghost adds a version to each
+   address. A file loaded with @import would stay in visitors' browsers for a year after an update. */
 
 /* Ghost */
 .kg-width-wide {

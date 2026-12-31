@@ -221,123 +221,18 @@
 
     <!-- Main Content -->
     <div class="container">
-        <!-- Filter Section -->
-        <div class="filter-section">
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all">All Posts</button>
-                <button class="filter-btn" data-filter="markets">Markets & Events</button>
-                <button class="filter-btn" data-filter="recipes">Recipes</button>
-                <button class="filter-btn" data-filter="stories">Stories</button>
-            </div>
+        <!-- Blog Grid: every post that is not a product or a ticket -->
+        <div class="blog-grid">
+            {{#get "posts" filter="tag:-[art,food-pickles,handicrafts,tickets]" include="authors" order="published_at desc" limit="100" as |articles|}}{{#foreach articles}}<article class="blog-card active">
+                {{#if feature_image}}<img src="{{img_url feature_image size="m"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" loading="lazy" style="display: block; width: 100%; height: 200px; object-fit: cover;" />{{/if}}
+                <div style="padding: 1.5rem;">
+                    <h2 style="font-size: 1.25rem;"><a href="{{url}}">{{title}}</a></h2>
+                    <p><small><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMMM YYYY"}}</time></small></p>
+                    <p>{{excerpt words="25"}}</p>
+                </div>
+            </article>{{else}}<p>New posts are coming soon&period;</p>{{/foreach}}{{/get}}
         </div>
-
-        <!-- Blog Grid -->
-        <div class="blog-grid" id="blogGrid"></div>
     </div>
-
-    <script>
-        // Blog Posts Data
-        const blogPosts = [
-            {
-                id: 1,
-                title: "Traditional Homemade Fudge Recipe",
-                category: "recipes",
-                image: "/placeholder.svg?height=200&width=400",
-                excerpt: "Learn how to make delicious traditional fudge using simple ingredients and time-honoured techniques passed down through generations.",
-                date: "15 November 2024",
-                link: "blog-post.html?id=1"
-            },
-            {
-                id: 2,
-                title: "Summer Market Season 2024",
-                category: "markets",
-                image: "/placeholder.svg?height=200&width=400",
-                excerpt: "Discover where you can find Aunty Suzy at local markets and events this summer. We'll be at over 20 locations across the UK!",
-                date: "12 November 2024",
-                link: "blog-post.html?id=2"
-            },
-            {
-                id: 3,
-                title: "The Story Behind Our Handicrafts",
-                category: "stories",
-                image: "/placeholder.svg?height=200&width=400",
-                excerpt: "Every piece tells a story. Explore the inspiration and passion behind each handcrafted item in our collection.",
-                date: "8 November 2024",
-                link: "blog-post.html?id=3"
-            },
-            {
-                id: 4,
-                title: "Easy Chocolate Truffles for Beginners",
-                category: "recipes",
-                image: "/placeholder.svg?height=200&width=400",
-                excerpt: "Make impressive homemade chocolate truffles with this simple recipe. Perfect for gifts or treating yourself!",
-                date: "5 November 2024",
-                link: "blog-post.html?id=4"
-            },
-            {
-                id: 5,
-                title: "Meet Aunty Suzy: A Journey of Passion",
-                category: "stories",
-                image: "/placeholder.svg?height=200&width=400",
-                excerpt: "From a small kitchen to serving communities across the UK, learn about the journey that started it all.",
-                date: "1 November 2024",
-                link: "blog-post.html?id=5"
-            },
-            {
-                id: 6,
-                title: "Upcoming Art Exhibition & Fair",
-                category: "markets",
-                image: "/placeholder.svg?height=200&width=400",
-                excerpt: "Join us at the annual craft fair where we'll showcase new designs and collaborate with local artisans.",
-                date: "28 October 2024",
-                link: "blog-post.html?id=6"
-            }
-        ];
-
-        // Initialize
-        function init() {
-            renderPosts('all');
-            setupFilters();
-        }
-
-        // Render Posts
-        function renderPosts(category) {
-            const blogGrid = document.getElementById('blogGrid');
-            blogGrid.innerHTML = '';
-
-            const filtered = category === 'all' 
-                ? blogPosts 
-                : blogPosts.filter(post => post.category === category);
-
-            if (filtered.length === 0) {
-                blogGrid.innerHTML = '<div class="no-results">No posts found in this category.</div>';
-                return;
-            }
-
-            filtered.forEach(post => {
-                const card = document.createElement('div');
-                card.className = 'blog-card active';
-                card.innerHTML = `
-                    
-                `;
-                blogGrid.appendChild(card);
-            });
-        }
-
-        // Setup Filter Buttons
-        function setupFilters() {
-            const filterButtons = document.querySelectorAll('.filter-btn');
-            filterButtons.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    filterButtons.forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    renderPosts(this.dataset.filter);
-                });
-            });
-        }
-
-        init();
-    </script>
 
     <div class="gh-content gh-canvas">
         {{content}}
