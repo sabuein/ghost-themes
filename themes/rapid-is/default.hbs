@@ -14,13 +14,20 @@
         <link rel="prefetch" href="https://cdn.jsdelivr.net/ghost/sodo-search@~1.1/umd/sodo-search.min.js" />
         <link rel="stylesheet" href="{{asset "css/screen.css"}}" type="text/css" media="all" />
         <link rel="stylesheet" href="{{asset "css/media.css"}}" type="text/css" media="all" />
+        <script type="importmap">
+            {
+                "imports": {
+                    "/assets/js/modules/view.mjs": "{{asset 'js/modules/view.mjs'}}",
+                    "/assets/js/vendor/ui/behaviors.mjs": "{{asset 'js/vendor/ui/behaviors.mjs'}}"
+                }
+            }
+        </script>
         <script src="{{asset "js/application.mjs"}}" type="module"></script>
         <title>{{#is "home"}}{{@site.title}} &#8211; {{@site.description}}{{else is "page, post"}}{{meta_title}} &#8211; {{@site.title}}{{else}}{{meta_title}}{{/is}}</title>
         {{ghost_head}}
     </head>
     <body class="{{body_class}} flexy">
         {{> "header"}}
-        {{> "dialog"}}
         <!-- body -->
         <main id="main-content" class="{{post_class}} flexy" role="main">
             {{{body}}}

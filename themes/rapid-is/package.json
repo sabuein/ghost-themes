@@ -24,7 +24,7 @@
         "theme"
     ],
     "engines": {
-        "ghost": ">=6.67.0"
+        "ghost": ">=6.76.0"
     },
     "demo": "https://www.rapid-is.co.uk/",
     "screenshots": {

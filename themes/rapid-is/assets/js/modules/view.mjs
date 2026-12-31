@@ -32,30 +32,6 @@ const activateMenuItem = (item, link) => {
     // if (item.classList.contains("nav-solutions")) document.querySelector("ul.solutions-nav").onmouseleave = () => link.blur();
 };
 
-const startMainModal = (id, query) => {
-    // Get the required elements for the modal
-    const dialog = document.getElementById(id);
-    const elements = document.querySelectorAll(query);
-
-    // Set the show dialog elements
-    elements.forEach((element) => {
-        element.addEventListener("click", (event) => {
-            event.preventDefault();
-            dialog.showModal();
-        });
-    });
-
-    // Dialog
-    dialog.addEventListener("close", () => {
-        if (dialog.returnValue.toLowerCase() === "cancel") return console.log("Contact form was canceled by the user.");
-        if (dialog.returnValue.toLowerCase() !== "request") return false;
-        console.log("Contact form has been submitted.");
-        console.log("Value: ", dialog.returnValue);
-        // Do something...
-        // Add to input#submit oninput="this.form.elements.submit.value=this.value;"
-    });
-};
-
 const shakeMe = (section) => {
     section.onmouseover = () => section.classList.add("hi");
     section.onmouseout = () => section.classList.remove("hi");
@@ -94,6 +70,5 @@ export {
     id,
     deployTabs,
     shakeMe,
-    startMainModal,
     enableNavMenu,
 };
