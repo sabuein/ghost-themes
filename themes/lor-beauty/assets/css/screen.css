@@ -1,8 +1,5 @@
-@import url("./components/ghost.css");
-@import url("./components/globals.css");
-@import url("./components/pwa.css");
-@import url("./components/shop.css");
-@import url("./components/video.css");
+/* The component files are linked one by one in partials/styles.hbs, so Ghost adds a version to each
+   address. A file loaded with @import would stay in visitors' browsers for a year after an update. */
 
 /* ---------- Home section rhythm ---------- */
 .home-page > section,

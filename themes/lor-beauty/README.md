@@ -3,7 +3,7 @@
 This project is a custom Ghost CMS theme for L'OR Beauty, a premium skincare brand.
 
 - **Live site:** [lor.beauty](https://lor.beauty/)
-- **Version:** 1.0.0 · **Ghost:** `>=6.67.0` · **Licence:** [MIT](LICENSE)
+- **Version:** 1.0.0 · **Ghost:** `>=6.76.0` · **Licence:** [MIT](LICENSE)
 - **Author:** [Salaheddin AbuEin](https://abuein.dev/)
 
 ## About
@@ -28,6 +28,12 @@ Home · Shop (listing) · Product (reusable template) · About · Contact · FAQ
 - Installable PWA, with a web app manifest, a service worker and an offline page
 - Translations: Arabic (right-to-left), English
 - Custom theme settings in Ghost Admin
+
+## Theme settings
+
+In Ghost Admin under **Settings → Design & branding → Customize**. Each takes the address that a form service such as [Formspree](https://formspree.io/) gives you:
+
+- `contact_form_url` — receives messages from the Contact window. While empty, the Contact button is hidden
 
 ## Getting started
 

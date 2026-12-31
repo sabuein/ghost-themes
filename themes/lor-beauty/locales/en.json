@@ -91,5 +91,8 @@
     "Mastodon": "Mastodon",
     "TikTok": "TikTok",
     "YouTube": "YouTube",
-    "Instagram": "Instagram"
+    "Instagram": "Instagram",
+    "Message sent. Thank you!": "Message sent. Thank you!",
+    "Your message was not sent. Please try again.": "Your message was not sent. Please try again.",
+    "Please check your inbox to confirm.": "Please check your inbox to confirm."
 }

@@ -38,7 +38,7 @@
         <link rel="shortcut icon" type="image/x-icon" href="{{asset 'icons/favicon.ico'}}" />
         <link rel="icon" type="image/x-icon" href="{{asset 'icons/favicon.ico'}}" />
         <link rel="manifest" href="/app.webmanifest" type="application/manifest+json" crossorigin="anonymous" />
-        <link rel="stylesheet" href="{{asset 'css/screen.css'}}" {{!-- hasMinFile='true' --}} type="text/css" media="all" />
+        {{> "styles"}}
         <script type="importmap">
             {
                 "imports": {
@@ -51,7 +51,11 @@
                     "/assets/js/ui/toast.mjs": "{{asset 'js/ui/toast.mjs'}}",
                     "audio": "{{asset 'js/utils/audio.mjs'}}",
                     "/assets/js/utils/audio.mjs": "{{asset 'js/utils/audio.mjs'}}",
-                    "theme": "{{asset 'js/utils/theme.mjs'}}"
+                    "theme": "{{asset 'js/utils/theme.mjs'}}",
+                    "/assets/js/pwa/register.mjs": "{{asset 'js/pwa/register.mjs'}}",
+                    "/assets/js/pwa/install.mjs": "{{asset 'js/pwa/install.mjs'}}",
+                    "/assets/js/ui/video.mjs": "{{asset 'js/ui/video.mjs'}}",
+                    "/assets/js/utils/device.mjs": "{{asset 'js/utils/device.mjs'}}"
                 }
             }
         </script>

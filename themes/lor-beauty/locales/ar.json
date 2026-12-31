@@ -119,5 +119,8 @@
     "Upgrade your account": "ترقية الحساب",
     "Subscribe now": "اشترك الآن",
     "Already have an account?": "لديك حساب بالفعل؟",
-    "Sign in": "تسجيل الدخول"
+    "Sign in": "تسجيل الدخول",
+    "Message sent. Thank you!": "تم إرسال رسالتك. شكرًا لك!",
+    "Your message was not sent. Please try again.": "لم تُرسَل رسالتك. يُرجى المحاولة مرة أخرى.",
+    "Please check your inbox to confirm.": "يُرجى مراجعة بريدك الإلكتروني للتأكيد."
 }

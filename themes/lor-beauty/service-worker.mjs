@@ -1,4 +1,4 @@
-const VERSION = "1.0.2";
+const VERSION = "1.0.3";
 const STATIC_CACHE = `lor-beauty-static-${VERSION}`;
 const RUNTIME_CACHE = `lor-beauty-runtime-${VERSION}`;
 const OFFLINE_URL = "/offline/";
@@ -12,6 +12,11 @@ const PRECACHE_ASSETS = [
     "/",
     OFFLINE_URL,
     "/app.webmanifest",
+    "/assets/css/components/ghost.css",
+    "/assets/css/components/globals.css",
+    "/assets/css/components/pwa.css",
+    "/assets/css/components/shop.css",
+    "/assets/css/components/video.css",
     "/assets/css/screen.css",
     "/assets/js/application.mjs",
     "/assets/js/ui/contact-form.mjs",
@@ -36,7 +41,8 @@ self.addEventListener("install", (event) => {
     event.waitUntil(
         caches
             .open(STATIC_CACHE)
-            .then((cache) => cache.addAll(PRECACHE_ASSETS)),
+            // allSettled: one missing page or file must not stop the whole install
+            .then((cache) => Promise.allSettled(PRECACHE_ASSETS.map((url) => cache.add(url)))),
     );
     // no self.skipWaiting() here; the SKIP_WAITING message handler covers it
     // This fixes the toast being useless    

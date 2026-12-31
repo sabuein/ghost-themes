@@ -1,10 +1,10 @@
-<dialog id="contact-dialog" class="lor-dialog" aria-labelledby="contact-dialog-title">
+{{#if @custom.contact_form_url}}<dialog id="contact-dialog" class="lor-dialog" aria-labelledby="contact-dialog-title">
     <hgroup class="lor-dialog-header">
         <h2 id="contact-dialog-title">{{t "Contact us"}}</h2>
         <button type="button" title="{{t 'Close'}}" data-dialog-close="data-dialog-close" aria-label="{{t 'Close'}}"><span aria-hidden="true">&cross;</span></button>
     </hgroup>
     <section class="lor-dialog-body">
-        <form id="contact-form" class="contact-form">
+        <form id="contact-form" class="contact-form" action="{{@custom.contact_form_url}}" method="post" data-sent="{{t "Message sent. Thank you!"}}" data-failed="{{t "Your message was not sent. Please try again."}}">
             <label>{{t "Name"}}<input name="name" type="text" autocomplete="name" autofocus="autofocus" required="required" /></label>
             <label>{{t "Email"}}<input name="email" type="email" autocomplete="email" spellcheck="false" required="required" /></label>
             <label>{{t "Message"}}<textarea name="message" rows="5" required="required"></textarea></label>
@@ -19,4 +19,4 @@
 {{#contentFor "scripts"}}<script type="module">
     import { initContactForm } from "contact";
     initContactForm();
-</script>{{/contentFor}}
+</script>{{/contentFor}}{{/if}}

@@ -708,6 +708,12 @@ hgroup {
     outline: none;
 }
 
+/* Ghost adds .success or .error to a members form */
+.newsletter-form:not(.success) .newsletter-success,
+.newsletter-form:not(.error) .newsletter-error {
+    display: none;
+}
+
 /* Toasts (created by ui/toast.mjs) */
 .toast-region {
     position: fixed;

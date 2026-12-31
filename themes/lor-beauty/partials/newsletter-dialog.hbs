@@ -1,7 +1,15 @@
-{{!-- partials/newsletter-dialog.hbs --}}
-{{#> "dialog" id="newsletter-dialog" title=(t "Join the list") confirmLabel=(t "Subscribe") cancelLabel=(t "Not now")}}
-    <form id="newsletter-form">
-        <label>{{t "Email"}}<input name="email" type="email" autocomplete="email" autofocus="autofocus" required="required" /></label>
+{{!-- partials/newsletter-dialog.hbs: Ghost sends the form and adds the class "success" or "error" to it. --}}
+{{#if @site.members_enabled}}{{#unless @member}}
+{{#> "dialog" id="newsletter-dialog" title=(t "Join the list")}}
+    <form id="newsletter-form" class="contact-form newsletter-form" data-members-form="subscribe">
+        <label>{{t "Email"}}<input name="email" type="email" autocomplete="email" autofocus="autofocus" required="required" data-members-email /></label>
+        <p class="newsletter-success" role="status">{{t "Please check your inbox to confirm."}}</p>
+        <p class="newsletter-error" role="alert" data-members-error></p>
+        <div class="lor-dialog-actions">
+            <button type="button" class="btn btn-secondary" data-dialog-close="data-dialog-close">{{t "Not now"}}</button>
+            <button type="submit" class="btn btn-primary">{{t "Subscribe"}}</button>
+        </div>
     </form>
 {{/dialog}}
 <button type="button" class="btn btn-link" data-dialog-open="newsletter-dialog">{{t "Subscribe"}}</button>
+{{/unless}}{{/if}}

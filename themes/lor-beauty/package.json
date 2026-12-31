@@ -26,7 +26,7 @@
         "pwa"
     ],
     "engines": {
-        "ghost": ">=6.67.0"
+        "ghost": ">=6.76.0"
     },
     "demo": "https://lor.beauty/",
     "screenshots": {
@@ -57,6 +57,11 @@
             }
         },
         "custom": {
+            "contact_form_url": {
+                "type": "text",
+                "default": "",
+                "description": "Form address for messages (e.g. Formspree). If empty, the Contact button is hidden."
+            },
             "default_price": {
                 "type": "text",
                 "default": "200",
@@ -80,8 +85,7 @@
     "themeZip": {
         "exclude": [
             "assets/audio/**",
-            "assets/files/**",
-            "assets/videos/**"
+            "assets/files/**"
         ]
     },
     "scripts": {
