@@ -1,22 +1,5 @@
-/* Lib - Local component imports
-/* ---------------------------------------------------------- */
-
-/* Base components */
-@import url("vars.css");
-@import url("components/global.css");
-@import url("components/forms.css");
-@import url("components/buttons.css");
-
-/* Ghost components */
-@import url("ghost/header.css");
-@import url("ghost/content.css");
-@import url("ghost/readmore.css");
-@import url("ghost/members.css");
-@import url("ghost/errors.css");
-@import url("ghost/footer.css");
-@import url("ghost/badge.css");
-@import url("ghost/pagination.css");
-@import url("ghost/comments.css");
+/* The component files are linked one by one in partials/styles.hbs, so Ghost adds a version to each
+   address. A file loaded with @import would stay in visitors' browsers for a year after an update. */
 
 /* Main - Your styles here! Edit below
 /* ---------------------------------------------------------- */

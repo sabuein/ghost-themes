@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="{{asset 'images/favicons/favicon.ico'}}" sizes="any" />
     <link rel="icon" href="{{asset 'images/favicons/favicon.svg'}}" type="image/svg+xml" />
-    <link type="text/css" rel="stylesheet" href="{{asset "css/screen.css"}}" />
+    {{> "styles"}}
     <!-- Refresh document every 30 seconds -->
     <!-- <meta http-equiv="refresh" content="30" /> -->
     <meta name="theme-color" content="#181c25" />
@@ -23,7 +23,10 @@
                 "web": "{{asset 'js/mods/web.mjs'}}",
                 "app": "{{asset 'js/app.js'}}",
                 "infiniteScroll": "{{asset 'js/extra/infiniteScroll.js'}}",
-                "menuOpen": "{{asset 'js/extra/menuOpen.js'}}"
+                "menuOpen": "{{asset 'js/extra/menuOpen.js'}}",
+                "/assets/js/extra/infiniteScroll.js": "{{asset 'js/extra/infiniteScroll.js'}}",
+                "/assets/js/extra/menuOpen.js": "{{asset 'js/extra/menuOpen.js'}}",
+                "/assets/js/vendor/ghost-pwa/register.mjs": "{{asset 'js/vendor/ghost-pwa/register.mjs'}}"
             }
         }
     </script>
